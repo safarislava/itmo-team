@@ -11,9 +11,6 @@ properties:
       `CANDIDATE` can not be assigned to internal users.
     $ref: "../../openapi.yaml#/components/schemas/Role"
   teamId:
-    type: [ integer, "null" ]
-    format: int64
+    type: [ string, "null" ]
+    format: uuid
     description: Identifier of an existing team of the same company, `null` removes the person from the team.
-  githubId:
-    type: [ integer, "null" ]
-    format: int64

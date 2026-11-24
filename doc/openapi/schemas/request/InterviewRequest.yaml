@@ -2,8 +2,8 @@ type: object
 required: [ applicationId, scheduledStart, scheduledEnd ]
 properties:
   applicationId:
-    type: integer
-    format: int64
+    type: string
+    format: uuid
     description: Identifier of an application to a vacancy of the team of the current team lead.
   scheduledStart:
     type: string

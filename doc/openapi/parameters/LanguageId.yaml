@@ -3,6 +3,5 @@ in: path
 required: true
 description: Identifier of the programming language.
 schema:
-  type: integer
-  format: int32
-  minimum: 1
+  type: string
+  format: uuid

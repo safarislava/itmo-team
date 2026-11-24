@@ -3,9 +3,8 @@ description: Credentials for connecting to the live-coding room of an interview.
 required: [ interviewId, websocketUrl, token, expiresAt, iceServers ]
 properties:
   interviewId:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   websocketUrl:
     type: string
     format: uri

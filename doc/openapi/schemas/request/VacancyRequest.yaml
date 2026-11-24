@@ -22,5 +22,5 @@ properties:
     uniqueItems: true
     default: [ ]
     items:
-      type: integer
-      format: int64
+      type: string
+      format: uuid

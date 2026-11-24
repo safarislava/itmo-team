@@ -25,8 +25,8 @@ get:
       in: query
       description: Exact match on the company. Ignored for internal users.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of teams.

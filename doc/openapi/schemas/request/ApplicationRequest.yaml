@@ -2,12 +2,12 @@ type: object
 required: [ vacancyId, resumeId, form, personalDataConsent ]
 properties:
   vacancyId:
-    type: integer
-    format: int64
+    type: string
+    format: uuid
     description: Identifier of an `OPEN` vacancy the candidate has not applied to yet.
   resumeId:
-    type: integer
-    format: int64
+    type: string
+    format: uuid
     description: Identifier of a resume previously uploaded by the candidate via `/api/resumes`.
   form:
     $ref: "../../openapi.yaml#/components/schemas/FormRequest"

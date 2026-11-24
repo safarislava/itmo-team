@@ -16,12 +16,12 @@ properties:
     description: "`CANDIDATE` is not allowed, `ADMIN` may be assigned only by an administrator."
     $ref: "../../openapi.yaml#/components/schemas/Role"
   companyId:
-    type: [ integer, "null" ]
-    format: int64
+    type: [ string, "null" ]
+    format: uuid
     description: |
       Identifier of an existing company. Ignored for HR, whose own company is used.
       Required for an administrator creating a non-`ADMIN` user.
   teamId:
-    type: [ integer, "null" ]
-    format: int64
+    type: [ string, "null" ]
+    format: uuid
     description: Identifier of an existing team of the same company.

@@ -31,13 +31,13 @@ get:
       in: query
       description: Exact match on the company. Ignored for HR.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: teamId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of users.

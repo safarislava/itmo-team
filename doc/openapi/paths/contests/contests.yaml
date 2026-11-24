@@ -18,8 +18,8 @@ get:
     - name: vacancyId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of contests sorted by the start time.

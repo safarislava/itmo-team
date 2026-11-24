@@ -25,20 +25,20 @@ get:
     - name: vacancyId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: teamId
       in: query
       description: Only applications to vacancies of this team.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: candidateId
       in: query
       description: Ignored for candidates.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: status
       in: query
       schema:

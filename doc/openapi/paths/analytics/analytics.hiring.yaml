@@ -24,8 +24,8 @@ get:
     - name: teamId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: Hiring metrics.
