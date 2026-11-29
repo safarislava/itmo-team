@@ -3,7 +3,7 @@ package ru.ifmo.se.api.infrastructure.mail
 import org.springframework.mail.SimpleMailMessage
 import org.springframework.mail.javamail.JavaMailSender
 import org.springframework.stereotype.Service
-import ru.ifmo.se.api.application.port.out.EmailService
+import ru.ifmo.se.api.application.common.EmailService
 import java.time.Instant
 import java.util.UUID
 

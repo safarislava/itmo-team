@@ -1,7 +1,7 @@
 package ru.ifmo.se.api.infrastructure.security
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.port.out.RefreshTokenGenerator
+import ru.ifmo.se.api.application.auth.RefreshTokenGenerator
 import java.security.SecureRandom
 import java.util.Base64
 

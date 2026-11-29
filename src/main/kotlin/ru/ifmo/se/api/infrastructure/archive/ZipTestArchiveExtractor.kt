@@ -1,9 +1,9 @@
 package ru.ifmo.se.api.infrastructure.archive
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.port.out.ExtractedArchiveTest
-import ru.ifmo.se.api.application.port.out.TestArchiveExtractor
-import ru.ifmo.se.api.domain.exception.TestBadRequestException
+import ru.ifmo.se.api.application.task.ExtractedArchiveTest
+import ru.ifmo.se.api.application.task.TestArchiveExtractor
+import ru.ifmo.se.api.domain.task.TestBadRequestException
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 
