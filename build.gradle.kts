@@ -23,6 +23,8 @@ dependencies {
     runtimeOnly(libs.bundles.jjwt.runtime)
     implementation(libs.aws.s3)
     implementation(libs.uuid.creator)
+    implementation(libs.shedlock.spring)
+    implementation(libs.shedlock.provider.redis.spring)
     runtimeOnly(libs.postgresql)
     developmentOnly(libs.spring.boot.docker.compose)
 }
