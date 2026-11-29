@@ -1,5 +1,6 @@
 package ru.ifmo.se.api.infrastructure.scheduling
 
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
@@ -16,6 +17,11 @@ class SubmissionQueueReconcileScheduler(
     private val properties: SubmissionQueueProperties,
 ) {
     @Scheduled(fixedDelayString = "\${app.submission-queue.reconcile.delay-ms}")
+    @SchedulerLock(
+        name = "SubmissionQueueReconcileScheduler_reconcileQueuedSubmissions",
+        lockAtMostFor = "PT50S",
+        lockAtLeastFor = "PT5S",
+    )
     fun reconcileQueuedSubmissions() {
         reconcileService.reconcile(properties.reconcile.batchSize)
     }
