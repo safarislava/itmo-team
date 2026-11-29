@@ -5,10 +5,9 @@ import org.springframework.stereotype.Repository
 import ru.ifmo.se.api.domain.analytics.CoderReport
 import ru.ifmo.se.api.domain.analytics.CoderReportId
 import ru.ifmo.se.api.domain.analytics.CoderReportRepository
-import ru.ifmo.se.api.domain.organization.CompanyId
-import ru.ifmo.se.api.domain.organization.TeamId
 import ru.ifmo.se.api.domain.person.PersonId
 import java.time.LocalDate
+import java.util.UUID
 import kotlin.jvm.optionals.getOrNull
 
 @Repository
@@ -19,10 +18,26 @@ class CoderReportRepositoryImpl(
     override fun findById(id: CoderReportId): CoderReport? =
         jpaCoderReportRepository.findById(id.value).getOrNull()?.let(coderReportEntityMapper::toDomain)
 
-    override fun save(report: CoderReport): CoderReport {
-        val entity = coderReportEntityMapper.toEntity(report)
-        return coderReportEntityMapper.toDomain(jpaCoderReportRepository.save(entity))
-    }
+    override fun findMissingReportDatesBetween(
+        from: LocalDate,
+        to: LocalDate,
+    ): List<Pair<PersonId, LocalDate>> =
+        jpaCoderReportRepository
+            .findMissingReportDatesBetween(from, to)
+            .map { PersonId(it.coderId) to it.reportDate }
+
+    override fun save(report: CoderReport): CoderReport =
+        coderReportEntityMapper.toDomain(
+            jpaCoderReportRepository.upsert(
+                id = report.id.value,
+                coderId = report.coderId.value,
+                countOpenedPr = report.metrics.countOpenedPr,
+                countClosedPr = report.metrics.countClosedPr,
+                countReviewedPr = report.metrics.countReviewedPr,
+                countCommits = report.metrics.countCommits,
+                reportDate = report.reportDate,
+            ),
+        )
 
     @Cacheable(
         value = ["coder_reports"],

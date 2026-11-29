@@ -44,4 +44,13 @@ app:
       enabled: true
       delay-ms: 60000
       batch-size: 500
+  coder-report-queue:
+    consumer-group: "coder-report-workers"
+    batch-size: 10
+    poll-timeout-ms: 2000
+    claim-idle-ms: 300000
+    reconcile:
+      enabled: true
+      delay-ms: 3600000
+      lookback-days: 7
 

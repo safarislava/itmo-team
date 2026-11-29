@@ -21,5 +21,7 @@
     <include file="db/changelog/changesets/14-coder-report-date.sql"/>
     <include file="db/changelog/changesets/15-submission-queue-index.sql"/>
     <include file="db/changelog/changesets/16-submission-lease.sql"/>
+    <include file="db/changelog/changesets/17-cleanup-expired-reservations-cron.sql"/>
+    <include file="db/changelog/changesets/18-coder-report-unique.sql"/>
 
 </databaseChangeLog>
