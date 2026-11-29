@@ -20,7 +20,7 @@ class CoderReportEntity(
     override var id: UUID,
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "coder_id")
-    var coder: PersonEntity?,
+    var coder: PersonEntity,
     var countOpenedPr: Int,
     var countClosedPr: Int,
     var countReviewedPr: Int,

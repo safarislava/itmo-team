@@ -14,7 +14,7 @@ class CoderReportEntityMapper(
     fun toDomain(entity: CoderReportEntity): CoderReport =
         CoderReport(
             id = CoderReportId(entity.id),
-            coderId = entity.coder?.id?.let { PersonId(it) },
+            coderId = PersonId(entity.coder.id),
             metrics =
                 ActivityMetrics(
                     countOpenedPr = entity.countOpenedPr,
@@ -28,7 +28,7 @@ class CoderReportEntityMapper(
     fun toEntity(domain: CoderReport): CoderReportEntity =
         CoderReportEntity(
             id = domain.id.value,
-            coder = domain.coderId?.let { jpaPersonRepository.getReferenceById(it.value) },
+            coder = jpaPersonRepository.getReferenceById(domain.coderId.value),
             countOpenedPr = domain.metrics.countOpenedPr,
             countClosedPr = domain.metrics.countClosedPr,
             countReviewedPr = domain.metrics.countReviewedPr,

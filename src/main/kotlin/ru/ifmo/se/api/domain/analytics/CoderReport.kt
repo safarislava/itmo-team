@@ -5,7 +5,7 @@ import java.time.LocalDate
 
 data class CoderReport(
     val id: CoderReportId,
-    val coderId: PersonId?,
+    val coderId: PersonId,
     val metrics: ActivityMetrics,
     val reportDate: LocalDate,
 )
