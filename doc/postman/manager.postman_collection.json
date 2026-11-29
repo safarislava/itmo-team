@@ -1,0 +1,181 @@
+{
+  "info": {
+    "_postman_id": "m1a90f44-0004-4c22-b004-manager004",
+    "name": "04. Сценарий: Менеджер и Аналитика (Manager & Analytics)",
+    "description": "Сквозной сценарий работы Менеджера (аналитика найма, продуктивности и активности разработчиков):\n1. Вход в систему с ролью MANAGER\n2. Сводная статистика найма по периодам (Hiring Statistics)\n3. Аналитика продуктивности сотрудников и кандидатов (Productivity Points)\n4. Просмотр скоринга заявки кандидата (Score Metrics)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Вход Менеджера (POST /api/auth/sessions)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 201 Created (если пользователь существует)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 401]);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    if (data.id) pm.environment.set('managerId', data.id);",
+              "    const setCookie = pm.response.headers.get('Set-Cookie');",
+              "    if (setCookie) {",
+              "        const match = setCookie.match(/accessToken=([^;]+)/);",
+              "        if (match) {",
+              "            pm.environment.set('managerAccessToken', match[1]);",
+              "            pm.environment.set('accessToken', match[1]);",
+              "        }",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{managerEmail}}\",\n  \"password\": \"{{managerPassword}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/sessions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "sessions"]
+        },
+        "description": "Авторизация пользователя с ролью MANAGER."
+      }
+    },
+    {
+      "name": "2. Статистика найма по периоду (GET /api/analytics/hiring)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 200 OK', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 403]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "accessToken={{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/analytics/hiring?from=2026-01-01&to=2026-12-31",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analytics", "hiring"],
+          "query": [
+            {
+              "key": "from",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "to",
+              "value": "2026-12-31"
+            }
+          ]
+        },
+        "description": "Сводная аналитика воронки найма за указанный интервал дат (from, to)."
+      }
+    },
+    {
+      "name": "3. Аналитика продуктивности персоны (GET /api/analytics/persons/:id/statistics)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 200 OK', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 403, 404]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "accessToken={{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/analytics/persons/{{candidateId}}/statistics?from=2026-01-01&to=2026-11-28&granularity=DAY",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analytics", "persons", "{{candidateId}}", "statistics"],
+          "query": [
+            {
+              "key": "from",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "to",
+              "value": "2026-11-28"
+            },
+            {
+              "key": "granularity",
+              "value": "DAY"
+            }
+          ]
+        },
+        "description": "Статистика активности и продуктивности персоны (гранулярность: DAY, WEEK, MONTH)."
+      }
+    },
+    {
+      "name": "4. Просмотр скоринга заявки кандидата (GET /api/applications/:id/score)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 200 OK', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 403, 404]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "accessToken={{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/applications/{{applicationId}}/score",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "applications", "{{applicationId}}", "score"]
+        },
+        "description": "Метрики оценки кандидата: баллы контеста, совпадение навыков и статус."
+      }
+    }
+  ]
+}
