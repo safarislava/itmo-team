@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.vacancy
 
-import ru.ifmo.se.api.domain.model.VacancyStatus
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
 
 data class VacancyStatusRequest(
     val status: VacancyStatus,

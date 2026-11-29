@@ -1,20 +1,19 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.organization
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.policy.TeamMemberPolicy
-import ru.ifmo.se.api.domain.exception.InvalidTeamMemberException
-import ru.ifmo.se.api.domain.exception.PersonNotFoundException
-import ru.ifmo.se.api.domain.exception.TeamLeadCannotBeRemovedException
-import ru.ifmo.se.api.domain.exception.TeamNotFoundException
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.TeamId
-import ru.ifmo.se.api.domain.repository.PersonRepository
-import ru.ifmo.se.api.domain.repository.TeamRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.organization.InvalidTeamMemberException
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.organization.TeamLeadCannotBeRemovedException
+import ru.ifmo.se.api.domain.organization.TeamNotFoundException
+import ru.ifmo.se.api.domain.organization.TeamRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonNotFoundException
+import ru.ifmo.se.api.domain.person.PersonRepository
+import ru.ifmo.se.api.domain.person.PersonRole
 
 @Service
 class TeamMemberService(

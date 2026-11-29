@@ -1,16 +1,15 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.analytics
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.policy.HiringAnalyticsPolicy
-import ru.ifmo.se.api.domain.exception.AnalyticsNotFoundException
-import ru.ifmo.se.api.domain.model.HiringStatistics
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.TeamId
-import ru.ifmo.se.api.domain.repository.CompanyRepository
-import ru.ifmo.se.api.domain.repository.HiringAnalyticsRepository
-import ru.ifmo.se.api.domain.repository.TeamRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.domain.analytics.AnalyticsNotFoundException
+import ru.ifmo.se.api.domain.analytics.HiringAnalyticsRepository
+import ru.ifmo.se.api.domain.analytics.HiringStatistics
+import ru.ifmo.se.api.domain.organization.CompanyRepository
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.organization.TeamRepository
+import ru.ifmo.se.api.domain.person.Person
 import java.time.LocalDate
 
 @Service

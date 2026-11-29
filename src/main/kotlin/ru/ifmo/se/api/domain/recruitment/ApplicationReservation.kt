@@ -1,5 +1,6 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.recruitment
 
+import ru.ifmo.se.api.domain.person.PersonId
 import java.time.Instant
 
 data class ApplicationReservation(

@@ -1,6 +1,4 @@
-package ru.ifmo.se.api.domain.event
-
-import ru.ifmo.se.api.domain.model.SubmissionId
+package ru.ifmo.se.api.domain.submission
 
 data class SubmissionCreatedEvent(
     val submissionId: SubmissionId,

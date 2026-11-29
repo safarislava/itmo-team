@@ -1,11 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.SubmissionId
-import ru.ifmo.se.api.domain.model.SubmissionResponse
-import ru.ifmo.se.api.domain.repository.SubmissionResponseRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.SubmissionResponseEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaSubmissionResponseRepository
+import ru.ifmo.se.api.domain.submission.SubmissionId
+import ru.ifmo.se.api.domain.submission.SubmissionResponse
+import ru.ifmo.se.api.domain.submission.SubmissionResponseRepository
 
 @Repository
 class SubmissionResponseRepositoryImpl(

@@ -1,26 +1,19 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.task
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.dto.CreateTestCommand
-import ru.ifmo.se.api.application.dto.ReplaceTestsCommand
-import ru.ifmo.se.api.application.dto.TestDetails
-import ru.ifmo.se.api.application.dto.UpdateTestCommand
-import ru.ifmo.se.api.application.policy.TestPolicy
-import ru.ifmo.se.api.application.port.out.TestArchiveExtractor
-import ru.ifmo.se.api.application.port.out.TestStorage
-import ru.ifmo.se.api.domain.exception.TaskNotFoundException
-import ru.ifmo.se.api.domain.exception.TestNotFoundException
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.model.Test
-import ru.ifmo.se.api.domain.model.TestId
-import ru.ifmo.se.api.domain.repository.ContestRepository
-import ru.ifmo.se.api.domain.repository.TaskRepository
-import ru.ifmo.se.api.domain.repository.TestRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.contest.ContestRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.domain.task.TaskNotFoundException
+import ru.ifmo.se.api.domain.task.TaskRepository
+import ru.ifmo.se.api.domain.task.Test
+import ru.ifmo.se.api.domain.task.TestId
+import ru.ifmo.se.api.domain.task.TestNotFoundException
+import ru.ifmo.se.api.domain.task.TestRepository
 import java.time.Instant
 
 @Service

@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Skill
-import ru.ifmo.se.api.domain.model.SkillId
-import ru.ifmo.se.api.infrastructure.postgres.entity.SkillEntity
+import ru.ifmo.se.api.domain.person.Skill
+import ru.ifmo.se.api.domain.person.SkillId
 
 @Component
 class SkillEntityMapper {

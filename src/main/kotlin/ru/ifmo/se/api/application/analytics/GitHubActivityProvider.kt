@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.application.port.out
+package ru.ifmo.se.api.application.analytics
 
-import ru.ifmo.se.api.domain.model.ActivityMetrics
+import ru.ifmo.se.api.domain.analytics.ActivityMetrics
 import java.time.LocalDate
 
 interface GitHubActivityProvider {

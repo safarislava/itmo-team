@@ -1,11 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.Form
-import ru.ifmo.se.api.domain.model.FormId
-import ru.ifmo.se.api.domain.repository.FormRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.FormEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaFormRepository
+import ru.ifmo.se.api.domain.person.Form
+import ru.ifmo.se.api.domain.person.FormId
+import ru.ifmo.se.api.domain.person.FormRepository
 
 @Repository
 class FormRepositoryImpl(

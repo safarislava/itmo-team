@@ -1,15 +1,12 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.vacancy
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.dto.VacancyDetails
-import ru.ifmo.se.api.application.dto.VacancyStatusResultDto
-import ru.ifmo.se.api.domain.model.VacancySummary
-import ru.ifmo.se.api.presentation.dto.response.CompanyResponse
-import ru.ifmo.se.api.presentation.dto.response.SkillResponse
-import ru.ifmo.se.api.presentation.dto.response.TeamSummaryResponse
-import ru.ifmo.se.api.presentation.dto.response.VacancyListItemResponse
-import ru.ifmo.se.api.presentation.dto.response.VacancyResponse
-import ru.ifmo.se.api.presentation.dto.response.VacancyStatusResponse
+import ru.ifmo.se.api.application.vacancy.VacancyDetails
+import ru.ifmo.se.api.application.vacancy.VacancyStatusResultDto
+import ru.ifmo.se.api.domain.vacancy.VacancySummary
+import ru.ifmo.se.api.presentation.organization.CompanyResponse
+import ru.ifmo.se.api.presentation.organization.TeamSummaryResponse
+import ru.ifmo.se.api.presentation.person.SkillResponse
 
 @Component
 class VacancyResponseMapper {

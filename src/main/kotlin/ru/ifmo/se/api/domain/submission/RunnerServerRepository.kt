@@ -1,7 +1,4 @@
-package ru.ifmo.se.api.domain.repository
-
-import ru.ifmo.se.api.domain.model.RunnerServer
-import ru.ifmo.se.api.domain.model.RunnerServerId
+package ru.ifmo.se.api.domain.submission
 
 interface RunnerServerRepository {
     fun findById(id: RunnerServerId): RunnerServer?

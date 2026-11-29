@@ -1,32 +1,29 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import jakarta.persistence.criteria.Predicate
 import org.springframework.data.jpa.domain.Specification
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.exception.ApplicationBadRequestException
-import ru.ifmo.se.api.domain.model.Application
-import ru.ifmo.se.api.domain.model.ApplicationFilter
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationStatus
-import ru.ifmo.se.api.domain.model.FormId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.ResumeId
-import ru.ifmo.se.api.domain.model.VacancyId
-import ru.ifmo.se.api.domain.repository.ApplicationRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.ApplicationEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.PersonEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.TeamEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.VacancyEntity
-import ru.ifmo.se.api.infrastructure.postgres.extension.toPageRequest
-import ru.ifmo.se.api.infrastructure.postgres.extension.toPageResult
-import ru.ifmo.se.api.infrastructure.postgres.mapper.ApplicationEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaApplicationRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaFormRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaPersonRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaResumeRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaVacancyRepository
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.person.FormId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.ResumeId
+import ru.ifmo.se.api.domain.recruitment.Application
+import ru.ifmo.se.api.domain.recruitment.ApplicationBadRequestException
+import ru.ifmo.se.api.domain.recruitment.ApplicationFilter
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.recruitment.ApplicationRepository
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
+import ru.ifmo.se.api.domain.vacancy.VacancyId
+import ru.ifmo.se.api.infrastructure.postgres.common.toPageRequest
+import ru.ifmo.se.api.infrastructure.postgres.common.toPageResult
+import ru.ifmo.se.api.infrastructure.postgres.organization.TeamEntity
+import ru.ifmo.se.api.infrastructure.postgres.person.JpaFormRepository
+import ru.ifmo.se.api.infrastructure.postgres.person.JpaPersonRepository
+import ru.ifmo.se.api.infrastructure.postgres.person.JpaResumeRepository
+import ru.ifmo.se.api.infrastructure.postgres.person.PersonEntity
+import ru.ifmo.se.api.infrastructure.postgres.vacancy.JpaVacancyRepository
+import ru.ifmo.se.api.infrastructure.postgres.vacancy.VacancyEntity
 import java.util.UUID
 
 @Repository
@@ -87,7 +84,7 @@ class ApplicationRepositoryImpl(
                             root
                                 .get<VacancyEntity>("vacancy")
                                 .get<TeamEntity>("team")
-                                .get<ru.ifmo.se.api.infrastructure.postgres.entity.CompanyEntity>("company")
+                                .get<ru.ifmo.se.api.infrastructure.postgres.organization.CompanyEntity>("company")
                                 .get<UUID>("id"),
                             it.value,
                         ),

@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.organization
 
 data class CompanyFilter(
     val search: String? = null,

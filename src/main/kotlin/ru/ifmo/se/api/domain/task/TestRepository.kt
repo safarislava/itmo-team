@@ -1,8 +1,4 @@
-package ru.ifmo.se.api.domain.repository
-
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.model.Test
-import ru.ifmo.se.api.domain.model.TestId
+package ru.ifmo.se.api.domain.task
 
 interface TestRepository {
     fun findById(id: TestId): Test?

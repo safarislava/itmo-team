@@ -1,6 +1,7 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.analytics
 
-import ru.ifmo.se.api.domain.model.Granularity
+import ru.ifmo.se.api.domain.analytics.Granularity
+import ru.ifmo.se.api.presentation.person.PersonSummaryResponse
 
 data class PersonStatisticsResponse(
     val person: PersonSummaryResponse,

@@ -1,8 +1,7 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.contest
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Contest
-import ru.ifmo.se.api.presentation.dto.response.ContestResponse
+import ru.ifmo.se.api.domain.contest.Contest
 
 @Component
 class ContestResponseMapper {

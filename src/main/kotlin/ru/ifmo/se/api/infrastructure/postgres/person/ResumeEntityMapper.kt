@@ -1,10 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.Resume
-import ru.ifmo.se.api.domain.model.ResumeId
-import ru.ifmo.se.api.infrastructure.postgres.entity.ResumeEntity
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.Resume
+import ru.ifmo.se.api.domain.person.ResumeId
 
 @Component
 class ResumeEntityMapper {

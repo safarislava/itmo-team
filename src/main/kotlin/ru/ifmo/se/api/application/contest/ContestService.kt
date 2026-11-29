@@ -1,21 +1,18 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.contest
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.dto.CreateContestCommand
-import ru.ifmo.se.api.application.dto.UpdateContestCommand
-import ru.ifmo.se.api.application.policy.ContestPolicy
-import ru.ifmo.se.api.domain.exception.ContestAlreadyStartedException
-import ru.ifmo.se.api.domain.exception.ContestNotFoundException
-import ru.ifmo.se.api.domain.model.Contest
-import ru.ifmo.se.api.domain.model.ContestFilter
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.repository.ContestRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.contest.Contest
+import ru.ifmo.se.api.domain.contest.ContestAlreadyStartedException
+import ru.ifmo.se.api.domain.contest.ContestFilter
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.contest.ContestNotFoundException
+import ru.ifmo.se.api.domain.contest.ContestRepository
+import ru.ifmo.se.api.domain.person.Person
 import java.time.Instant
 
 @Service

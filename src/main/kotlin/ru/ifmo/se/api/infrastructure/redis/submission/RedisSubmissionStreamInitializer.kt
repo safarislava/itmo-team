@@ -1,12 +1,10 @@
-package ru.ifmo.se.api.infrastructure.redis.queue
+package ru.ifmo.se.api.infrastructure.redis.submission
 
 import org.springframework.boot.context.event.ApplicationReadyEvent
 import org.springframework.context.event.EventListener
 import org.springframework.data.redis.connection.stream.ReadOffset
 import org.springframework.data.redis.core.StringRedisTemplate
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.infrastructure.redis.SubmissionQueueProperties
-import ru.ifmo.se.api.infrastructure.redis.resolver.SubmissionQueueStreamKeyResolver
 
 @Component
 class RedisSubmissionStreamInitializer(

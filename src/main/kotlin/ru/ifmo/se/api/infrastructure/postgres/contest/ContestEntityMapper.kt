@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.contest
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Contest
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.infrastructure.postgres.entity.ContestEntity
+import ru.ifmo.se.api.domain.contest.Contest
+import ru.ifmo.se.api.domain.contest.ContestId
 
 @Component
 class ContestEntityMapper {

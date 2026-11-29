@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.contest
 
 import jakarta.validation.Valid
 import org.springframework.http.ResponseEntity
@@ -11,15 +11,14 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.service.ContestTaskService
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.TaskId
+import ru.ifmo.se.api.application.contest.ContestTaskService
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.task.TaskId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.ContestTaskRequest
-import ru.ifmo.se.api.presentation.dto.response.TaskResponse
-import ru.ifmo.se.api.presentation.mapper.TaskResponseMapper
+import ru.ifmo.se.api.presentation.task.TaskResponse
+import ru.ifmo.se.api.presentation.task.TaskResponseMapper
 import java.util.UUID
 
 @Validated

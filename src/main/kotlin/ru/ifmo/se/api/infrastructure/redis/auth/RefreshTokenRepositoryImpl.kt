@@ -1,15 +1,11 @@
-package ru.ifmo.se.api.infrastructure.redis.repository.adapter
+package ru.ifmo.se.api.infrastructure.redis.auth
 
 import org.springframework.data.redis.core.RedisTemplate
 import org.springframework.data.redis.core.StringRedisTemplate
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.RefreshToken
-import ru.ifmo.se.api.domain.repository.RefreshTokenRepository
-import ru.ifmo.se.api.infrastructure.redis.entity.RefreshTokenEntity
-import ru.ifmo.se.api.infrastructure.redis.mapper.RefreshTokenEntityMapper
-import ru.ifmo.se.api.infrastructure.redis.resolver.PersonRefreshTokensKeyResolver
-import ru.ifmo.se.api.infrastructure.redis.resolver.RefreshTokenKeyResolver
+import ru.ifmo.se.api.domain.auth.RefreshToken
+import ru.ifmo.se.api.domain.auth.RefreshTokenRepository
+import ru.ifmo.se.api.domain.person.PersonId
 import java.time.Duration
 import java.time.Instant
 import java.util.concurrent.TimeUnit

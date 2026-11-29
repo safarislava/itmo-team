@@ -5,10 +5,10 @@ import io.jsonwebtoken.Jwts
 import io.jsonwebtoken.security.Keys
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.port.out.AccessTokenGenerator
-import ru.ifmo.se.api.application.port.out.AccessTokenPolicy
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonId
+import ru.ifmo.se.api.application.auth.AccessTokenGenerator
+import ru.ifmo.se.api.application.auth.AccessTokenPolicy
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonId
 import java.nio.charset.StandardCharsets
 import java.util.Date
 import java.util.UUID

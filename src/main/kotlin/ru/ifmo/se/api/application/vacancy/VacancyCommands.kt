@@ -1,7 +1,7 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.vacancy
 
-import ru.ifmo.se.api.domain.model.SkillId
-import ru.ifmo.se.api.domain.model.VacancyStatus
+import ru.ifmo.se.api.domain.person.SkillId
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
 
 data class CreateVacancyCommand(
     val title: String,

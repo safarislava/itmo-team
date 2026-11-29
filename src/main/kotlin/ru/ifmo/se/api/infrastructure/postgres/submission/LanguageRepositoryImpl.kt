@@ -1,14 +1,12 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import org.springframework.cache.annotation.CacheEvict
 import org.springframework.cache.annotation.Cacheable
 import org.springframework.cache.annotation.Caching
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.Language
-import ru.ifmo.se.api.domain.model.LanguageId
-import ru.ifmo.se.api.domain.repository.LanguageRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.LanguageEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaLanguageRepository
+import ru.ifmo.se.api.domain.submission.Language
+import ru.ifmo.se.api.domain.submission.LanguageId
+import ru.ifmo.se.api.domain.submission.LanguageRepository
 
 @Repository
 class LanguageRepositoryImpl(

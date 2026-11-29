@@ -1,13 +1,13 @@
-package ru.ifmo.se.api.application.policy
+package ru.ifmo.se.api.application.recruitment
 
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.exception.ApplicationResponseAccessDeniedException
-import ru.ifmo.se.api.domain.model.ApplicationResponse
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.Team
-import ru.ifmo.se.api.domain.model.Vacancy
+import ru.ifmo.se.api.domain.organization.Team
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.recruitment.ApplicationResponse
+import ru.ifmo.se.api.domain.recruitment.ApplicationResponseAccessDeniedException
+import ru.ifmo.se.api.domain.vacancy.Vacancy
 
 @Component
 class ApplicationResponsePolicy {

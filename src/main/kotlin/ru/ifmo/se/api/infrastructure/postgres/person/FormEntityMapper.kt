@@ -1,10 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Form
-import ru.ifmo.se.api.domain.model.FormId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.infrastructure.postgres.entity.FormEntity
+import ru.ifmo.se.api.domain.person.Form
+import ru.ifmo.se.api.domain.person.FormId
+import ru.ifmo.se.api.domain.person.PersonId
 
 @Component
 class FormEntityMapper {

@@ -1,20 +1,17 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.task
 
 import jakarta.persistence.criteria.Predicate
 import org.springframework.data.jpa.domain.Specification
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.Task
-import ru.ifmo.se.api.domain.model.TaskFilter
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.repository.TaskRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.PersonEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.TaskEntity
-import ru.ifmo.se.api.infrastructure.postgres.extension.toPageRequest
-import ru.ifmo.se.api.infrastructure.postgres.extension.toPageResult
-import ru.ifmo.se.api.infrastructure.postgres.mapper.TaskEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaTaskRepository
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.task.Task
+import ru.ifmo.se.api.domain.task.TaskFilter
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.domain.task.TaskRepository
+import ru.ifmo.se.api.infrastructure.postgres.common.toPageRequest
+import ru.ifmo.se.api.infrastructure.postgres.common.toPageResult
+import ru.ifmo.se.api.infrastructure.postgres.person.PersonEntity
 import java.util.UUID
 
 @Repository

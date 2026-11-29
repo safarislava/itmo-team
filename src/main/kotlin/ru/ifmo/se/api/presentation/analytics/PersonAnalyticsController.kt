@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.analytics
 
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.annotation.AuthenticationPrincipal
@@ -8,14 +8,12 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.service.PersonAnalyticsService
-import ru.ifmo.se.api.domain.model.Granularity
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.application.analytics.PersonAnalyticsService
+import ru.ifmo.se.api.domain.analytics.Granularity
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonRole
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.response.PersonStatisticsResponse
-import ru.ifmo.se.api.presentation.mapper.AnalyticsResponseMapper
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID

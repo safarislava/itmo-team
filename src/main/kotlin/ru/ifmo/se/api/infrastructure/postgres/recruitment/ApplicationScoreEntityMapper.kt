@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationScore
-import ru.ifmo.se.api.infrastructure.postgres.entity.ApplicationScoreEntity
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.recruitment.ApplicationScore
 
 @Component
 class ApplicationScoreEntityMapper {

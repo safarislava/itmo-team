@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.auth
 
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.validation.Valid
@@ -12,16 +12,14 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.LoginCommand
-import ru.ifmo.se.api.application.dto.RegisterCommand
-import ru.ifmo.se.api.application.port.out.AccessTokenPolicy
-import ru.ifmo.se.api.application.port.out.RefreshTokenPolicy
-import ru.ifmo.se.api.application.service.AuthService
-import ru.ifmo.se.api.domain.exception.InvalidRefreshTokenException
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.presentation.dto.request.LoginRequest
-import ru.ifmo.se.api.presentation.dto.request.RegisterRequest
-import ru.ifmo.se.api.presentation.dto.response.PersonResponse
+import ru.ifmo.se.api.application.auth.AccessTokenPolicy
+import ru.ifmo.se.api.application.auth.AuthService
+import ru.ifmo.se.api.application.auth.LoginCommand
+import ru.ifmo.se.api.application.auth.RefreshTokenPolicy
+import ru.ifmo.se.api.application.auth.RegisterCommand
+import ru.ifmo.se.api.domain.auth.InvalidRefreshTokenException
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.presentation.person.PersonResponse
 import java.time.Duration
 
 @RestController

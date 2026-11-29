@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.person
 
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Max
@@ -16,31 +16,26 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.ChangePasswordCommand
-import ru.ifmo.se.api.application.dto.CreatePersonCommand
-import ru.ifmo.se.api.application.dto.UpdatePersonCommand
-import ru.ifmo.se.api.application.dto.UpdateProfileCommand
-import ru.ifmo.se.api.application.service.PersonService
-import ru.ifmo.se.api.domain.exception.PersonBadRequestException
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonFilter
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.SortDirection
-import ru.ifmo.se.api.domain.model.TeamId
+import ru.ifmo.se.api.application.person.ChangePasswordCommand
+import ru.ifmo.se.api.application.person.CreatePersonCommand
+import ru.ifmo.se.api.application.person.PersonService
+import ru.ifmo.se.api.application.person.UpdatePersonCommand
+import ru.ifmo.se.api.application.person.UpdateProfileCommand
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.SortDirection
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonBadRequestException
+import ru.ifmo.se.api.domain.person.PersonFilter
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonRole
 import ru.ifmo.se.api.infrastructure.security.annotation.Authenticated
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.PasswordChangeRequest
-import ru.ifmo.se.api.presentation.dto.request.PersonCreateRequest
-import ru.ifmo.se.api.presentation.dto.request.PersonUpdateRequest
-import ru.ifmo.se.api.presentation.dto.request.ProfileRequest
-import ru.ifmo.se.api.presentation.dto.response.PageResponse
-import ru.ifmo.se.api.presentation.dto.response.PersonResponse
-import ru.ifmo.se.api.presentation.extension.toPageResponse
-import ru.ifmo.se.api.presentation.extension.toSortDirectionOrNull
-import ru.ifmo.se.api.presentation.mapper.PersonResponseMapper
+import ru.ifmo.se.api.presentation.auth.PasswordChangeRequest
+import ru.ifmo.se.api.presentation.common.PageResponse
+import ru.ifmo.se.api.presentation.common.toPageResponse
+import ru.ifmo.se.api.presentation.common.toSortDirectionOrNull
 import java.util.UUID
 
 @Validated

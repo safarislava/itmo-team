@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.contest
 
 import jakarta.persistence.EmbeddedId
 import jakarta.persistence.Entity
@@ -7,6 +7,7 @@ import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.MapsId
 import jakarta.persistence.Table
+import ru.ifmo.se.api.infrastructure.postgres.task.TaskEntity
 
 @Entity
 @Table(name = "contest_task")

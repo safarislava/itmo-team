@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import org.springframework.data.domain.Pageable
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
-import ru.ifmo.se.api.infrastructure.postgres.entity.ApplicationResponseEntity
 import java.time.Instant
 import java.util.UUID
 
@@ -15,7 +14,7 @@ interface JpaApplicationResponseRepository : JpaRepository<ApplicationResponseEn
     @Query(
         """
         SELECT a.id FROM ApplicationEntity a
-        WHERE a.status = ru.ifmo.se.api.domain.model.ApplicationStatus.REVIEW
+        WHERE a.status = ru.ifmo.se.api.domain.recruitment.ApplicationStatus.REVIEW
           AND a.vacancy.team.company.id = :companyId
           AND NOT EXISTS (
               SELECT 1 FROM ApplicationResponseEntity ar

@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.submission
 
 enum class SubmissionStatus {
     QUEUED,

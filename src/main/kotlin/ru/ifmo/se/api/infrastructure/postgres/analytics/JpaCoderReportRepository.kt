@@ -1,7 +1,6 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.analytics
 
 import org.springframework.data.jpa.repository.JpaRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.CoderReportEntity
 import java.time.LocalDate
 import java.util.UUID
 

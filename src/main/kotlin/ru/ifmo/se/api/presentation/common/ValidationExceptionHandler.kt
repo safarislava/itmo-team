@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.advice
+package ru.ifmo.se.api.presentation.common
 
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
@@ -9,7 +9,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.context.request.WebRequest
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler
-import ru.ifmo.se.api.presentation.dto.response.FieldErrorResponse
 import java.net.URI
 
 @RestControllerAdvice

@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.person
 
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.domain.person.PersonRole
 import java.util.UUID
 
 data class PersonUpdateRequest(

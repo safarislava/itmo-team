@@ -8,7 +8,7 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory
 import org.springframework.stereotype.Component
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.body
-import ru.ifmo.se.api.application.port.out.AiCodeDetector
+import ru.ifmo.se.api.application.submission.AiCodeDetector
 import tools.jackson.databind.ObjectMapper
 import java.time.Duration
 

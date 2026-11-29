@@ -1,10 +1,10 @@
-package ru.ifmo.se.api.application.policy
+package ru.ifmo.se.api.application.analytics
 
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.exception.AnalyticsBadRequestException
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.domain.analytics.AnalyticsBadRequestException
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
 import java.time.LocalDate
 
 @Component

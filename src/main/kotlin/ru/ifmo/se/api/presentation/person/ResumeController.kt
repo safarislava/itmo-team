@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.person
 
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
@@ -15,15 +15,13 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.multipart.MultipartFile
-import ru.ifmo.se.api.application.dto.UploadResumeCommand
-import ru.ifmo.se.api.application.service.ResumeService
-import ru.ifmo.se.api.domain.exception.ResumeBadRequestException
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.ResumeId
+import ru.ifmo.se.api.application.person.ResumeService
+import ru.ifmo.se.api.application.person.UploadResumeCommand
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.person.ResumeBadRequestException
+import ru.ifmo.se.api.domain.person.ResumeId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.response.ResumeResponse
-import ru.ifmo.se.api.presentation.mapper.ResumeResponseMapper
 import java.util.UUID
 
 @Validated

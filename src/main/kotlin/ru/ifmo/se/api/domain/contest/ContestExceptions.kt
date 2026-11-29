@@ -1,4 +1,9 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.contest
+
+import ru.ifmo.se.api.domain.common.DomainBadRequestException
+import ru.ifmo.se.api.domain.common.DomainConflictException
+import ru.ifmo.se.api.domain.common.DomainForbiddenException
+import ru.ifmo.se.api.domain.common.DomainNotFoundException
 
 class ContestNotFoundException(
     message: String = "Contest not found.",

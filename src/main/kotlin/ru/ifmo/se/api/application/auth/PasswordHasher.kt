@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.application.port.out
+package ru.ifmo.se.api.application.auth
 
 interface PasswordHasher {
     fun hash(rawPassword: String): String

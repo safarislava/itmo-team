@@ -1,10 +1,7 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.organization
 
-import ru.ifmo.se.api.domain.model.Company
-import ru.ifmo.se.api.domain.model.CompanyFilter
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
 
 interface CompanyRepository {
     fun findById(id: CompanyId): Company?

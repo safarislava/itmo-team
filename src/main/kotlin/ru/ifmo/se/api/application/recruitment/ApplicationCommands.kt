@@ -1,9 +1,10 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.recruitment
 
-import ru.ifmo.se.api.domain.model.ApplicationStatus
-import ru.ifmo.se.api.domain.model.FormId
-import ru.ifmo.se.api.domain.model.ResumeId
-import ru.ifmo.se.api.domain.model.VacancyId
+import ru.ifmo.se.api.application.person.CreateFormCommand
+import ru.ifmo.se.api.domain.person.FormId
+import ru.ifmo.se.api.domain.person.ResumeId
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 
 data class CreateApplicationCommand(
     val vacancyId: VacancyId,

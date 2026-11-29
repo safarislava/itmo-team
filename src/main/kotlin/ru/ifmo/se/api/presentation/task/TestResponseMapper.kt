@@ -1,8 +1,7 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.task
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.dto.TestDetails
-import ru.ifmo.se.api.presentation.dto.response.TestResponse
+import ru.ifmo.se.api.application.task.TestDetails
 
 @Component
 class TestResponseMapper {

@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.recruitment
 
 data class CreateApplicationResponseCommand(
     val motivation: Short,

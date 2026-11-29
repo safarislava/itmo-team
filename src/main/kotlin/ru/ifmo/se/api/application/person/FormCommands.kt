@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.person
 
-import ru.ifmo.se.api.domain.model.WorkFormat
+import ru.ifmo.se.api.domain.vacancy.WorkFormat
 import java.util.UUID
 
 data class CreateFormCommand(

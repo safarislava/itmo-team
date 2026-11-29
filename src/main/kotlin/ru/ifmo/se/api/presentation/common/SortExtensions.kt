@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.presentation.extension
+package ru.ifmo.se.api.presentation.common
 
-import ru.ifmo.se.api.domain.model.SortDirection
+import ru.ifmo.se.api.domain.common.SortDirection
 
 fun String.toSortDirectionOrNull(): SortDirection? =
     when (trim().lowercase()) {

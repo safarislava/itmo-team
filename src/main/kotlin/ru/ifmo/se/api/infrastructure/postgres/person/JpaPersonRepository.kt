@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.infrastructure.postgres.entity.PersonEntity
+import ru.ifmo.se.api.domain.person.PersonRole
 import java.util.Optional
 import java.util.UUID
 

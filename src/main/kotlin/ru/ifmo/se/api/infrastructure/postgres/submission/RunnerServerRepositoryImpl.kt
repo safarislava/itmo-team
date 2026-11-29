@@ -1,11 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.RunnerServer
-import ru.ifmo.se.api.domain.model.RunnerServerId
-import ru.ifmo.se.api.domain.repository.RunnerServerRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.RunnerServerEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaRunnerServerRepository
+import ru.ifmo.se.api.domain.submission.RunnerServer
+import ru.ifmo.se.api.domain.submission.RunnerServerId
+import ru.ifmo.se.api.domain.submission.RunnerServerRepository
 
 @Repository
 class RunnerServerRepositoryImpl(

@@ -1,8 +1,7 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.submission
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Language
-import ru.ifmo.se.api.presentation.dto.response.LanguageResponse
+import ru.ifmo.se.api.domain.submission.Language
 
 @Component
 class LanguageResponseMapper {

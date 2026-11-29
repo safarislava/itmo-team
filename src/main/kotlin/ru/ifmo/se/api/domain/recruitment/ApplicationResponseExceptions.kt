@@ -1,4 +1,8 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.recruitment
+
+import ru.ifmo.se.api.domain.common.DomainConflictException
+import ru.ifmo.se.api.domain.common.DomainForbiddenException
+import ru.ifmo.se.api.domain.common.DomainNotFoundException
 
 class ApplicationResponseNotFoundException(
     message: String = "Application response not found.",

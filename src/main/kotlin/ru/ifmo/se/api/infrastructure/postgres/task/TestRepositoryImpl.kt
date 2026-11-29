@@ -1,13 +1,11 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.task
 
 import org.springframework.stereotype.Repository
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.model.Test
-import ru.ifmo.se.api.domain.model.TestId
-import ru.ifmo.se.api.domain.repository.TestRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.TestEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaTestRepository
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.domain.task.Test
+import ru.ifmo.se.api.domain.task.TestId
+import ru.ifmo.se.api.domain.task.TestRepository
 
 @Repository
 class TestRepositoryImpl(

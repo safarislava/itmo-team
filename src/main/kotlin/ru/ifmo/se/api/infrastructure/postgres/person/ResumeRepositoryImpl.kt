@@ -1,11 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.Resume
-import ru.ifmo.se.api.domain.model.ResumeId
-import ru.ifmo.se.api.domain.repository.ResumeRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.ResumeEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaResumeRepository
+import ru.ifmo.se.api.domain.person.Resume
+import ru.ifmo.se.api.domain.person.ResumeId
+import ru.ifmo.se.api.domain.person.ResumeRepository
 
 @Repository
 class ResumeRepositoryImpl(

@@ -1,8 +1,8 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.task
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.dto.TaskDetails
-import ru.ifmo.se.api.presentation.dto.response.TaskResponse
+import ru.ifmo.se.api.application.task.TaskDetails
+import ru.ifmo.se.api.presentation.person.PersonResponseMapper
 
 @Component
 class TaskResponseMapper(

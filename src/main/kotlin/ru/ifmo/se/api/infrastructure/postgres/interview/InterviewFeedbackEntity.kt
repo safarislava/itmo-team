@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.interview
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -9,7 +9,8 @@ import jakarta.persistence.Id
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.OneToOne
 import jakarta.persistence.Table
-import ru.ifmo.se.api.domain.model.InterviewDecision
+import ru.ifmo.se.api.domain.interview.InterviewDecision
+import ru.ifmo.se.api.infrastructure.postgres.common.BasicEntity
 import java.util.UUID
 
 @Entity

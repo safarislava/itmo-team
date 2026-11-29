@@ -9,8 +9,8 @@ import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource
 import org.springframework.stereotype.Component
 import org.springframework.web.filter.OncePerRequestFilter
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.repository.PersonRepository
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonRepository
 
 @Component
 class JwtAuthenticationFilter(

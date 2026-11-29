@@ -1,11 +1,9 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.recruitment
 
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationScore
-import ru.ifmo.se.api.domain.model.LeaderboardEntry
-import ru.ifmo.se.api.domain.model.LeaderboardFilter
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.contest.LeaderboardEntry
+import ru.ifmo.se.api.domain.contest.LeaderboardFilter
 
 interface ApplicationScoreRepository {
     fun findByApplicationId(applicationId: ApplicationId): ApplicationScore?

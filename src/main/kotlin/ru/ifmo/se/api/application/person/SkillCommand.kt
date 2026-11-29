@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.person
 
 data class SkillCommand(
     val name: String,

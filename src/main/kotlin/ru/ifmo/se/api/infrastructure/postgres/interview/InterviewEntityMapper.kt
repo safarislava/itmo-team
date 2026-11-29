@@ -1,11 +1,10 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.interview
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Interview
-import ru.ifmo.se.api.domain.model.InterviewId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.VacancyId
-import ru.ifmo.se.api.infrastructure.postgres.entity.InterviewEntity
+import ru.ifmo.se.api.domain.interview.Interview
+import ru.ifmo.se.api.domain.interview.InterviewId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 
 @Component
 class InterviewEntityMapper {

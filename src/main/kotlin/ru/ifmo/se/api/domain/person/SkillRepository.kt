@@ -1,7 +1,4 @@
-package ru.ifmo.se.api.domain.repository
-
-import ru.ifmo.se.api.domain.model.Skill
-import ru.ifmo.se.api.domain.model.SkillId
+package ru.ifmo.se.api.domain.person
 
 interface SkillRepository {
     fun findById(id: SkillId): Skill?

@@ -1,7 +1,7 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.person
 
 import jakarta.validation.constraints.Size
-import ru.ifmo.se.api.domain.model.WorkFormat
+import ru.ifmo.se.api.domain.vacancy.WorkFormat
 import java.util.UUID
 
 data class FormRequest(

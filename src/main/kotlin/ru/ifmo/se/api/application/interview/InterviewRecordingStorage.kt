@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.application.port.out
+package ru.ifmo.se.api.application.interview
 
 import java.time.Duration
 

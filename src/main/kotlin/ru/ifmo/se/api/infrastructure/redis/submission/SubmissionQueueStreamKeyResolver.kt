@@ -1,7 +1,7 @@
-package ru.ifmo.se.api.infrastructure.redis.resolver
+package ru.ifmo.se.api.infrastructure.redis.submission
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.infrastructure.redis.KeyResolver
+import ru.ifmo.se.api.infrastructure.redis.common.KeyResolver
 import java.time.Duration
 
 @Component

@@ -1,7 +1,4 @@
-package ru.ifmo.se.api.domain.repository
-
-import ru.ifmo.se.api.domain.model.Language
-import ru.ifmo.se.api.domain.model.LanguageId
+package ru.ifmo.se.api.domain.submission
 
 interface LanguageRepository {
     fun findById(id: LanguageId): Language?

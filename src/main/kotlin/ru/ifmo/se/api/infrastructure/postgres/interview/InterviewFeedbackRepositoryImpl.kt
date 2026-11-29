@@ -1,13 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.interview
 
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.InterviewFeedback
-import ru.ifmo.se.api.domain.model.InterviewId
-import ru.ifmo.se.api.domain.repository.InterviewFeedbackRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.InterviewFeedbackEntity
-import ru.ifmo.se.api.infrastructure.postgres.mapper.InterviewFeedbackEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaInterviewFeedbackRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaInterviewRepository
+import ru.ifmo.se.api.domain.interview.InterviewFeedback
+import ru.ifmo.se.api.domain.interview.InterviewFeedbackRepository
+import ru.ifmo.se.api.domain.interview.InterviewId
 
 @Repository
 class InterviewFeedbackRepositoryImpl(

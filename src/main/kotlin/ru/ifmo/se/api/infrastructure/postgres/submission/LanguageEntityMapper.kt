@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Language
-import ru.ifmo.se.api.domain.model.LanguageId
-import ru.ifmo.se.api.infrastructure.postgres.entity.LanguageEntity
+import ru.ifmo.se.api.domain.submission.Language
+import ru.ifmo.se.api.domain.submission.LanguageId
 
 @Component
 class LanguageEntityMapper {

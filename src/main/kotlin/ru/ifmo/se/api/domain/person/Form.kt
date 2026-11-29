@@ -1,5 +1,6 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.person
 
+import ru.ifmo.se.api.domain.vacancy.WorkFormat
 import java.util.UUID
 
 data class Form(

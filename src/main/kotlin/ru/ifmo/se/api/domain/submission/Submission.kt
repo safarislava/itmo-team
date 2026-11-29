@@ -1,5 +1,8 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.submission
 
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.task.TaskId
 import java.time.Instant
 import java.util.UUID
 

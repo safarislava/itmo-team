@@ -1,15 +1,13 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.analytics
 
 import org.springframework.cache.annotation.Cacheable
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.CoderReport
-import ru.ifmo.se.api.domain.model.CoderReportId
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.TeamId
-import ru.ifmo.se.api.domain.repository.CoderReportRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.CoderReportEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaCoderReportRepository
+import ru.ifmo.se.api.domain.analytics.CoderReport
+import ru.ifmo.se.api.domain.analytics.CoderReportId
+import ru.ifmo.se.api.domain.analytics.CoderReportRepository
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.person.PersonId
 import java.time.LocalDate
 import kotlin.jvm.optionals.getOrNull
 

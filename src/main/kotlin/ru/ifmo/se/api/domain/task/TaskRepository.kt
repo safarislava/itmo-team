@@ -1,10 +1,7 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.task
 
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.Task
-import ru.ifmo.se.api.domain.model.TaskFilter
-import ru.ifmo.se.api.domain.model.TaskId
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
 
 interface TaskRepository {
     fun findById(id: TaskId): Task?

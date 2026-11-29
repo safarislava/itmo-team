@@ -1,6 +1,8 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.contest
 
-import ru.ifmo.se.api.domain.model.ApplicationStatus
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
+import ru.ifmo.se.api.presentation.person.PersonSummaryResponse
+import ru.ifmo.se.api.presentation.recruitment.ScoreMetricsResponse
 import java.util.UUID
 
 data class LeaderboardEntryResponse(

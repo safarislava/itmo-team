@@ -1,9 +1,9 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.vacancy
 
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.PositiveOrZero
 import jakarta.validation.constraints.Size
-import ru.ifmo.se.api.presentation.validation.ValidCity
+import ru.ifmo.se.api.presentation.common.ValidCity
 import java.util.UUID
 
 data class VacancyRequest(

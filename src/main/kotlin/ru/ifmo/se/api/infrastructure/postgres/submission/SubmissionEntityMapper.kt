@@ -1,18 +1,16 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import jakarta.persistence.EntityManager
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.LanguageId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.Submission
-import ru.ifmo.se.api.domain.model.SubmissionId
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.infrastructure.postgres.entity.ContestEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.LanguageEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.PersonEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.SubmissionEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.TaskEntity
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.submission.LanguageId
+import ru.ifmo.se.api.domain.submission.Submission
+import ru.ifmo.se.api.domain.submission.SubmissionId
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.infrastructure.postgres.contest.ContestEntity
+import ru.ifmo.se.api.infrastructure.postgres.person.PersonEntity
+import ru.ifmo.se.api.infrastructure.postgres.task.TaskEntity
 
 @Component
 class SubmissionEntityMapper(

@@ -1,8 +1,8 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.submission
 
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.LanguageId
-import ru.ifmo.se.api.domain.model.TaskId
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.submission.LanguageId
+import ru.ifmo.se.api.domain.task.TaskId
 
 data class CreateSubmissionCommand(
     val contestId: ContestId,

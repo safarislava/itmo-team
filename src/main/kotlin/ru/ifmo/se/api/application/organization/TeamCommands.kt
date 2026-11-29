@@ -1,7 +1,7 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.organization
 
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PersonId
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.person.PersonId
 
 data class CreateTeamCommand(
     val name: String,

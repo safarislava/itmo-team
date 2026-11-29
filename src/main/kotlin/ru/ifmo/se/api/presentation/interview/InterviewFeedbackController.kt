@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.interview
 
 import jakarta.validation.Valid
 import org.springframework.http.ResponseEntity
@@ -10,15 +10,12 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.SaveInterviewFeedbackCommand
-import ru.ifmo.se.api.application.service.InterviewFeedbackService
-import ru.ifmo.se.api.domain.model.InterviewId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.application.interview.InterviewFeedbackService
+import ru.ifmo.se.api.application.interview.SaveInterviewFeedbackCommand
+import ru.ifmo.se.api.domain.interview.InterviewId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.InterviewFeedbackRequest
-import ru.ifmo.se.api.presentation.dto.response.InterviewFeedbackResponse
-import ru.ifmo.se.api.presentation.mapper.InterviewFeedbackResponseMapper
 import java.util.UUID
 
 @Validated

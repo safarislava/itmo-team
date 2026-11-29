@@ -1,19 +1,16 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.organization
 
 import jakarta.persistence.criteria.Predicate
 import org.springframework.data.jpa.domain.Specification
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.Company
-import ru.ifmo.se.api.domain.model.CompanyFilter
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.repository.CompanyRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.CompanyEntity
-import ru.ifmo.se.api.infrastructure.postgres.extension.toPageRequest
-import ru.ifmo.se.api.infrastructure.postgres.extension.toPageResult
-import ru.ifmo.se.api.infrastructure.postgres.mapper.CompanyEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaCompanyRepository
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.organization.Company
+import ru.ifmo.se.api.domain.organization.CompanyFilter
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.CompanyRepository
+import ru.ifmo.se.api.infrastructure.postgres.common.toPageRequest
+import ru.ifmo.se.api.infrastructure.postgres.common.toPageResult
 
 @Repository
 class CompanyRepositoryImpl(

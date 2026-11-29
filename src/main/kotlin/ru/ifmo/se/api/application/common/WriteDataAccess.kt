@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.application.annotation
+package ru.ifmo.se.api.application.common
 
 @Target(AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)

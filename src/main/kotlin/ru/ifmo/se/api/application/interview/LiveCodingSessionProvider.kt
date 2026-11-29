@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.application.port.out
+package ru.ifmo.se.api.application.interview
 
-import ru.ifmo.se.api.domain.model.InterviewId
+import ru.ifmo.se.api.domain.interview.InterviewId
 import java.time.Instant
 
 interface LiveCodingSessionProvider {

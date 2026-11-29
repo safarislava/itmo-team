@@ -1,7 +1,6 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import org.springframework.data.jpa.repository.JpaRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.ApplicationScoreEntity
 import java.util.UUID
 
 interface JpaApplicationScoreRepository : JpaRepository<ApplicationScoreEntity, UUID> {

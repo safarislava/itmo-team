@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.recruitment
 
 data class ApplicationScore(
     val applicationId: ApplicationId,

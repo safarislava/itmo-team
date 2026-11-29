@@ -1,16 +1,13 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.contest
 
 import org.springframework.stereotype.Repository
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.ContestTask
-import ru.ifmo.se.api.domain.model.Task
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.repository.ContestTaskRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.ContestTaskId
-import ru.ifmo.se.api.infrastructure.postgres.mapper.ContestTaskEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.mapper.TaskEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaContestTaskRepository
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.contest.ContestTask
+import ru.ifmo.se.api.domain.contest.ContestTaskRepository
+import ru.ifmo.se.api.domain.task.Task
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.infrastructure.postgres.task.TaskEntityMapper
 
 @Repository
 class ContestTaskRepositoryImpl(

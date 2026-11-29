@@ -1,13 +1,10 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.interview
 
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.Interview
-import ru.ifmo.se.api.domain.model.InterviewFilter
-import ru.ifmo.se.api.domain.model.InterviewId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.VacancyId
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 import java.time.Instant
 
 interface InterviewRepository {

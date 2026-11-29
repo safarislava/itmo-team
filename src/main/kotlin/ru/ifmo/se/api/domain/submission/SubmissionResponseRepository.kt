@@ -1,7 +1,4 @@
-package ru.ifmo.se.api.domain.repository
-
-import ru.ifmo.se.api.domain.model.SubmissionId
-import ru.ifmo.se.api.domain.model.SubmissionResponse
+package ru.ifmo.se.api.domain.submission
 
 interface SubmissionResponseRepository {
     fun findById(submissionId: SubmissionId): SubmissionResponse?

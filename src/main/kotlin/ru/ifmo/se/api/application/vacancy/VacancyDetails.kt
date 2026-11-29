@@ -1,9 +1,9 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.vacancy
 
-import ru.ifmo.se.api.domain.model.Company
-import ru.ifmo.se.api.domain.model.Skill
-import ru.ifmo.se.api.domain.model.Team
-import ru.ifmo.se.api.domain.model.Vacancy
+import ru.ifmo.se.api.domain.organization.Company
+import ru.ifmo.se.api.domain.organization.Team
+import ru.ifmo.se.api.domain.person.Skill
+import ru.ifmo.se.api.domain.vacancy.Vacancy
 
 data class VacancyDetails(
     val vacancy: Vacancy,

@@ -1,16 +1,16 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.analytics
 
 import org.springframework.cache.annotation.Cacheable
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.ApplicationStatus
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.HiringApplicationsMetrics
-import ru.ifmo.se.api.domain.model.HiringStatistics
-import ru.ifmo.se.api.domain.model.TeamId
-import ru.ifmo.se.api.domain.model.VacancyStatus
-import ru.ifmo.se.api.domain.repository.HiringAnalyticsRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaApplicationRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaVacancyRepository
+import ru.ifmo.se.api.domain.analytics.HiringAnalyticsRepository
+import ru.ifmo.se.api.domain.analytics.HiringApplicationsMetrics
+import ru.ifmo.se.api.domain.analytics.HiringStatistics
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
+import ru.ifmo.se.api.infrastructure.postgres.recruitment.JpaApplicationRepository
+import ru.ifmo.se.api.infrastructure.postgres.vacancy.JpaVacancyRepository
 import java.time.LocalDate
 import java.time.ZoneId
 

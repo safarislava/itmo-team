@@ -1,12 +1,10 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import jakarta.persistence.EntityManager
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.RunnerServerId
-import ru.ifmo.se.api.domain.model.SubmissionId
-import ru.ifmo.se.api.domain.model.SubmissionResponse
-import ru.ifmo.se.api.infrastructure.postgres.entity.RunnerServerEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.SubmissionResponseEntity
+import ru.ifmo.se.api.domain.submission.RunnerServerId
+import ru.ifmo.se.api.domain.submission.SubmissionId
+import ru.ifmo.se.api.domain.submission.SubmissionResponse
 
 @Component
 class SubmissionResponseEntityMapper(

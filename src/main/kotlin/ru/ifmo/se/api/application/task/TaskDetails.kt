@@ -1,7 +1,7 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.task
 
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.Task
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.task.Task
 
 data class TaskDetails(
     val task: Task,

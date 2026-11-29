@@ -1,5 +1,6 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.recruitment
 
+import ru.ifmo.se.api.domain.common.uuidV7
 import java.util.UUID
 
 @JvmInline

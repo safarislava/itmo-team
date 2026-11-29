@@ -1,14 +1,12 @@
-package ru.ifmo.se.api.application.policy
+package ru.ifmo.se.api.application.person
 
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.dto.CreatePersonCommand
-import ru.ifmo.se.api.application.dto.UpdatePersonCommand
-import ru.ifmo.se.api.domain.exception.PersonBadRequestException
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonFilter
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonBadRequestException
+import ru.ifmo.se.api.domain.person.PersonFilter
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonRole
 
 @Component
 class PersonPolicy {

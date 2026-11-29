@@ -1,17 +1,14 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import org.springframework.cache.annotation.CacheEvict
 import org.springframework.cache.annotation.Cacheable
 import org.springframework.cache.annotation.Caching
 import org.springframework.stereotype.Repository
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.domain.model.Skill
-import ru.ifmo.se.api.domain.model.SkillId
-import ru.ifmo.se.api.domain.repository.SkillRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.SkillEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaFormRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaSkillRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaVacancyRepository
+import ru.ifmo.se.api.domain.person.Skill
+import ru.ifmo.se.api.domain.person.SkillId
+import ru.ifmo.se.api.domain.person.SkillRepository
+import ru.ifmo.se.api.infrastructure.postgres.vacancy.JpaVacancyRepository
 
 @Repository
 class SkillRepositoryImpl(

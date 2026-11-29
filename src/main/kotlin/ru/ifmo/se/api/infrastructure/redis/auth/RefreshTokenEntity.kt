@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.redis.entity
+package ru.ifmo.se.api.infrastructure.redis.auth
 
 import java.time.Instant
 import java.util.UUID

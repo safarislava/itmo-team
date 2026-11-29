@@ -1,5 +1,6 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.vacancy
 
+import ru.ifmo.se.api.domain.organization.CompanyId
 import java.time.Instant
 
 data class VacancySummary(

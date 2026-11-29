@@ -1,13 +1,12 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.vacancy
 
 import jakarta.persistence.EntityManager
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.SkillId
-import ru.ifmo.se.api.domain.model.TeamId
-import ru.ifmo.se.api.domain.model.Vacancy
-import ru.ifmo.se.api.domain.model.VacancyId
-import ru.ifmo.se.api.infrastructure.postgres.entity.TeamEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.VacancyEntity
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.person.SkillId
+import ru.ifmo.se.api.domain.vacancy.Vacancy
+import ru.ifmo.se.api.domain.vacancy.VacancyId
+import ru.ifmo.se.api.infrastructure.postgres.organization.TeamEntity
 
 @Component
 class VacancyEntityMapper(

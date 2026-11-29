@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.validation
+package ru.ifmo.se.api.presentation.common
 
 import jakarta.validation.Constraint
 import jakarta.validation.Payload

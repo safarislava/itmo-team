@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.application.port.out
+package ru.ifmo.se.api.application.auth
 
 interface TokenHasher {
     fun hash(token: String): String

@@ -1,7 +1,5 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.recruitment
 
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationReservation
 import java.time.Instant
 
 interface ApplicationReservationRepository {

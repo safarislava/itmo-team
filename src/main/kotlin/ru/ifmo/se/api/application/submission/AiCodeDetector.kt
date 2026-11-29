@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.application.port.out
+package ru.ifmo.se.api.application.submission
 
 interface AiCodeDetector {
     fun detect(

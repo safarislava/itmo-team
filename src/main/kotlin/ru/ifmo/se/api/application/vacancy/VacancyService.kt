@@ -1,35 +1,29 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.vacancy
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.dto.CreateVacancyCommand
-import ru.ifmo.se.api.application.dto.UpdateVacancyCommand
-import ru.ifmo.se.api.application.dto.UpdateVacancyStatusCommand
-import ru.ifmo.se.api.application.dto.VacancyDetails
-import ru.ifmo.se.api.application.dto.VacancyStatusResultDto
-import ru.ifmo.se.api.application.policy.VacancyPolicy
-import ru.ifmo.se.api.application.port.out.EmailService
-import ru.ifmo.se.api.domain.exception.CompanyNotFoundException
-import ru.ifmo.se.api.domain.exception.TeamNotFoundException
-import ru.ifmo.se.api.domain.exception.VacancyBadRequestException
-import ru.ifmo.se.api.domain.exception.VacancyNotFoundException
-import ru.ifmo.se.api.domain.model.ApplicationStatus
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.Vacancy
-import ru.ifmo.se.api.domain.model.VacancyFilter
-import ru.ifmo.se.api.domain.model.VacancyId
-import ru.ifmo.se.api.domain.model.VacancyStatus
-import ru.ifmo.se.api.domain.model.VacancySummary
-import ru.ifmo.se.api.domain.repository.ApplicationRepository
-import ru.ifmo.se.api.domain.repository.CompanyRepository
-import ru.ifmo.se.api.domain.repository.PersonRepository
-import ru.ifmo.se.api.domain.repository.SkillRepository
-import ru.ifmo.se.api.domain.repository.TeamRepository
-import ru.ifmo.se.api.domain.repository.VacancyRepository
+import ru.ifmo.se.api.application.common.EmailService
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.organization.CompanyNotFoundException
+import ru.ifmo.se.api.domain.organization.CompanyRepository
+import ru.ifmo.se.api.domain.organization.TeamNotFoundException
+import ru.ifmo.se.api.domain.organization.TeamRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRepository
+import ru.ifmo.se.api.domain.person.SkillRepository
+import ru.ifmo.se.api.domain.recruitment.ApplicationRepository
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
+import ru.ifmo.se.api.domain.vacancy.Vacancy
+import ru.ifmo.se.api.domain.vacancy.VacancyBadRequestException
+import ru.ifmo.se.api.domain.vacancy.VacancyFilter
+import ru.ifmo.se.api.domain.vacancy.VacancyId
+import ru.ifmo.se.api.domain.vacancy.VacancyNotFoundException
+import ru.ifmo.se.api.domain.vacancy.VacancyRepository
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
+import ru.ifmo.se.api.domain.vacancy.VacancySummary
 import java.time.Instant
 
 @Service
@@ -196,7 +190,7 @@ class VacancyService(
         return VacancyDetails(vacancy = vacancy, team = team, company = company, skills = skills)
     }
 
-    private fun validateSkillIds(skillIds: List<ru.ifmo.se.api.domain.model.SkillId>) {
+    private fun validateSkillIds(skillIds: List<ru.ifmo.se.api.domain.person.SkillId>) {
         if (skillIds.isEmpty()) return
         val existingSkillIds = skillRepository.findAllById(skillIds).map { it.id }.toSet()
         val missingSkillId = skillIds.firstOrNull { it !in existingSkillIds }

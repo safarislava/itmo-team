@@ -1,12 +1,10 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.interview
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.dto.InterviewDetails
-import ru.ifmo.se.api.application.port.out.LiveCodingSessionCredentials
-import ru.ifmo.se.api.presentation.dto.response.IceServerResponse
-import ru.ifmo.se.api.presentation.dto.response.InterviewResponse
-import ru.ifmo.se.api.presentation.dto.response.LiveSessionResponse
-import ru.ifmo.se.api.presentation.dto.response.VacancySummaryResponse
+import ru.ifmo.se.api.application.interview.InterviewDetails
+import ru.ifmo.se.api.application.interview.LiveCodingSessionCredentials
+import ru.ifmo.se.api.presentation.person.PersonResponseMapper
+import ru.ifmo.se.api.presentation.vacancy.VacancySummaryResponse
 
 @Component
 class InterviewResponseMapper(

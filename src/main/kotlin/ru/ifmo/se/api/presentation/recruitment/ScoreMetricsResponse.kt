@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.recruitment
 
 data class ScoreMetricsResponse(
     val motivation: Short,

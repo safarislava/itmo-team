@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.organization
 
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Max
@@ -15,23 +15,19 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.CreateCompanyCommand
-import ru.ifmo.se.api.application.dto.UpdateCompanyCommand
-import ru.ifmo.se.api.application.service.CompanyService
-import ru.ifmo.se.api.domain.exception.CompanyBadRequestException
-import ru.ifmo.se.api.domain.model.CompanyFilter
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.SortDirection
+import ru.ifmo.se.api.application.organization.CompanyService
+import ru.ifmo.se.api.application.organization.CreateCompanyCommand
+import ru.ifmo.se.api.application.organization.UpdateCompanyCommand
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.SortDirection
+import ru.ifmo.se.api.domain.organization.CompanyBadRequestException
+import ru.ifmo.se.api.domain.organization.CompanyFilter
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.person.PersonRole
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.CompanyCreateRequest
-import ru.ifmo.se.api.presentation.dto.request.CompanyRequest
-import ru.ifmo.se.api.presentation.dto.response.CompanyResponse
-import ru.ifmo.se.api.presentation.dto.response.PageResponse
-import ru.ifmo.se.api.presentation.extension.toPageResponse
-import ru.ifmo.se.api.presentation.extension.toSortDirectionOrNull
-import ru.ifmo.se.api.presentation.mapper.CompanyResponseMapper
+import ru.ifmo.se.api.presentation.common.PageResponse
+import ru.ifmo.se.api.presentation.common.toPageResponse
+import ru.ifmo.se.api.presentation.common.toSortDirectionOrNull
 import java.util.UUID
 
 @Validated

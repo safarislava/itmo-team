@@ -1,4 +1,7 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.interview
+
+import ru.ifmo.se.api.domain.common.DomainBadRequestException
+import ru.ifmo.se.api.domain.common.DomainNotFoundException
 
 class InterviewFeedbackNotFoundException(
     message: String = "Interview feedback not found.",

@@ -1,10 +1,9 @@
-package ru.ifmo.se.api.application.listener
+package ru.ifmo.se.api.application.submission
 
 import org.springframework.stereotype.Component
 import org.springframework.transaction.event.TransactionPhase
 import org.springframework.transaction.event.TransactionalEventListener
-import ru.ifmo.se.api.application.service.SubmissionAiScoreService
-import ru.ifmo.se.api.domain.event.SubmissionCreatedEvent
+import ru.ifmo.se.api.domain.submission.SubmissionCreatedEvent
 
 @Component
 class SubmissionAiScoreEventListener(

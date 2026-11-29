@@ -1,9 +1,9 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.interview
 
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank
-import ru.ifmo.se.api.domain.model.InterviewDecision
+import ru.ifmo.se.api.domain.interview.InterviewDecision
 
 data class InterviewFeedbackRequest(
     @field:NotBlank

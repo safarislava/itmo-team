@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.redis
+package ru.ifmo.se.api.infrastructure.redis.submission
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 

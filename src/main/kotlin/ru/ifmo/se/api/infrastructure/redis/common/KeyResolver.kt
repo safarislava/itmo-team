@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.redis
+package ru.ifmo.se.api.infrastructure.redis.common
 
 import java.time.Duration
 

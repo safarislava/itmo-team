@@ -1,9 +1,7 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.organization
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Company
-import ru.ifmo.se.api.presentation.dto.response.CompanyResponse
-import ru.ifmo.se.api.presentation.dto.response.CompanySummaryResponse
+import ru.ifmo.se.api.domain.organization.Company
 
 @Component
 class CompanyResponseMapper {

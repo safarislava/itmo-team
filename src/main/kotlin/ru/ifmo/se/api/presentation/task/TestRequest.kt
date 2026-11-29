@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.task
 
 data class TestRequest(
     val input: String,

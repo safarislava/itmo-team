@@ -1,8 +1,7 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.interview
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.InterviewFeedback
-import ru.ifmo.se.api.presentation.dto.response.InterviewFeedbackResponse
+import ru.ifmo.se.api.domain.interview.InterviewFeedback
 
 @Component
 class InterviewFeedbackResponseMapper {

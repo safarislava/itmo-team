@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.organization
 
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size

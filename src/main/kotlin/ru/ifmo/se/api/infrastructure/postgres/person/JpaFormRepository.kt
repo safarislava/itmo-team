@@ -1,10 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
-import ru.ifmo.se.api.infrastructure.postgres.entity.FormEntity
 import java.util.UUID
 
 interface JpaFormRepository : JpaRepository<FormEntity, UUID> {

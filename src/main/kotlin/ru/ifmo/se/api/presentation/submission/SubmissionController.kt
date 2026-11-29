@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.submission
 
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Max
@@ -15,25 +15,22 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.CreateSubmissionCommand
-import ru.ifmo.se.api.application.service.SubmissionService
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.LanguageId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.SortDirection
-import ru.ifmo.se.api.domain.model.SubmissionFilter
-import ru.ifmo.se.api.domain.model.SubmissionId
-import ru.ifmo.se.api.domain.model.SubmissionStatus
-import ru.ifmo.se.api.domain.model.TaskId
+import ru.ifmo.se.api.application.submission.CreateSubmissionCommand
+import ru.ifmo.se.api.application.submission.SubmissionService
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.SortDirection
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.submission.LanguageId
+import ru.ifmo.se.api.domain.submission.SubmissionFilter
+import ru.ifmo.se.api.domain.submission.SubmissionId
+import ru.ifmo.se.api.domain.submission.SubmissionStatus
+import ru.ifmo.se.api.domain.task.TaskId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.SubmissionRequest
-import ru.ifmo.se.api.presentation.dto.response.PageResponse
-import ru.ifmo.se.api.presentation.dto.response.SubmissionResponse
-import ru.ifmo.se.api.presentation.extension.toPageResponse
-import ru.ifmo.se.api.presentation.mapper.SubmissionResponseMapper
+import ru.ifmo.se.api.presentation.common.PageResponse
+import ru.ifmo.se.api.presentation.common.toPageResponse
 import java.util.UUID
 
 @Validated

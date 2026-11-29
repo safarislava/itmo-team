@@ -1,7 +1,7 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.task
 
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.model.TestId
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.domain.task.TestId
 
 data class TestDetails(
     val id: TestId,

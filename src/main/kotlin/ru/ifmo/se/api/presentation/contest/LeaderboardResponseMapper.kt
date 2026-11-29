@@ -1,10 +1,10 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.contest
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.LeaderboardEntry
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.presentation.dto.response.LeaderboardEntryResponse
-import ru.ifmo.se.api.presentation.dto.response.PersonSummaryResponse
+import ru.ifmo.se.api.domain.contest.LeaderboardEntry
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.presentation.person.PersonSummaryResponse
+import ru.ifmo.se.api.presentation.recruitment.ScoreMetricsResponseMapper
 
 @Component
 class LeaderboardResponseMapper(

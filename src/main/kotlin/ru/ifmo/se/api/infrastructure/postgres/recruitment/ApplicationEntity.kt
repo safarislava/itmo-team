@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -9,7 +9,12 @@ import jakarta.persistence.Id
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
-import ru.ifmo.se.api.domain.model.ApplicationStatus
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
+import ru.ifmo.se.api.infrastructure.postgres.common.BasicEntity
+import ru.ifmo.se.api.infrastructure.postgres.person.FormEntity
+import ru.ifmo.se.api.infrastructure.postgres.person.PersonEntity
+import ru.ifmo.se.api.infrastructure.postgres.person.ResumeEntity
+import ru.ifmo.se.api.infrastructure.postgres.vacancy.VacancyEntity
 import java.util.UUID
 
 @Entity

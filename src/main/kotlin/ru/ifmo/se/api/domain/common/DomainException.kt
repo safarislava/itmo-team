@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.common
 
 abstract class DomainException(
     message: String,

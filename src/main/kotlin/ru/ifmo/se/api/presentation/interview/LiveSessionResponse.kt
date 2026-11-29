@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.interview
 
 import java.time.Instant
 import java.util.UUID

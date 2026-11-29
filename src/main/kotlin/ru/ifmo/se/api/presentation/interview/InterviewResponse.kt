@@ -1,6 +1,8 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.interview
 
-import ru.ifmo.se.api.domain.model.InterviewStatus
+import ru.ifmo.se.api.domain.interview.InterviewStatus
+import ru.ifmo.se.api.presentation.person.PersonSummaryResponse
+import ru.ifmo.se.api.presentation.vacancy.VacancySummaryResponse
 import java.time.Instant
 import java.util.UUID
 

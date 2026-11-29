@@ -1,13 +1,9 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.person
 
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonFilter
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.TeamId
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamId
 
 interface PersonRepository {
     fun findById(id: PersonId): Person?

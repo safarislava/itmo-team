@@ -1,7 +1,7 @@
 package ru.ifmo.se.api.infrastructure.cache.resolver
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.SkillId
+import ru.ifmo.se.api.domain.person.SkillId
 import ru.ifmo.se.api.infrastructure.cache.CacheKeyResolver
 import java.time.Duration
 

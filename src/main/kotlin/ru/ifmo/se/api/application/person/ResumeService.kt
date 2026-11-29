@@ -1,20 +1,17 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.person
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.dto.UploadResumeCommand
-import ru.ifmo.se.api.application.policy.ResumePolicy
-import ru.ifmo.se.api.application.port.out.ResumeStorage
-import ru.ifmo.se.api.domain.exception.ResumeLockedException
-import ru.ifmo.se.api.domain.exception.ResumeNotFoundException
-import ru.ifmo.se.api.domain.model.ApplicationStatus
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.Resume
-import ru.ifmo.se.api.domain.model.ResumeId
-import ru.ifmo.se.api.domain.repository.ApplicationRepository
-import ru.ifmo.se.api.domain.repository.ResumeRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.Resume
+import ru.ifmo.se.api.domain.person.ResumeId
+import ru.ifmo.se.api.domain.person.ResumeLockedException
+import ru.ifmo.se.api.domain.person.ResumeNotFoundException
+import ru.ifmo.se.api.domain.person.ResumeRepository
+import ru.ifmo.se.api.domain.recruitment.ApplicationRepository
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
 
 @Service
 class ResumeService(

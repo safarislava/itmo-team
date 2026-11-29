@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.organization
 
 data class CreateCompanyCommand(
     val name: String,

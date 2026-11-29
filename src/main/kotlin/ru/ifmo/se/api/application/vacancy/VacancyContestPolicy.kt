@@ -1,13 +1,13 @@
-package ru.ifmo.se.api.application.policy
+package ru.ifmo.se.api.application.vacancy
 
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.exception.VacancyClosedOrArchivedException
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.Team
-import ru.ifmo.se.api.domain.model.Vacancy
-import ru.ifmo.se.api.domain.model.VacancyStatus
+import ru.ifmo.se.api.domain.organization.Team
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.vacancy.Vacancy
+import ru.ifmo.se.api.domain.vacancy.VacancyClosedOrArchivedException
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
 
 @Component
 class VacancyContestPolicy {

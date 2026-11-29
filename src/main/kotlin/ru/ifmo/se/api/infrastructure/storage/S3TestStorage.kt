@@ -1,9 +1,9 @@
 package ru.ifmo.se.api.infrastructure.storage
 
 import org.springframework.stereotype.Service
-import ru.ifmo.se.api.application.port.out.TestStorage
-import ru.ifmo.se.api.application.port.out.TestStorageKeys
-import ru.ifmo.se.api.domain.model.TestId
+import ru.ifmo.se.api.application.task.TestStorage
+import ru.ifmo.se.api.application.task.TestStorageKeys
+import ru.ifmo.se.api.domain.task.TestId
 
 @Service
 class S3TestStorage(

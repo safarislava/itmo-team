@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.person
 
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
@@ -14,15 +14,12 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.SkillCommand
-import ru.ifmo.se.api.application.service.SkillService
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.SkillId
+import ru.ifmo.se.api.application.person.SkillCommand
+import ru.ifmo.se.api.application.person.SkillService
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.person.SkillId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.SkillRequest
-import ru.ifmo.se.api.presentation.dto.response.SkillResponse
-import ru.ifmo.se.api.presentation.mapper.SkillResponseMapper
 import java.util.UUID
 
 @Validated

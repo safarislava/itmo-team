@@ -1,8 +1,6 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.contest
 
 import org.springframework.data.jpa.repository.JpaRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.ContestTaskEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.ContestTaskId
 import java.util.UUID
 
 interface JpaContestTaskRepository : JpaRepository<ContestTaskEntity, ContestTaskId> {

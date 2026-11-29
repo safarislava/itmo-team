@@ -1,9 +1,7 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.contest
 
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.ContestTask
-import ru.ifmo.se.api.domain.model.Task
-import ru.ifmo.se.api.domain.model.TaskId
+import ru.ifmo.se.api.domain.task.Task
+import ru.ifmo.se.api.domain.task.TaskId
 
 interface ContestTaskRepository {
     fun findById(

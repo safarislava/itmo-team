@@ -1,13 +1,12 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Application
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.FormId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.ResumeId
-import ru.ifmo.se.api.domain.model.VacancyId
-import ru.ifmo.se.api.infrastructure.postgres.entity.ApplicationEntity
+import ru.ifmo.se.api.domain.person.FormId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.ResumeId
+import ru.ifmo.se.api.domain.recruitment.Application
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 
 @Component
 class ApplicationEntityMapper {

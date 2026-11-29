@@ -1,9 +1,9 @@
-package ru.ifmo.se.api.presentation.validation
+package ru.ifmo.se.api.presentation.common
 
 import jakarta.validation.ConstraintValidator
 import jakarta.validation.ConstraintValidatorContext
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.port.out.CityValidator
+import ru.ifmo.se.api.application.common.CityValidator
 
 @Component
 class CityConstraintValidator(

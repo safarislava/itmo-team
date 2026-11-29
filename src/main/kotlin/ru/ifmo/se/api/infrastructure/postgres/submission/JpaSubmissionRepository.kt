@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
@@ -9,7 +9,6 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
-import ru.ifmo.se.api.infrastructure.postgres.entity.SubmissionEntity
 import java.time.Instant
 import java.util.Optional
 import java.util.UUID
@@ -43,9 +42,9 @@ interface JpaSubmissionRepository :
         """
         SELECT s.id
         FROM SubmissionEntity s
-        WHERE s.status = ru.ifmo.se.api.domain.model.SubmissionStatus.QUEUED
+        WHERE s.status = ru.ifmo.se.api.domain.submission.SubmissionStatus.QUEUED
            OR (
-               s.status = ru.ifmo.se.api.domain.model.SubmissionStatus.RUNNING
+               s.status = ru.ifmo.se.api.domain.submission.SubmissionStatus.RUNNING
                AND s.leaseUntil < :now
            )
         ORDER BY s.submittedAt ASC

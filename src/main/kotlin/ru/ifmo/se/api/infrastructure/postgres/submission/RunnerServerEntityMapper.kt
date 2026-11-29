@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.RunnerServer
-import ru.ifmo.se.api.domain.model.RunnerServerId
-import ru.ifmo.se.api.infrastructure.postgres.entity.RunnerServerEntity
+import ru.ifmo.se.api.domain.submission.RunnerServer
+import ru.ifmo.se.api.domain.submission.RunnerServerId
 
 @Component
 class RunnerServerEntityMapper {

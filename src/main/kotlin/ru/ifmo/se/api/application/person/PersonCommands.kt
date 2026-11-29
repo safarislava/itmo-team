@@ -1,8 +1,8 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.person
 
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.TeamId
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.person.PersonRole
 
 data class CreatePersonCommand(
     val name: String,

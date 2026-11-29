@@ -1,9 +1,9 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.person
 
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.domain.person.PersonRole
 import java.util.UUID
 
 data class PersonCreateRequest(

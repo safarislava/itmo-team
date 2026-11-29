@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.submission
 
 import jakarta.persistence.CascadeType
 import jakarta.persistence.Column
@@ -12,7 +12,11 @@ import jakarta.persistence.ManyToOne
 import jakarta.persistence.OneToOne
 import jakarta.persistence.PrimaryKeyJoinColumn
 import jakarta.persistence.Table
-import ru.ifmo.se.api.domain.model.SubmissionStatus
+import ru.ifmo.se.api.domain.submission.SubmissionStatus
+import ru.ifmo.se.api.infrastructure.postgres.common.BasicEntity
+import ru.ifmo.se.api.infrastructure.postgres.contest.ContestEntity
+import ru.ifmo.se.api.infrastructure.postgres.person.PersonEntity
+import ru.ifmo.se.api.infrastructure.postgres.task.TaskEntity
 import java.time.Instant
 import java.util.UUID
 

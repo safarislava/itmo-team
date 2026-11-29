@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.application.port.out
+package ru.ifmo.se.api.application.task
 
-import ru.ifmo.se.api.domain.model.TestId
+import ru.ifmo.se.api.domain.task.TestId
 
 data class TestStorageKeys(
     val inputKey: String,

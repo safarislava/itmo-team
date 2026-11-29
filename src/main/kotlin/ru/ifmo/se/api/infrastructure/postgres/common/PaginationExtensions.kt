@@ -1,11 +1,11 @@
-package ru.ifmo.se.api.infrastructure.postgres.extension
+package ru.ifmo.se.api.infrastructure.postgres.common
 
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.SortDirection
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.common.SortDirection
 
 fun SortDirection.toSpringDirection(): Sort.Direction = if (this == SortDirection.DESC) Sort.Direction.DESC else Sort.Direction.ASC
 

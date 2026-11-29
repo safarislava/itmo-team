@@ -1,11 +1,9 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.organization
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.dto.TeamDetails
-import ru.ifmo.se.api.domain.model.Team
-import ru.ifmo.se.api.presentation.dto.response.PersonSummaryResponse
-import ru.ifmo.se.api.presentation.dto.response.TeamResponse
-import ru.ifmo.se.api.presentation.dto.response.TeamSummaryResponse
+import ru.ifmo.se.api.application.organization.TeamDetails
+import ru.ifmo.se.api.domain.organization.Team
+import ru.ifmo.se.api.presentation.person.PersonSummaryResponse
 
 @Component
 class TeamResponseMapper(

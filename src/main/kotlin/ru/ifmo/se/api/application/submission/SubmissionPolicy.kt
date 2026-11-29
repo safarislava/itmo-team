@@ -1,12 +1,12 @@
-package ru.ifmo.se.api.application.policy
+package ru.ifmo.se.api.application.submission
 
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.Submission
-import ru.ifmo.se.api.domain.model.SubmissionFilter
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.submission.Submission
+import ru.ifmo.se.api.domain.submission.SubmissionFilter
 
 @Component
 class SubmissionPolicy {

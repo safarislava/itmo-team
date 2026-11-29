@@ -1,12 +1,8 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.vacancy
 
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.Vacancy
-import ru.ifmo.se.api.domain.model.VacancyFilter
-import ru.ifmo.se.api.domain.model.VacancyId
-import ru.ifmo.se.api.domain.model.VacancySummary
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.contest.ContestId
 
 interface VacancyRepository {
     fun findById(id: VacancyId): Vacancy?

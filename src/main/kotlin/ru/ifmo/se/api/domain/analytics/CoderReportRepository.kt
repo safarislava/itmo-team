@@ -1,10 +1,8 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.analytics
 
-import ru.ifmo.se.api.domain.model.CoderReport
-import ru.ifmo.se.api.domain.model.CoderReportId
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.TeamId
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.person.PersonId
 import java.time.LocalDate
 
 interface CoderReportRepository {

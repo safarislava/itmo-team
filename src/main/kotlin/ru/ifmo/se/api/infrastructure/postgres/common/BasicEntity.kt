@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.common
 
 import jakarta.persistence.MappedSuperclass
 import org.hibernate.proxy.HibernateProxy

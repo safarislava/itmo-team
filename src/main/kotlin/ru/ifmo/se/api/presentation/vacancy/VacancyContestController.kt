@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.vacancy
 
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.annotation.AuthenticationPrincipal
@@ -9,14 +9,14 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.service.VacancyContestService
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.VacancyId
+import ru.ifmo.se.api.application.vacancy.VacancyContestService
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.response.ContestResponse
-import ru.ifmo.se.api.presentation.mapper.ContestResponseMapper
+import ru.ifmo.se.api.presentation.contest.ContestResponse
+import ru.ifmo.se.api.presentation.contest.ContestResponseMapper
 import java.util.UUID
 
 @Validated

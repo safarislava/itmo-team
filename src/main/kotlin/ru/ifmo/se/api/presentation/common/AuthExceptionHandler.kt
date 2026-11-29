@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.advice
+package ru.ifmo.se.api.presentation.common
 
 import org.springframework.http.HttpStatus
 import org.springframework.http.ProblemDetail

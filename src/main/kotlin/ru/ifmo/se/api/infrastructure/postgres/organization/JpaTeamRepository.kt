@@ -1,8 +1,7 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.organization
 
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor
-import ru.ifmo.se.api.infrastructure.postgres.entity.TeamEntity
 import java.util.Optional
 import java.util.UUID
 

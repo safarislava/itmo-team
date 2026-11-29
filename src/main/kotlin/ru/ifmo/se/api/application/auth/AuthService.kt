@@ -1,25 +1,17 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.auth
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.dto.AuthResult
-import ru.ifmo.se.api.application.dto.LoginCommand
-import ru.ifmo.se.api.application.dto.RegisterCommand
-import ru.ifmo.se.api.application.port.out.AccessTokenGenerator
-import ru.ifmo.se.api.application.port.out.PasswordHasher
-import ru.ifmo.se.api.application.port.out.RefreshTokenGenerator
-import ru.ifmo.se.api.application.port.out.RefreshTokenPolicy
-import ru.ifmo.se.api.application.port.out.TokenHasher
-import ru.ifmo.se.api.domain.exception.InvalidCredentialsException
-import ru.ifmo.se.api.domain.exception.InvalidRefreshTokenException
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.RefreshToken
-import ru.ifmo.se.api.domain.repository.PersonRepository
-import ru.ifmo.se.api.domain.repository.RefreshTokenRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.auth.InvalidCredentialsException
+import ru.ifmo.se.api.domain.auth.InvalidRefreshTokenException
+import ru.ifmo.se.api.domain.auth.RefreshToken
+import ru.ifmo.se.api.domain.auth.RefreshTokenRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonRepository
+import ru.ifmo.se.api.domain.person.PersonRole
 import java.time.Instant
 
 @Service

@@ -1,7 +1,6 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import org.springframework.data.jpa.repository.JpaRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.ApplicationReservationEntity
 import java.time.Instant
 import java.util.UUID
 

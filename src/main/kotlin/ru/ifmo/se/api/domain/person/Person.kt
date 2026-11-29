@@ -1,4 +1,7 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.person
+
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamId
 
 data class Person(
     val id: PersonId,

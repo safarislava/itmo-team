@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.interview
 
-import ru.ifmo.se.api.domain.model.InterviewDecision
+import ru.ifmo.se.api.domain.interview.InterviewDecision
 import java.util.UUID
 
 data class InterviewFeedbackResponse(

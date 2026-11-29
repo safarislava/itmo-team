@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.infrastructure.postgres.projection
+package ru.ifmo.se.api.infrastructure.postgres.vacancy
 
-import ru.ifmo.se.api.domain.model.VacancyStatus
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
 import java.time.Instant
 import java.util.UUID
 

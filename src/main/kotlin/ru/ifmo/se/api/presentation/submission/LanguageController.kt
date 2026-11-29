@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.submission
 
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
@@ -13,16 +13,13 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.LanguageCommand
-import ru.ifmo.se.api.application.service.LanguageService
-import ru.ifmo.se.api.domain.model.LanguageId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.application.submission.LanguageCommand
+import ru.ifmo.se.api.application.submission.LanguageService
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.submission.LanguageId
 import ru.ifmo.se.api.infrastructure.security.annotation.Authenticated
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.LanguageRequest
-import ru.ifmo.se.api.presentation.dto.response.LanguageResponse
-import ru.ifmo.se.api.presentation.mapper.LanguageResponseMapper
 import java.util.UUID
 
 @Validated

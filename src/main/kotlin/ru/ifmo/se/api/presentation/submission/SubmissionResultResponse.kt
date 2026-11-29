@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.submission
 
-import ru.ifmo.se.api.domain.model.SubmissionVerdict
+import ru.ifmo.se.api.domain.submission.SubmissionVerdict
 
 data class SubmissionResultResponse(
     val verdict: SubmissionVerdict?,

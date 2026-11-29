@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.contest
 
 import jakarta.persistence.Column
 import jakarta.persistence.Embeddable

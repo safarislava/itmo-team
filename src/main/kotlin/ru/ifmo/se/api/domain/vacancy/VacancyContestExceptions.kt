@@ -1,4 +1,7 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.vacancy
+
+import ru.ifmo.se.api.domain.common.DomainConflictException
+import ru.ifmo.se.api.domain.common.DomainNotFoundException
 
 class VacancyContestAlreadyStartedException(
     message: String = "The contest has already started.",

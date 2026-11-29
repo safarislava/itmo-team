@@ -1,4 +1,6 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.auth
+
+import ru.ifmo.se.api.domain.common.DomainUnauthorizedException
 
 class InvalidCredentialsException(
     message: String = "The email or the password is wrong.",

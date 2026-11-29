@@ -1,12 +1,11 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.analytics
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.ActivityMetrics
-import ru.ifmo.se.api.domain.model.CoderReport
-import ru.ifmo.se.api.domain.model.CoderReportId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.infrastructure.postgres.entity.CoderReportEntity
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaPersonRepository
+import ru.ifmo.se.api.domain.analytics.ActivityMetrics
+import ru.ifmo.se.api.domain.analytics.CoderReport
+import ru.ifmo.se.api.domain.analytics.CoderReportId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.infrastructure.postgres.person.JpaPersonRepository
 
 @Component
 class CoderReportEntityMapper(

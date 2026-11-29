@@ -1,23 +1,22 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.vacancy
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.policy.VacancyContestPolicy
-import ru.ifmo.se.api.domain.exception.ContestNotFoundException
-import ru.ifmo.se.api.domain.exception.TeamNotFoundException
-import ru.ifmo.se.api.domain.exception.VacancyContestAlreadyStartedException
-import ru.ifmo.se.api.domain.exception.VacancyContestNotFoundException
-import ru.ifmo.se.api.domain.exception.VacancyNotFoundException
-import ru.ifmo.se.api.domain.model.Contest
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.VacancyId
-import ru.ifmo.se.api.domain.repository.ApplicationRepository
-import ru.ifmo.se.api.domain.repository.ContestRepository
-import ru.ifmo.se.api.domain.repository.TeamRepository
-import ru.ifmo.se.api.domain.repository.VacancyRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.contest.Contest
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.contest.ContestNotFoundException
+import ru.ifmo.se.api.domain.contest.ContestRepository
+import ru.ifmo.se.api.domain.organization.TeamNotFoundException
+import ru.ifmo.se.api.domain.organization.TeamRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.recruitment.ApplicationRepository
+import ru.ifmo.se.api.domain.vacancy.VacancyContestAlreadyStartedException
+import ru.ifmo.se.api.domain.vacancy.VacancyContestNotFoundException
+import ru.ifmo.se.api.domain.vacancy.VacancyId
+import ru.ifmo.se.api.domain.vacancy.VacancyNotFoundException
+import ru.ifmo.se.api.domain.vacancy.VacancyRepository
 import java.time.Instant
 
 @Service

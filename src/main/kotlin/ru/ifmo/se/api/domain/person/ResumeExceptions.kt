@@ -1,4 +1,8 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.person
+
+import ru.ifmo.se.api.domain.common.DomainBadRequestException
+import ru.ifmo.se.api.domain.common.DomainConflictException
+import ru.ifmo.se.api.domain.common.DomainNotFoundException
 
 class ResumeNotFoundException(
     message: String = "Resume not found.",

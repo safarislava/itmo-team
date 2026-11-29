@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.task
 
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
@@ -14,18 +14,15 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.CreateTestCommand
-import ru.ifmo.se.api.application.dto.ReplaceTestsCommand
-import ru.ifmo.se.api.application.dto.UpdateTestCommand
-import ru.ifmo.se.api.application.service.TestService
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.model.TestId
+import ru.ifmo.se.api.application.task.CreateTestCommand
+import ru.ifmo.se.api.application.task.ReplaceTestsCommand
+import ru.ifmo.se.api.application.task.TestService
+import ru.ifmo.se.api.application.task.UpdateTestCommand
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.domain.task.TestId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.TestRequest
-import ru.ifmo.se.api.presentation.dto.response.TestResponse
-import ru.ifmo.se.api.presentation.mapper.TestResponseMapper
 import java.util.UUID
 
 @Validated

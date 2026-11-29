@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.application.port.out
+package ru.ifmo.se.api.application.submission
 
-import ru.ifmo.se.api.domain.model.SubmissionId
+import ru.ifmo.se.api.domain.submission.SubmissionId
 
 interface SubmissionQueue {
     fun enqueue(submissionId: SubmissionId)

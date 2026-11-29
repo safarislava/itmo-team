@@ -1,4 +1,6 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.recruitment
+
+import ru.ifmo.se.api.domain.common.DomainNotFoundException
 
 class ApplicationScoreExceptions(
     message: String = "Application score not found.",

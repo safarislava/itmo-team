@@ -1,10 +1,7 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.recruitment
 
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationResponse
-import ru.ifmo.se.api.domain.model.ApplicationResponseId
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PersonId
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.person.PersonId
 
 interface ApplicationResponseRepository {
     fun findById(id: ApplicationResponseId): ApplicationResponse?

@@ -1,13 +1,10 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.contest
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.ContestTask
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.infrastructure.postgres.entity.ContestTaskEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.ContestTaskId
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaContestRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaTaskRepository
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.contest.ContestTask
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.infrastructure.postgres.task.JpaTaskRepository
 
 @Component
 class ContestTaskEntityMapper(

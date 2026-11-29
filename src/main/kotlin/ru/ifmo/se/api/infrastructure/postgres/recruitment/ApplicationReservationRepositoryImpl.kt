@@ -1,11 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationReservation
-import ru.ifmo.se.api.domain.repository.ApplicationReservationRepository
-import ru.ifmo.se.api.infrastructure.postgres.mapper.ApplicationReservationEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaApplicationReservationRepository
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.recruitment.ApplicationReservation
+import ru.ifmo.se.api.domain.recruitment.ApplicationReservationRepository
 import java.time.Instant
 
 @Repository

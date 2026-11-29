@@ -1,4 +1,8 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.contest
+
+import ru.ifmo.se.api.domain.person.SkillId
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 
 data class LeaderboardFilter(
     val vacancyId: VacancyId,

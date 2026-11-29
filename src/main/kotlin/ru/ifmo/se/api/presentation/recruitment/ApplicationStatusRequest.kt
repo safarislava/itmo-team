@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.recruitment
 
-import ru.ifmo.se.api.domain.model.ApplicationStatus
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
 
 data class ApplicationStatusRequest(
     val status: ApplicationStatus,

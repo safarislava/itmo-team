@@ -1,11 +1,10 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.submission
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.dto.SubmissionDetails
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.presentation.dto.response.SubmissionResponse
-import ru.ifmo.se.api.presentation.dto.response.SubmissionResultResponse
+import ru.ifmo.se.api.application.submission.SubmissionDetails
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.presentation.person.PersonResponseMapper
 
 @Component
 class SubmissionResponseMapper(

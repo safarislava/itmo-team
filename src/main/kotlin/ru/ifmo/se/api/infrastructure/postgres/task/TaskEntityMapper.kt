@@ -1,11 +1,10 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.task
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.Task
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.infrastructure.postgres.entity.TaskEntity
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaPersonRepository
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.task.Task
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.infrastructure.postgres.person.JpaPersonRepository
 
 @Component
 class TaskEntityMapper(

@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.recruitment
 
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min

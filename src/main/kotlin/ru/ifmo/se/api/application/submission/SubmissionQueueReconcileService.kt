@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.submission
 
 import org.springframework.stereotype.Service
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.port.out.SubmissionQueue
-import ru.ifmo.se.api.domain.repository.SubmissionRepository
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.submission.SubmissionRepository
 
 @Service
 class SubmissionQueueReconcileService(

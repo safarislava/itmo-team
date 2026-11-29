@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.advice
+package ru.ifmo.se.api.presentation.common
 
 import org.slf4j.LoggerFactory
 import org.springframework.core.Ordered

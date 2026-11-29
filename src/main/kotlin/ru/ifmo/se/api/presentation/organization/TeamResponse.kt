@@ -1,5 +1,6 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.organization
 
+import ru.ifmo.se.api.presentation.person.PersonSummaryResponse
 import java.util.UUID
 
 data class TeamResponse(

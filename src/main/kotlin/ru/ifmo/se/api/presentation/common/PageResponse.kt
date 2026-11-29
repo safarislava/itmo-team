@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.common
 
 data class PageResponse<T>(
     val page: Int,

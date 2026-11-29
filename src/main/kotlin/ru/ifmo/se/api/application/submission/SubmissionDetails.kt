@@ -1,8 +1,8 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.submission
 
-import ru.ifmo.se.api.domain.model.Language
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.Submission
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.submission.Language
+import ru.ifmo.se.api.domain.submission.Submission
 
 data class SubmissionDetails(
     val submission: Submission,

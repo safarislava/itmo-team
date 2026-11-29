@@ -1,21 +1,19 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.organization
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.dto.CreateCompanyCommand
-import ru.ifmo.se.api.application.dto.UpdateCompanyCommand
-import ru.ifmo.se.api.domain.exception.CompanyNotFoundException
-import ru.ifmo.se.api.domain.model.Company
-import ru.ifmo.se.api.domain.model.CompanyFilter
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.repository.CompanyRepository
-import ru.ifmo.se.api.domain.repository.PersonRepository
-import ru.ifmo.se.api.domain.repository.RefreshTokenRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.auth.RefreshTokenRepository
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.organization.Company
+import ru.ifmo.se.api.domain.organization.CompanyFilter
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.CompanyNotFoundException
+import ru.ifmo.se.api.domain.organization.CompanyRepository
+import ru.ifmo.se.api.domain.person.PersonRepository
+import ru.ifmo.se.api.domain.person.PersonRole
 import java.time.LocalDate
 
 @Service

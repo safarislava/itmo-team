@@ -1,8 +1,8 @@
 @file:Suppress("ktlint:standard:filename")
 
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.interview
 
-import ru.ifmo.se.api.domain.model.InterviewDecision
+import ru.ifmo.se.api.domain.interview.InterviewDecision
 
 data class SaveInterviewFeedbackCommand(
     val review: String,

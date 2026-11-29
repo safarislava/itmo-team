@@ -1,20 +1,17 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.person
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.dto.CreateFormCommand
-import ru.ifmo.se.api.application.dto.UpdateFormCommand
-import ru.ifmo.se.api.application.policy.FormPolicy
-import ru.ifmo.se.api.domain.exception.FormLockedException
-import ru.ifmo.se.api.domain.exception.FormNotFoundException
-import ru.ifmo.se.api.domain.model.ApplicationStatus
-import ru.ifmo.se.api.domain.model.Form
-import ru.ifmo.se.api.domain.model.FormId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.repository.ApplicationRepository
-import ru.ifmo.se.api.domain.repository.FormRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.person.Form
+import ru.ifmo.se.api.domain.person.FormId
+import ru.ifmo.se.api.domain.person.FormLockedException
+import ru.ifmo.se.api.domain.person.FormNotFoundException
+import ru.ifmo.se.api.domain.person.FormRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.recruitment.ApplicationRepository
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
 
 @Service
 class FormService(

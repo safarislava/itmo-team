@@ -3,8 +3,8 @@ package ru.ifmo.se.api.infrastructure.scheduling
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.service.SubmissionQueueReconcileService
-import ru.ifmo.se.api.infrastructure.redis.SubmissionQueueProperties
+import ru.ifmo.se.api.application.submission.SubmissionQueueReconcileService
+import ru.ifmo.se.api.infrastructure.redis.submission.SubmissionQueueProperties
 
 @Component
 @ConditionalOnProperty(

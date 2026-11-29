@@ -1,14 +1,11 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.recruitment
 
-import ru.ifmo.se.api.domain.model.Application
-import ru.ifmo.se.api.domain.model.ApplicationFilter
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.FormId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.ResumeId
-import ru.ifmo.se.api.domain.model.VacancyId
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.person.FormId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.ResumeId
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 
 interface ApplicationRepository {
     fun findById(id: ApplicationId): Application?

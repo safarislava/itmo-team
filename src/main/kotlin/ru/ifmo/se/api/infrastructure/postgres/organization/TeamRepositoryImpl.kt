@@ -1,21 +1,17 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository.adapter
+package ru.ifmo.se.api.infrastructure.postgres.organization
 
 import jakarta.persistence.criteria.Predicate
 import org.springframework.data.jpa.domain.Specification
 import org.springframework.stereotype.Repository
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.Team
-import ru.ifmo.se.api.domain.model.TeamFilter
-import ru.ifmo.se.api.domain.model.TeamId
-import ru.ifmo.se.api.domain.repository.TeamRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.CompanyEntity
-import ru.ifmo.se.api.infrastructure.postgres.entity.TeamEntity
-import ru.ifmo.se.api.infrastructure.postgres.extension.toPageRequest
-import ru.ifmo.se.api.infrastructure.postgres.extension.toPageResult
-import ru.ifmo.se.api.infrastructure.postgres.mapper.TeamEntityMapper
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaTeamRepository
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.organization.Team
+import ru.ifmo.se.api.domain.organization.TeamFilter
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.organization.TeamRepository
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.infrastructure.postgres.common.toPageRequest
+import ru.ifmo.se.api.infrastructure.postgres.common.toPageResult
 import java.util.UUID
 
 @Repository

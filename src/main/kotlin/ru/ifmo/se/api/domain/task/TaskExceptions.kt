@@ -1,4 +1,7 @@
-package ru.ifmo.se.api.domain.exception
+package ru.ifmo.se.api.domain.task
+
+import ru.ifmo.se.api.domain.common.DomainBadRequestException
+import ru.ifmo.se.api.domain.common.DomainNotFoundException
 
 class TaskNotFoundException(
     message: String = "Task not found.",

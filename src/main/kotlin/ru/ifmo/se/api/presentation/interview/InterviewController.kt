@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.interview
 
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Max
@@ -16,25 +16,20 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.ScheduleInterviewCommand
-import ru.ifmo.se.api.application.dto.UpdateInterviewStatusCommand
-import ru.ifmo.se.api.application.service.InterviewService
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.InterviewFilter
-import ru.ifmo.se.api.domain.model.InterviewId
-import ru.ifmo.se.api.domain.model.InterviewStatus
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.VacancyId
+import ru.ifmo.se.api.application.interview.InterviewService
+import ru.ifmo.se.api.application.interview.ScheduleInterviewCommand
+import ru.ifmo.se.api.application.interview.UpdateInterviewStatusCommand
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.interview.InterviewFilter
+import ru.ifmo.se.api.domain.interview.InterviewId
+import ru.ifmo.se.api.domain.interview.InterviewStatus
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.InterviewRequest
-import ru.ifmo.se.api.presentation.dto.request.InterviewStatusRequest
-import ru.ifmo.se.api.presentation.dto.response.InterviewResponse
-import ru.ifmo.se.api.presentation.dto.response.LiveSessionResponse
-import ru.ifmo.se.api.presentation.dto.response.PageResponse
-import ru.ifmo.se.api.presentation.extension.toPageResponse
-import ru.ifmo.se.api.presentation.mapper.InterviewResponseMapper
+import ru.ifmo.se.api.presentation.common.PageResponse
+import ru.ifmo.se.api.presentation.common.toPageResponse
 import java.net.URI
 import java.time.Instant
 import java.util.UUID
@@ -69,7 +64,7 @@ class InterviewController(
                 pageNumber = page,
                 pageSize = size,
                 sortBy = "scheduledStart",
-                sortOrder = ru.ifmo.se.api.domain.model.SortDirection.ASC,
+                sortOrder = ru.ifmo.se.api.domain.common.SortDirection.ASC,
             )
 
         val filter =

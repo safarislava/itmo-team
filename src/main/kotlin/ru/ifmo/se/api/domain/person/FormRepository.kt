@@ -1,7 +1,4 @@
-package ru.ifmo.se.api.domain.repository
-
-import ru.ifmo.se.api.domain.model.Form
-import ru.ifmo.se.api.domain.model.FormId
+package ru.ifmo.se.api.domain.person
 
 interface FormRepository {
     fun findById(id: FormId): Form?

@@ -1,10 +1,10 @@
-package ru.ifmo.se.api.application.policy
+package ru.ifmo.se.api.application.organization
 
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.Team
+import ru.ifmo.se.api.domain.organization.Team
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
 
 @Component
 class TeamMemberPolicy {

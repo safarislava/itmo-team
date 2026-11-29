@@ -1,5 +1,6 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.analytics
 
+import ru.ifmo.se.api.presentation.recruitment.HiringApplicationsResponse
 import java.time.LocalDate
 
 data class HiringStatisticsResponse(

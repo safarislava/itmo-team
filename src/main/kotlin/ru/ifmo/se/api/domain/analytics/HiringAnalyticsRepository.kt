@@ -1,8 +1,7 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.analytics
 
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.HiringStatistics
-import ru.ifmo.se.api.domain.model.TeamId
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamId
 import java.time.LocalDate
 
 interface HiringAnalyticsRepository {

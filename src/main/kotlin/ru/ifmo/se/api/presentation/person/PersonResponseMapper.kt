@@ -1,11 +1,11 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.person
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.repository.CompanyRepository
-import ru.ifmo.se.api.domain.repository.TeamRepository
-import ru.ifmo.se.api.presentation.dto.response.PersonResponse
-import ru.ifmo.se.api.presentation.dto.response.PersonSummaryResponse
+import ru.ifmo.se.api.domain.organization.CompanyRepository
+import ru.ifmo.se.api.domain.organization.TeamRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.presentation.organization.CompanyResponseMapper
+import ru.ifmo.se.api.presentation.organization.TeamResponseMapper
 
 @Component
 class PersonResponseMapper(
@@ -36,7 +36,7 @@ class PersonResponseMapper(
         )
     }
 
-    fun toSummaryResponse(person: Person): ru.ifmo.se.api.presentation.dto.response.PersonSummaryResponse =
+    fun toSummaryResponse(person: Person): ru.ifmo.se.api.presentation.person.PersonSummaryResponse =
         PersonSummaryResponse(
             id = person.id.value,
             name = person.name,

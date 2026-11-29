@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.task
 
 data class Test(
     val id: TestId,

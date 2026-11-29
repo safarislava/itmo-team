@@ -1,7 +1,6 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.auth
 
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.RefreshToken
+import ru.ifmo.se.api.domain.person.PersonId
 
 interface RefreshTokenRepository {
     fun findByTokenHash(tokenHash: String): RefreshToken?

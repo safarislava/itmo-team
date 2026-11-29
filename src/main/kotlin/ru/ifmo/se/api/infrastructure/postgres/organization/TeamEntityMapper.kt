@@ -1,13 +1,11 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.organization
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.Team
-import ru.ifmo.se.api.domain.model.TeamId
-import ru.ifmo.se.api.infrastructure.postgres.entity.TeamEntity
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaCompanyRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaPersonRepository
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.Team
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.infrastructure.postgres.person.JpaPersonRepository
 
 @Component
 class TeamEntityMapper(

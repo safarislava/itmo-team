@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.contest
 
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Max
@@ -16,22 +16,19 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.CreateContestCommand
-import ru.ifmo.se.api.application.dto.UpdateContestCommand
-import ru.ifmo.se.api.application.service.ContestService
-import ru.ifmo.se.api.domain.model.ContestFilter
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.SortDirection
-import ru.ifmo.se.api.domain.model.VacancyId
+import ru.ifmo.se.api.application.contest.ContestService
+import ru.ifmo.se.api.application.contest.CreateContestCommand
+import ru.ifmo.se.api.application.contest.UpdateContestCommand
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.SortDirection
+import ru.ifmo.se.api.domain.contest.ContestFilter
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.ContestRequest
-import ru.ifmo.se.api.presentation.dto.response.ContestResponse
-import ru.ifmo.se.api.presentation.dto.response.PageResponse
-import ru.ifmo.se.api.presentation.extension.toPageResponse
-import ru.ifmo.se.api.presentation.mapper.ContestResponseMapper
+import ru.ifmo.se.api.presentation.common.PageResponse
+import ru.ifmo.se.api.presentation.common.toPageResponse
 import java.time.Instant
 import java.util.UUID
 

@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.recruitment
 
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
@@ -13,19 +13,14 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.CreateApplicationResponseCommand
-import ru.ifmo.se.api.application.dto.UpdateApplicationResponseCommand
-import ru.ifmo.se.api.application.service.ApplicationResponseService
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationResponseId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.application.recruitment.ApplicationResponseService
+import ru.ifmo.se.api.application.recruitment.CreateApplicationResponseCommand
+import ru.ifmo.se.api.application.recruitment.UpdateApplicationResponseCommand
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.recruitment.ApplicationResponseId
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.ScoreMetricsRequest
-import ru.ifmo.se.api.presentation.dto.response.ApplicationResponse
-import ru.ifmo.se.api.presentation.dto.response.ApplicationResponseResponse
-import ru.ifmo.se.api.presentation.mapper.ApplicationResponseMapper
-import ru.ifmo.se.api.presentation.mapper.ApplicationResponseResponseMapper
 import java.util.UUID
 
 @Validated

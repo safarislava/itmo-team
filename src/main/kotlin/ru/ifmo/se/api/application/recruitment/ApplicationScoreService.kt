@@ -1,23 +1,22 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.recruitment
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.policy.ApplicationScorePolicy
-import ru.ifmo.se.api.domain.exception.ApplicationNotFoundException
-import ru.ifmo.se.api.domain.exception.ApplicationScoreExceptions
-import ru.ifmo.se.api.domain.exception.VacancyNotFoundException
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationScore
-import ru.ifmo.se.api.domain.model.LeaderboardEntry
-import ru.ifmo.se.api.domain.model.LeaderboardFilter
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.repository.ApplicationRepository
-import ru.ifmo.se.api.domain.repository.ApplicationScoreRepository
-import ru.ifmo.se.api.domain.repository.TeamRepository
-import ru.ifmo.se.api.domain.repository.VacancyRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.contest.LeaderboardEntry
+import ru.ifmo.se.api.domain.contest.LeaderboardFilter
+import ru.ifmo.se.api.domain.organization.TeamRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.recruitment.ApplicationNotFoundException
+import ru.ifmo.se.api.domain.recruitment.ApplicationRepository
+import ru.ifmo.se.api.domain.recruitment.ApplicationScore
+import ru.ifmo.se.api.domain.recruitment.ApplicationScoreExceptions
+import ru.ifmo.se.api.domain.recruitment.ApplicationScoreRepository
+import ru.ifmo.se.api.domain.vacancy.VacancyNotFoundException
+import ru.ifmo.se.api.domain.vacancy.VacancyRepository
 
 @Service
 @ReadOnlyDataAccess

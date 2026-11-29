@@ -1,8 +1,9 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.recruitment
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.dto.ApplicationDetails
-import ru.ifmo.se.api.presentation.dto.response.ApplicationResponse
+import ru.ifmo.se.api.application.recruitment.ApplicationDetails
+import ru.ifmo.se.api.presentation.person.FormResponseMapper
+import ru.ifmo.se.api.presentation.person.ResumeResponseMapper
 
 @Component
 class ApplicationResponseMapper(

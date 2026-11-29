@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.interview
 
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor
 import org.springframework.data.jpa.repository.query.Procedure
-import ru.ifmo.se.api.infrastructure.postgres.entity.InterviewEntity
 import java.time.Instant
 import java.util.UUID
 

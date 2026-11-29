@@ -1,7 +1,4 @@
-package ru.ifmo.se.api.domain.repository
-
-import ru.ifmo.se.api.domain.model.Resume
-import ru.ifmo.se.api.domain.model.ResumeId
+package ru.ifmo.se.api.domain.person
 
 interface ResumeRepository {
     fun findById(id: ResumeId): Resume?

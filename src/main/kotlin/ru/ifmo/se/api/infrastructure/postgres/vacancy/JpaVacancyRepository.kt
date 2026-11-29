@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.vacancy
 
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
@@ -8,9 +8,7 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
-import ru.ifmo.se.api.domain.model.VacancyStatus
-import ru.ifmo.se.api.infrastructure.postgres.entity.VacancyEntity
-import ru.ifmo.se.api.infrastructure.postgres.projection.VacancySummaryProjection
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
 import java.time.Instant
 import java.util.UUID
 
@@ -101,7 +99,7 @@ interface JpaVacancyRepository :
 
     @Query(
         """
-        SELECT new ru.ifmo.se.api.infrastructure.postgres.projection.VacancySummaryProjection(
+        SELECT new ru.ifmo.se.api.infrastructure.postgres.vacancy.VacancySummaryProjection(
             v.id, v.title, v.city, v.salary, v.status, v.createdAt,
             v.team.company.id, v.team.company.name
         )

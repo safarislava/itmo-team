@@ -1,16 +1,16 @@
-package ru.ifmo.se.api.presentation.advice
+package ru.ifmo.se.api.presentation.common
 
 import org.springframework.http.HttpStatus
 import org.springframework.http.ProblemDetail
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
-import ru.ifmo.se.api.domain.exception.DomainBadRequestException
-import ru.ifmo.se.api.domain.exception.DomainConflictException
-import ru.ifmo.se.api.domain.exception.DomainForbiddenException
-import ru.ifmo.se.api.domain.exception.DomainNotFoundException
-import ru.ifmo.se.api.domain.exception.DomainPayloadTooLargeException
-import ru.ifmo.se.api.domain.exception.DomainUnauthorizedException
+import ru.ifmo.se.api.domain.common.DomainBadRequestException
+import ru.ifmo.se.api.domain.common.DomainConflictException
+import ru.ifmo.se.api.domain.common.DomainForbiddenException
+import ru.ifmo.se.api.domain.common.DomainNotFoundException
+import ru.ifmo.se.api.domain.common.DomainPayloadTooLargeException
+import ru.ifmo.se.api.domain.common.DomainUnauthorizedException
 import java.net.URI
 
 @RestControllerAdvice

@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.dto.response
+package ru.ifmo.se.api.presentation.analytics
 
 data class ActivityMetricsResponse(
     val countOpenedPr: Int,

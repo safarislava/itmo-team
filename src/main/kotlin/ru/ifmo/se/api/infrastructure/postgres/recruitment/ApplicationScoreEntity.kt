@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import jakarta.persistence.Entity
 import jakarta.persistence.FetchType
@@ -7,6 +7,7 @@ import jakarta.persistence.JoinColumn
 import jakarta.persistence.MapsId
 import jakarta.persistence.OneToOne
 import jakarta.persistence.Table
+import ru.ifmo.se.api.infrastructure.postgres.common.BasicEntity
 import java.util.UUID
 
 @Entity

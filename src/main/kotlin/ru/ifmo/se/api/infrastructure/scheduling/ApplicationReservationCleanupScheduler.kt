@@ -2,7 +2,7 @@ package ru.ifmo.se.api.infrastructure.scheduling
 
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.service.ApplicationReservationService
+import ru.ifmo.se.api.application.recruitment.ApplicationReservationService
 import java.util.concurrent.TimeUnit
 
 @Component

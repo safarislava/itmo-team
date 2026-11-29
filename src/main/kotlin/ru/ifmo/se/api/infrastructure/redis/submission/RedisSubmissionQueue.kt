@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.redis.queue
+package ru.ifmo.se.api.infrastructure.redis.submission
 
 import org.springframework.data.domain.Range
 import org.springframework.data.redis.connection.Limit
@@ -8,10 +8,8 @@ import org.springframework.data.redis.connection.stream.MapRecord
 import org.springframework.data.redis.connection.stream.StreamInfo.XInfoGroup
 import org.springframework.data.redis.core.StringRedisTemplate
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.port.out.SubmissionQueue
-import ru.ifmo.se.api.domain.model.SubmissionId
-import ru.ifmo.se.api.infrastructure.redis.SubmissionQueueProperties
-import ru.ifmo.se.api.infrastructure.redis.resolver.SubmissionQueueStreamKeyResolver
+import ru.ifmo.se.api.application.submission.SubmissionQueue
+import ru.ifmo.se.api.domain.submission.SubmissionId
 
 @Component
 class RedisSubmissionQueue(

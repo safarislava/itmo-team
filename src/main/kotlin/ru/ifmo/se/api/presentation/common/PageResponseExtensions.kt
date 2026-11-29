@@ -1,7 +1,6 @@
-package ru.ifmo.se.api.presentation.extension
+package ru.ifmo.se.api.presentation.common
 
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.presentation.dto.response.PageResponse
+import ru.ifmo.se.api.domain.common.PageResult
 
 inline fun <T, R> PageResult<T>.toPageResponse(
     size: Int,

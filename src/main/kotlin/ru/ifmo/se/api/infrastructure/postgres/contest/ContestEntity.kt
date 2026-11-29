@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.contest
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -10,6 +10,10 @@ import jakarta.persistence.ManyToMany
 import jakarta.persistence.Table
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.type.SqlTypes
+import ru.ifmo.se.api.infrastructure.postgres.common.BasicEntity
+import ru.ifmo.se.api.infrastructure.postgres.person.PersonEntity
+import ru.ifmo.se.api.infrastructure.postgres.task.TaskEntity
+import ru.ifmo.se.api.infrastructure.postgres.vacancy.VacancyEntity
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID

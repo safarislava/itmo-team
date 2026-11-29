@@ -1,7 +1,8 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.recruitment
 
 import jakarta.validation.Valid
 import jakarta.validation.constraints.AssertTrue
+import ru.ifmo.se.api.presentation.person.FormRequest
 import java.util.UUID
 
 data class ApplicationCreateRequest(

@@ -1,13 +1,10 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.submission
 
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.Submission
-import ru.ifmo.se.api.domain.model.SubmissionFilter
-import ru.ifmo.se.api.domain.model.SubmissionId
-import ru.ifmo.se.api.domain.model.TaskId
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.contest.ContestId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.task.TaskId
 
 interface SubmissionRepository {
     fun findById(id: SubmissionId): Submission?

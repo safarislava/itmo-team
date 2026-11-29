@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.vacancy
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -11,7 +11,10 @@ import jakarta.persistence.JoinTable
 import jakarta.persistence.ManyToMany
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
-import ru.ifmo.se.api.domain.model.VacancyStatus
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
+import ru.ifmo.se.api.infrastructure.postgres.common.BasicEntity
+import ru.ifmo.se.api.infrastructure.postgres.contest.ContestEntity
+import ru.ifmo.se.api.infrastructure.postgres.organization.TeamEntity
 import java.time.Instant
 import java.util.UUID
 

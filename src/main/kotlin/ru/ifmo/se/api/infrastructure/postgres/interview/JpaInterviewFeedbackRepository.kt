@@ -1,7 +1,6 @@
-package ru.ifmo.se.api.infrastructure.postgres.repository
+package ru.ifmo.se.api.infrastructure.postgres.interview
 
 import org.springframework.data.jpa.repository.JpaRepository
-import ru.ifmo.se.api.infrastructure.postgres.entity.InterviewFeedbackEntity
 import java.util.UUID
 
 interface JpaInterviewFeedbackRepository : JpaRepository<InterviewFeedbackEntity, UUID> {

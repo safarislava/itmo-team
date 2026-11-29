@@ -1,7 +1,7 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.recruitment
 
-import ru.ifmo.se.api.domain.model.ApplicationResponse
-import ru.ifmo.se.api.domain.model.Person
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.recruitment.ApplicationResponse
 
 data class ApplicationResponseDetails(
     val response: ApplicationResponse,

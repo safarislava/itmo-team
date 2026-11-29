@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.task
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -7,6 +7,7 @@ import jakarta.persistence.Id
 import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
+import ru.ifmo.se.api.infrastructure.postgres.common.BasicEntity
 import java.util.UUID
 
 @Entity

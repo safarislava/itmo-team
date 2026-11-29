@@ -1,8 +1,7 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.person
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Form
-import ru.ifmo.se.api.presentation.dto.response.FormResponse
+import ru.ifmo.se.api.domain.person.Form
 
 @Component
 class FormResponseMapper {

@@ -1,14 +1,11 @@
-package ru.ifmo.se.api.domain.repository
+package ru.ifmo.se.api.domain.contest
 
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.Contest
-import ru.ifmo.se.api.domain.model.ContestFilter
-import ru.ifmo.se.api.domain.model.ContestId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.model.VacancyId
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 import java.time.Instant
 
 interface ContestRepository {

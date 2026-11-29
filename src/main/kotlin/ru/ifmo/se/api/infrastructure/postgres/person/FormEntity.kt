@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.infrastructure.postgres.entity
+package ru.ifmo.se.api.infrastructure.postgres.person
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -6,7 +6,8 @@ import jakarta.persistence.EnumType
 import jakarta.persistence.Enumerated
 import jakarta.persistence.Id
 import jakarta.persistence.Table
-import ru.ifmo.se.api.domain.model.WorkFormat
+import ru.ifmo.se.api.domain.vacancy.WorkFormat
+import ru.ifmo.se.api.infrastructure.postgres.common.BasicEntity
 import java.util.UUID
 
 @Entity

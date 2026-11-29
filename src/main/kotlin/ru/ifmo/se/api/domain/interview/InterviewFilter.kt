@@ -1,5 +1,9 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.interview
 
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.vacancy.VacancyId
 import java.time.Instant
 
 data class InterviewFilter(

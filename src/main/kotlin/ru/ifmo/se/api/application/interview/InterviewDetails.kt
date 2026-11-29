@@ -1,10 +1,10 @@
-package ru.ifmo.se.api.application.dto
+package ru.ifmo.se.api.application.interview
 
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.Interview
-import ru.ifmo.se.api.domain.model.InterviewFeedback
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.Vacancy
+import ru.ifmo.se.api.domain.interview.Interview
+import ru.ifmo.se.api.domain.interview.InterviewFeedback
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.vacancy.Vacancy
 
 data class InterviewDetails(
     val interview: Interview,

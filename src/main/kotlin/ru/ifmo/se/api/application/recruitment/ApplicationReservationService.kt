@@ -1,12 +1,12 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.recruitment
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationReservation
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.repository.ApplicationReservationRepository
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.recruitment.ApplicationReservation
+import ru.ifmo.se.api.domain.recruitment.ApplicationReservationRepository
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 

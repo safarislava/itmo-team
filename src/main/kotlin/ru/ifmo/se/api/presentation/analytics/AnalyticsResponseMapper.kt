@@ -1,17 +1,13 @@
-package ru.ifmo.se.api.presentation.mapper
+package ru.ifmo.se.api.presentation.analytics
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.ActivityMetrics
-import ru.ifmo.se.api.domain.model.HiringApplicationsMetrics
-import ru.ifmo.se.api.domain.model.HiringStatistics
-import ru.ifmo.se.api.domain.model.PersonStatistics
-import ru.ifmo.se.api.domain.model.ProductivityPoint
-import ru.ifmo.se.api.presentation.dto.response.ActivityMetricsResponse
-import ru.ifmo.se.api.presentation.dto.response.HiringApplicationsResponse
-import ru.ifmo.se.api.presentation.dto.response.HiringStatisticsResponse
-import ru.ifmo.se.api.presentation.dto.response.PersonStatisticsResponse
-import ru.ifmo.se.api.presentation.dto.response.PersonSummaryResponse
-import ru.ifmo.se.api.presentation.dto.response.ProductivityPointResponse
+import ru.ifmo.se.api.domain.analytics.ActivityMetrics
+import ru.ifmo.se.api.domain.analytics.HiringApplicationsMetrics
+import ru.ifmo.se.api.domain.analytics.HiringStatistics
+import ru.ifmo.se.api.domain.analytics.PersonStatistics
+import ru.ifmo.se.api.domain.analytics.ProductivityPoint
+import ru.ifmo.se.api.presentation.person.PersonSummaryResponse
+import ru.ifmo.se.api.presentation.recruitment.HiringApplicationsResponse
 
 @Component
 class AnalyticsResponseMapper {

@@ -1,5 +1,6 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.analytics
 
+import ru.ifmo.se.api.domain.recruitment.ApplicationStatus
 import java.time.LocalDate
 
 data class HiringApplicationsMetrics(

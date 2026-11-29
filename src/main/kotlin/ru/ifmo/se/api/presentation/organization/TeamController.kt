@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.organization
 
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Max
@@ -16,25 +16,22 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.CreateTeamCommand
-import ru.ifmo.se.api.application.dto.UpdateTeamCommand
-import ru.ifmo.se.api.application.service.TeamService
-import ru.ifmo.se.api.domain.exception.TeamBadRequestException
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.model.SortDirection
-import ru.ifmo.se.api.domain.model.TeamFilter
-import ru.ifmo.se.api.domain.model.TeamId
+import ru.ifmo.se.api.application.organization.CreateTeamCommand
+import ru.ifmo.se.api.application.organization.TeamService
+import ru.ifmo.se.api.application.organization.UpdateTeamCommand
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.SortDirection
+import ru.ifmo.se.api.domain.organization.CompanyId
+import ru.ifmo.se.api.domain.organization.TeamBadRequestException
+import ru.ifmo.se.api.domain.organization.TeamFilter
+import ru.ifmo.se.api.domain.organization.TeamId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonRole
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.TeamRequest
-import ru.ifmo.se.api.presentation.dto.response.PageResponse
-import ru.ifmo.se.api.presentation.dto.response.TeamResponse
-import ru.ifmo.se.api.presentation.extension.toPageResponse
-import ru.ifmo.se.api.presentation.extension.toSortDirectionOrNull
-import ru.ifmo.se.api.presentation.mapper.TeamResponseMapper
+import ru.ifmo.se.api.presentation.common.PageResponse
+import ru.ifmo.se.api.presentation.common.toPageResponse
+import ru.ifmo.se.api.presentation.common.toSortDirectionOrNull
 import java.util.UUID
 
 @Validated

@@ -1,9 +1,8 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.organization
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.Company
-import ru.ifmo.se.api.domain.model.CompanyId
-import ru.ifmo.se.api.infrastructure.postgres.entity.CompanyEntity
+import ru.ifmo.se.api.domain.organization.Company
+import ru.ifmo.se.api.domain.organization.CompanyId
 
 @Component
 class CompanyEntityMapper {

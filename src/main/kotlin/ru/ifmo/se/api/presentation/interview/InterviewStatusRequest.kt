@@ -1,6 +1,6 @@
-package ru.ifmo.se.api.presentation.dto.request
+package ru.ifmo.se.api.presentation.interview
 
-import ru.ifmo.se.api.domain.model.InterviewStatus
+import ru.ifmo.se.api.domain.interview.InterviewStatus
 
 data class InterviewStatusRequest(
     val status: InterviewStatus,

@@ -1,15 +1,14 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.analytics
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.port.out.GitHubActivityProvider
-import ru.ifmo.se.api.domain.model.ActivityMetrics
-import ru.ifmo.se.api.domain.model.CoderReport
-import ru.ifmo.se.api.domain.model.CoderReportId
-import ru.ifmo.se.api.domain.model.PersonRole
-import ru.ifmo.se.api.domain.repository.CoderReportRepository
-import ru.ifmo.se.api.domain.repository.PersonRepository
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.analytics.ActivityMetrics
+import ru.ifmo.se.api.domain.analytics.CoderReport
+import ru.ifmo.se.api.domain.analytics.CoderReportId
+import ru.ifmo.se.api.domain.analytics.CoderReportRepository
+import ru.ifmo.se.api.domain.person.PersonRepository
+import ru.ifmo.se.api.domain.person.PersonRole
 import java.time.LocalDate
 import java.time.ZoneId
 

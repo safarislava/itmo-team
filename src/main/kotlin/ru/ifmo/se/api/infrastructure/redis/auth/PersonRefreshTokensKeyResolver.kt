@@ -1,9 +1,9 @@
-package ru.ifmo.se.api.infrastructure.redis.resolver
+package ru.ifmo.se.api.infrastructure.redis.auth
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.port.out.RefreshTokenPolicy
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.infrastructure.redis.KeyResolver
+import ru.ifmo.se.api.application.auth.RefreshTokenPolicy
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.infrastructure.redis.common.KeyResolver
 import java.time.Duration
 
 @Component

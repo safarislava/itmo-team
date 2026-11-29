@@ -1,26 +1,21 @@
-package ru.ifmo.se.api.application.service
+package ru.ifmo.se.api.application.task
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess
-import ru.ifmo.se.api.application.annotation.WriteDataAccess
-import ru.ifmo.se.api.application.dto.CreateTaskCommand
-import ru.ifmo.se.api.application.dto.TaskDetails
-import ru.ifmo.se.api.application.dto.UpdateTaskCommand
-import ru.ifmo.se.api.application.policy.TaskPolicy
-import ru.ifmo.se.api.application.port.out.TestStorage
-import ru.ifmo.se.api.domain.exception.TaskNotFoundException
-import ru.ifmo.se.api.domain.model.PageQuery
-import ru.ifmo.se.api.domain.model.PageResult
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.Task
-import ru.ifmo.se.api.domain.model.TaskFilter
-import ru.ifmo.se.api.domain.model.TaskId
-import ru.ifmo.se.api.domain.model.map
-import ru.ifmo.se.api.domain.repository.ContestRepository
-import ru.ifmo.se.api.domain.repository.PersonRepository
-import ru.ifmo.se.api.domain.repository.TaskRepository
-import ru.ifmo.se.api.domain.repository.TestRepository
+import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
+import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.domain.common.PageQuery
+import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.common.map
+import ru.ifmo.se.api.domain.contest.ContestRepository
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRepository
+import ru.ifmo.se.api.domain.task.Task
+import ru.ifmo.se.api.domain.task.TaskFilter
+import ru.ifmo.se.api.domain.task.TaskId
+import ru.ifmo.se.api.domain.task.TaskNotFoundException
+import ru.ifmo.se.api.domain.task.TaskRepository
+import ru.ifmo.se.api.domain.task.TestRepository
 import java.time.Instant
 
 @Service

@@ -7,8 +7,8 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory
 import org.springframework.stereotype.Component
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.body
-import ru.ifmo.se.api.application.port.out.GitHubActivityProvider
-import ru.ifmo.se.api.domain.model.ActivityMetrics
+import ru.ifmo.se.api.application.analytics.GitHubActivityProvider
+import ru.ifmo.se.api.domain.analytics.ActivityMetrics
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate

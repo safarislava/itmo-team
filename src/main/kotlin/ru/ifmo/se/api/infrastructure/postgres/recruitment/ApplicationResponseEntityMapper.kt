@@ -1,15 +1,13 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.exception.ApplicationNotFoundException
-import ru.ifmo.se.api.domain.exception.PersonNotFoundException
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationResponse
-import ru.ifmo.se.api.domain.model.ApplicationResponseId
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.infrastructure.postgres.entity.ApplicationResponseEntity
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaApplicationRepository
-import ru.ifmo.se.api.infrastructure.postgres.repository.JpaPersonRepository
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.person.PersonNotFoundException
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.recruitment.ApplicationNotFoundException
+import ru.ifmo.se.api.domain.recruitment.ApplicationResponse
+import ru.ifmo.se.api.domain.recruitment.ApplicationResponseId
+import ru.ifmo.se.api.infrastructure.postgres.person.JpaPersonRepository
 
 @Component
 class ApplicationResponseEntityMapper(

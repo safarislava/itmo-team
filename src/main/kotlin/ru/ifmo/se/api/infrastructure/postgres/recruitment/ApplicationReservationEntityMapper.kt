@@ -1,10 +1,9 @@
-package ru.ifmo.se.api.infrastructure.postgres.mapper
+package ru.ifmo.se.api.infrastructure.postgres.recruitment
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.ApplicationId
-import ru.ifmo.se.api.domain.model.ApplicationReservation
-import ru.ifmo.se.api.domain.model.PersonId
-import ru.ifmo.se.api.infrastructure.postgres.entity.ApplicationReservationEntity
+import ru.ifmo.se.api.domain.person.PersonId
+import ru.ifmo.se.api.domain.recruitment.ApplicationId
+import ru.ifmo.se.api.domain.recruitment.ApplicationReservation
 
 @Component
 class ApplicationReservationEntityMapper {

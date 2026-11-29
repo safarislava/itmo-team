@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.domain.model
+package ru.ifmo.se.api.domain.interview
 
 data class InterviewFeedback(
     val id: InterviewFeedbackId,

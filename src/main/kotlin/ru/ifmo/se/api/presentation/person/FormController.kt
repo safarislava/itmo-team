@@ -1,4 +1,4 @@
-package ru.ifmo.se.api.presentation.controller
+package ru.ifmo.se.api.presentation.person
 
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
@@ -12,16 +12,13 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import ru.ifmo.se.api.application.dto.CreateFormCommand
-import ru.ifmo.se.api.application.dto.UpdateFormCommand
-import ru.ifmo.se.api.application.service.FormService
-import ru.ifmo.se.api.domain.model.FormId
-import ru.ifmo.se.api.domain.model.Person
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.application.person.CreateFormCommand
+import ru.ifmo.se.api.application.person.FormService
+import ru.ifmo.se.api.application.person.UpdateFormCommand
+import ru.ifmo.se.api.domain.person.FormId
+import ru.ifmo.se.api.domain.person.Person
+import ru.ifmo.se.api.domain.person.PersonRole
 import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
-import ru.ifmo.se.api.presentation.dto.request.FormRequest
-import ru.ifmo.se.api.presentation.dto.response.FormResponse
-import ru.ifmo.se.api.presentation.mapper.FormResponseMapper
 import java.util.UUID
 
 @Validated
