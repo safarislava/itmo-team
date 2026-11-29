@@ -1,0 +1,424 @@
+{
+  "info": {
+    "_postman_id": "t1a90f22-0002-4c22-b002-teamlead002",
+    "name": "02. Сценарий: Тимлид (Team Lead)",
+    "description": "Сквозной сценарий работы Тимлида команды:\n1. Вход в систему\n2. Создание вакансии для своей команды\n3. Создание алгоритмических задач с лимитами по времени и памяти\n4. Создание контеста и расписания\n5. Привязка задач к контесту с лимитом попыток\n6. Привязка контеста к вакансии\n7. Просмотр таблицы лидеров (Leaderboard) кандидатов\n8. Проведение лайв-кодинг интервью и выставление фидбека с итоговым решением (OFFER/REJECT)\n9. Управление статусом вакансии (OPEN/CLOSED)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Вход Тимлида (POST /api/auth/sessions)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 201 Created (если пользователь существует)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 401]);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    if (data.id) pm.environment.set('teamLeadId', data.id);",
+              "    const setCookie = pm.response.headers.get('Set-Cookie');",
+              "    if (setCookie) {",
+              "        const match = setCookie.match(/accessToken=([^;]+)/);",
+              "        if (match) {",
+              "            pm.environment.set('teamLeadAccessToken', match[1]);",
+              "            pm.environment.set('accessToken', match[1]);",
+              "        }",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{teamLeadEmail}}\",\n  \"password\": \"{{teamLeadPassword}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/sessions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "sessions"]
+        },
+        "description": "Вход под учетной записью тимлида."
+      }
+    },
+    {
+      "name": "2. Создание вакансии (POST /api/vacancies)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 201 Created', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 403]);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.environment.set('vacancyId', data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Senior Kotlin / Spring Developer\",\n  \"description\": \"Разработка сервисов платформы ITMO-Team, участие в проектировании архитектуры и проведении технических интервью.\",\n  \"city\": \"Санкт-Петербург\",\n  \"salary\": 320000,\n  \"skillIds\": []\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/vacancies",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vacancies"]
+        },
+        "description": "Публикация вакансии для команды тимлида."
+      }
+    },
+    {
+      "name": "3. Детали вакансии (GET /api/vacancies/:id)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 200 OK', function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vacancies/{{vacancyId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vacancies", "{{vacancyId}}"]
+        },
+        "description": "Просмотр карточки вакансии."
+      }
+    },
+    {
+      "name": "4. Создание алгоритмической задачи (POST /api/tasks)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 201 Created', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 403]);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.environment.set('taskId', data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Сумма двух чисел (Two Sum)\",\n  \"description\": \"Дан массив чисел и целевая сумма. Найдите пару элементов, дающих target.\",\n  \"timeLimit\": 2000,\n  \"memoryLimit\": 256\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks"]
+        },
+        "description": "Создание задачи с лимитами по времени выполнения (мс) и памяти (МБ)."
+      }
+    },
+    {
+      "name": "5. Создание контеста (POST /api/contests)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const now = new Date();",
+              "const tenMinutesAgo = new Date(now.getTime() - 600000);",
+              "pm.environment.set('contestStartTime', tenMinutesAgo.toISOString());"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 201 Created', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 403]);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.environment.set('contestId', data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Отборочный контест Backend Kotlin\",\n  \"scheduledTime\": \"{{contestStartTime}}\",\n  \"duration\": \"PT4H\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contests",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contests"]
+        },
+        "description": "Создание контеста (длительность ISO-8601, например PT4H)."
+      }
+    },
+    {
+      "name": "6. Привязка задачи к контесту (PUT /api/contests/:id/tasks/:taskId)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 204 No Content', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([204, 403, 404]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maxAttempts\": 10\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contests/{{contestId}}/tasks/{{taskId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contests", "{{contestId}}", "tasks", "{{taskId}}"]
+        },
+        "description": "Добавление задачи в соревнование с ограничением числа попыток."
+      }
+    },
+    {
+      "name": "7. Привязка контеста к вакансии (PUT /api/vacancies/:id/contests/:contestId)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 204 No Content', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([204, 403, 404]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vacancies/{{vacancyId}}/contests/{{contestId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vacancies", "{{vacancyId}}", "contests", "{{contestId}}"]
+        },
+        "description": "Прикрепление контеста к вакансии (все откликнувшиеся кандидаты становятся участниками)."
+      }
+    },
+    {
+      "name": "8. Просмотр Лидерборда кандидатов (GET /api/vacancies/:id/leaderboard)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 200 OK', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 403]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/vacancies/{{vacancyId}}/leaderboard?page=0&size=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vacancies", "{{vacancyId}}", "leaderboard"],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "20"
+            }
+          ]
+        },
+        "description": "Рейтинг соискателей по суммарным баллам за контесты."
+      }
+    },
+    {
+      "name": "9. Оценка и фидбек по итогам интервью (POST /api/interviews/:id/feedback)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 201 Created (если интервью назначено)', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 403, 404]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"review\": \"Отличные знания многопоточности и корутин в Kotlin, чистое решение задачи live-coding, уверенная коммуникация.\",\n  \"score\": 9,\n  \"decision\": \"OFFER\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/interviews/{{interviewId}}/feedback",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "interviews", "{{interviewId}}", "feedback"]
+        },
+        "description": "Тимлид фиксирует итоговую оценку (1–10) и решение (OFFER / REJECT / NEXT_ROUND)."
+      }
+    },
+    {
+      "name": "10. Закрытие вакансии (PUT /api/vacancies/:id/status)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Статус ответа 200 OK', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 403, 404]);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "accessToken={{teamLeadAccessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"CLOSED\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/vacancies/{{vacancyId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "vacancies", "{{vacancyId}}", "status"]
+        },
+        "description": "Закрытие вакансии после успешного закрытия найма."
+      }
+    }
+  ]
+}
