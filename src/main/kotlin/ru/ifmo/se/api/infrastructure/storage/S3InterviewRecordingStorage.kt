@@ -1,7 +1,7 @@
 package ru.ifmo.se.api.infrastructure.storage
 
 import org.springframework.stereotype.Service
-import ru.ifmo.se.api.application.port.out.InterviewRecordingStorage
+import ru.ifmo.se.api.application.interview.InterviewRecordingStorage
 import java.time.Duration
 
 @Service

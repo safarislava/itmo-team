@@ -2,8 +2,8 @@ package ru.ifmo.se.api.infrastructure.scheduling
 
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.service.CoderReportGenerationService
-import ru.ifmo.se.api.application.service.CoderReportGenerationService.Companion.ZONE_MOSCOW
+import ru.ifmo.se.api.application.analytics.CoderReportGenerationService
+import ru.ifmo.se.api.application.analytics.CoderReportGenerationService.Companion.ZONE_MOSCOW
 import java.time.LocalDate
 
 @Component

@@ -6,7 +6,7 @@ import org.springframework.cache.annotation.Cacheable
 import org.springframework.stereotype.Component
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.body
-import ru.ifmo.se.api.application.port.out.CityValidator
+import ru.ifmo.se.api.application.common.CityValidator
 
 @Component
 class OpenMeteoCityValidator : CityValidator {

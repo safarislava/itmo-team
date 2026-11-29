@@ -13,7 +13,7 @@ class DataSourceAspect(
     private val context: DataSourceContext,
 ) {
     @Around(
-        "@annotation(ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess) || @within(ru.ifmo.se.api.application.annotation.ReadOnlyDataAccess)",
+        "@annotation(ru.ifmo.se.api.application.common.ReadOnlyDataAccess) || @within(ru.ifmo.se.api.application.common.ReadOnlyDataAccess)",
     )
     fun setSlaveDataSource(joinPoint: ProceedingJoinPoint): Any? =
         context.withDataSourceType(DataSourceType.SLAVE) {
@@ -21,7 +21,7 @@ class DataSourceAspect(
         }
 
     @Around(
-        "@annotation(ru.ifmo.se.api.application.annotation.WriteDataAccess) || @within(ru.ifmo.se.api.application.annotation.WriteDataAccess)",
+        "@annotation(ru.ifmo.se.api.application.common.WriteDataAccess) || @within(ru.ifmo.se.api.application.common.WriteDataAccess)",
     )
     fun setMasterDataSource(joinPoint: ProceedingJoinPoint): Any? =
         context.withDataSourceType(DataSourceType.MASTER) {

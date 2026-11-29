@@ -1,8 +1,8 @@
 package ru.ifmo.se.api.infrastructure.storage
 
 import org.springframework.stereotype.Service
-import ru.ifmo.se.api.application.port.out.SubmissionStorage
-import ru.ifmo.se.api.domain.model.uuidV7
+import ru.ifmo.se.api.application.submission.SubmissionStorage
+import ru.ifmo.se.api.domain.common.uuidV7
 
 @Service
 class S3SubmissionStorage(

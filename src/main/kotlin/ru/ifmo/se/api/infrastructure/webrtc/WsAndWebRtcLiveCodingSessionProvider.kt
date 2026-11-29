@@ -2,11 +2,11 @@ package ru.ifmo.se.api.infrastructure.webrtc
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.stereotype.Service
-import ru.ifmo.se.api.application.port.out.IceServerConfig
-import ru.ifmo.se.api.application.port.out.LiveCodingSessionCredentials
-import ru.ifmo.se.api.application.port.out.LiveCodingSessionProvider
-import ru.ifmo.se.api.domain.model.InterviewId
-import ru.ifmo.se.api.domain.model.uuidV7
+import ru.ifmo.se.api.application.interview.IceServerConfig
+import ru.ifmo.se.api.application.interview.LiveCodingSessionCredentials
+import ru.ifmo.se.api.application.interview.LiveCodingSessionProvider
+import ru.ifmo.se.api.domain.common.uuidV7
+import ru.ifmo.se.api.domain.interview.InterviewId
 import java.time.Instant
 
 @Service

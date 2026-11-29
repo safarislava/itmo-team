@@ -1,7 +1,7 @@
 package ru.ifmo.se.api.infrastructure.security
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.port.out.TokenHasher
+import ru.ifmo.se.api.application.auth.TokenHasher
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 

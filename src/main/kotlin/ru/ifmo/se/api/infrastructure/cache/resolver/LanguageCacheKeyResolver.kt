@@ -1,7 +1,7 @@
 package ru.ifmo.se.api.infrastructure.cache.resolver
 
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.domain.model.LanguageId
+import ru.ifmo.se.api.domain.submission.LanguageId
 import ru.ifmo.se.api.infrastructure.cache.CacheKeyResolver
 import java.time.Duration
 

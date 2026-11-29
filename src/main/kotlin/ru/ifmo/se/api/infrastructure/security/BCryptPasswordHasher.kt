@@ -2,7 +2,7 @@ package ru.ifmo.se.api.infrastructure.security
 
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Component
-import ru.ifmo.se.api.application.port.out.PasswordHasher
+import ru.ifmo.se.api.application.auth.PasswordHasher
 
 @Component
 class BCryptPasswordHasher(

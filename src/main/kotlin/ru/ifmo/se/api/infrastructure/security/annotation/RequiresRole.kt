@@ -1,6 +1,6 @@
 package ru.ifmo.se.api.infrastructure.security.annotation
 
-import ru.ifmo.se.api.domain.model.PersonRole
+import ru.ifmo.se.api.domain.person.PersonRole
 
 @Target(AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)
