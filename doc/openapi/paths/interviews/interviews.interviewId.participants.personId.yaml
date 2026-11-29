@@ -1,0 +1,65 @@
+parameters:
+  - $ref: "../../openapi.yaml#/components/parameters/InterviewId"
+  - $ref: "../../openapi.yaml#/components/parameters/PersonId"
+put:
+  tags: [ Interviews ]
+  operationId: addInterviewParticipant
+  summary: Invite an employee to an interview
+  description: |
+    Adds an employee of the company of the vacancy as a `MEMBER`: a team lead, a developer, a manager or HR.
+    Their other interviews are not checked for overlapping. A repeated call changes nothing.
+
+    Only the team lead who conducts the interview may invite participants.
+  security:
+    - BearerAuth: [ TEAM_LEAD ]
+  responses:
+    '200':
+      description: The participant.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/InterviewParticipant"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      description: |
+        The interview is not scheduled, the person is a candidate or an administrator
+        or belongs to another company.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+delete:
+  tags: [ Interviews ]
+  operationId: removeInterviewParticipant
+  summary: Remove a participant from an interview
+  description: |
+    If the participant is in the room, they are disconnected from the media server and the editor.
+    The candidate and the team lead can not be removed.
+
+    Only the team lead who conducts the interview may remove participants.
+  security:
+    - BearerAuth: [ TEAM_LEAD ]
+  responses:
+    '204':
+      description: The participant was removed.
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      description: The interview does not exist or the person is not its participant.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+    '409':
+      description: The interview is not scheduled or the person is its candidate or team lead.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"

@@ -1,0 +1,44 @@
+parameters:
+  - $ref: "../../openapi.yaml#/components/parameters/InterviewId"
+get:
+  tags: [ Interviews ]
+  operationId: connectInterviewEditor
+  summary: Open the WebSocket of the shared editor
+  description: |
+    Handshake of the WebSocket used for the shared editor and the notifications of the room.
+    The messages are described in separate AsyncAPI document. The video and the audio go
+    through the media server and are not sent here.
+
+    The recording page of the media server connects with `recorderToken` and gets read-only access.
+  security:
+    - BearerAuth: [ CANDIDATE ]
+    - BearerAuth: [ HR ]
+    - BearerAuth: [ TEAM_LEAD ]
+    - BearerAuth: [ DEVELOPER ]
+    - BearerAuth: [ MANAGER ]
+    - RecorderToken: [ ]
+  parameters:
+    - name: Upgrade
+      in: header
+      required: true
+      schema:
+        const: websocket
+  responses:
+    '101':
+      description: Switching to the WebSocket protocol.
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      description: The current user is not a participant of the interview or the origin is not allowed.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      description: The interview is not scheduled or the room is closed.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"

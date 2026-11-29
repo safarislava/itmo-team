@@ -5,7 +5,7 @@ get:
   operationId: getInterviewRecording
   summary: Watch the recording of an interview
   description: |
-    Redirects to a short-lived link to the video in the object storage.
+    Redirects to a short-lived link to the video in the object storage if it is available.
     Recordings are removed 1 month after the interview.
   security:
     - BearerAuth: [ HR ]
@@ -25,7 +25,14 @@ get:
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':
-      description: The interview does not exist or its recording is not available.
+      description: |
+        The interview does not exist or it has no recording: it was not started, failed or expired.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+    '409':
+      description: The recording is still in progress or is being processed.
       content:
         application/problem+json:
           schema:

@@ -5,14 +5,18 @@ post:
   operationId: joinInterview
   summary: Connect to the live-coding room
   description: |
-    Checks that the current time is within the scheduled window and issues
-    credentials for the WebSocket and WebRTC connections of the room.
-    The recording starts once both participants are connected.
+    Issues the credentials for the media server and the WebSocket of the shared editor.
+    The room opens 15 minutes before the scheduled start and closes at the end of the interview. 
+    It may be called again, for example, to reconnect.
 
-    Only the candidate and the team lead of the interview may connect.
+    Only the participants of the interview may connect: the candidate, the team lead and the employees
+    invited by team lead.
   security:
     - BearerAuth: [ CANDIDATE ]
+    - BearerAuth: [ HR ]
     - BearerAuth: [ TEAM_LEAD ]
+    - BearerAuth: [ DEVELOPER ]
+    - BearerAuth: [ MANAGER ]
   responses:
     '201':
       description: Credentials of the live-coding session.
@@ -23,14 +27,26 @@ post:
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
-      $ref: "../../openapi.yaml#/components/responses/Forbidden"
-    '404':
-      $ref: "../../openapi.yaml#/components/responses/NotFound"
-    '409':
-      description: |
-        The interview is not scheduled or the current time is outside its window.
-        `detail` contains the start time.
+      description: The current user is not a participant of the interview.
       content:
         application/problem+json:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Problem"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      description: |
+        The interview is not scheduled or the room is closed.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+          examples:
+            tooEarly:
+              summary: The room is not open yet
+              dataValue:
+                type: about:blank
+                title: Conflict
+                status: 409
+                detail: Interview room opens at 2026-11-10T09:45:00Z
+                instance: /api/interviews/01965a1c-7a3e-7cc2-9f43-2f0b6d1e8a10/connections

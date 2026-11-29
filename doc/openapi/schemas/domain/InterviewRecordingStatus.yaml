@@ -1,0 +1,11 @@
+type: string
+description: |
+  State of the server-side recording of an interview.
+  - `NONE` — not started: the team lead and the candidate have not been in the room together yet.
+  - `STARTING` — both are in the room, the media server is starting the recording.
+  - `RECORDING` — the recording is in progress.
+  - `PROCESSING` — the recording was stopped and is being uploaded to the object storage.
+  - `AVAILABLE` — the video can be watched.
+  - `FAILED` — the media server failed to record or upload the video.
+  - `EXPIRED` — the video, the code history and the final code were removed 1 month after the interview.
+enum: [ NONE, STARTING, RECORDING, PROCESSING, AVAILABLE, FAILED, EXPIRED ]

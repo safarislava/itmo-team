@@ -1,0 +1,74 @@
+type: object
+description: |
+  `WebhookEvent` of LiveKit (`livekit_webhook.proto` in `livekit/protocol`) serialized as protobuf JSON:
+  64-bit integers are strings, enums are names. Only the fields used by the backend are listed,
+  other fields and events are ignored.
+required: [ id, event, createdAt ]
+properties:
+  id:
+    type: string
+    description: Unique identifier of the event. LiveKit may deliver an event more than once.
+    examples: [ EV_hP3dJQ2QK3Gk ]
+  event:
+    type: string
+    description: |
+      - `participant_joined`, `participant_left` — the presence of the participants, the recording starts
+        once the team lead and the candidate are in the room.
+      - `egress_started`, `egress_ended` — the state of the recording.
+    examples: [ participant_joined ]
+  createdAt:
+    type: string
+    description: Unix time in seconds.
+    examples: [ "1762768800" ]
+  room:
+    type: object
+    properties:
+      sid:
+        type: string
+      name:
+        type: string
+        description: Identifier of the interview.
+        examples: [ 01965a1c-7a3e-7cc2-9f43-2f0b6d1e8a10 ]
+  participant:
+    type: object
+    properties:
+      sid:
+        type: string
+      identity:
+        type: string
+        description: Identifier of the person.
+        examples: [ 01965a1b-02d4-7a51-8c6f-5e3b9c2a7d41 ]
+      name:
+        type: string
+      metadata:
+        type: string
+        description: JSON with the role in the interview.
+        examples: [ '{"role":"CANDIDATE"}' ]
+  egressInfo:
+    type: object
+    properties:
+      egressId:
+        type: string
+        examples: [ EG_kY7vZbQ8m2Tn ]
+      roomName:
+        type: string
+      status:
+        type: string
+        examples: [ EGRESS_COMPLETE ]
+      error:
+        type: string
+      fileResults:
+        type: array
+        items:
+          type: object
+          properties:
+            filename:
+              type: string
+              description: Key of the video in the object storage.
+              examples: [ interviews/01965a1c-7a3e-7cc2-9f43-2f0b6d1e8a10/video/2026-11-10T100212.mp4 ]
+            size:
+              type: string
+              description: Size in bytes.
+            duration:
+              type: string
+              description: Duration in nanoseconds.

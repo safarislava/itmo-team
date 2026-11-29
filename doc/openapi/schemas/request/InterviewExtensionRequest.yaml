@@ -1,0 +1,9 @@
+type: object
+required: [ minutes ]
+properties:
+  minutes:
+    type: integer
+    minimum: 1
+    description: |
+      How many minutes to add to the end of the interview.
+    examples: [ 10 ]

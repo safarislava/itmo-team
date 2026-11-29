@@ -1,0 +1,18 @@
+type: object
+description: Code of the shared editor saved when the interview ended.
+required: [ interviewId, languageId, code ]
+properties:
+  interviewId:
+    type: string
+    format: uuid
+  languageId:
+    description: Language chosen in the editor, `null` if it was not chosen.
+    oneOf:
+      - type: string
+        format: uuid
+      - type: "null"
+  code:
+    type: string
+    maxLength: 131072
+    description: Text of the editor.
+    examples: [ "fun main() {\n    println(\"Hello\")\n}\n" ]

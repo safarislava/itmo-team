@@ -124,6 +124,11 @@ tags:
     description: Monitoring and configuration of the platform.
     parent: Administration
     kind: nav
+  - name: Webhooks
+    summary: Webhooks
+    description: Events sent to the platform by external services.
+    parent: Administration
+    kind: nav
 
 paths:
   /api/auth/accounts:
@@ -237,6 +242,15 @@ paths:
   /api/interviews/{interviewId}/connections:
     $ref: "./paths/interviews/interviews.interviewId.connections.yaml"
 
+  /api/interviews/{interviewId}/extensions:
+    $ref: "./paths/interviews/interviews.interviewId.extensions.yaml"
+
+  /api/interviews/{interviewId}/participants:
+    $ref: "./paths/interviews/interviews.interviewId.participants.yaml"
+
+  /api/interviews/{interviewId}/participants/{personId}:
+    $ref: "./paths/interviews/interviews.interviewId.participants.personId.yaml"
+
   /api/interviews/{interviewId}/status:
     $ref: "./paths/interviews/interviews.interviewId.status.yaml"
 
@@ -245,6 +259,12 @@ paths:
 
   /api/interviews/{interviewId}/recording:
     $ref: "./paths/interviews/interviews.interviewId.recording.yaml"
+
+  /api/interviews/{interviewId}/code:
+    $ref: "./paths/interviews/interviews.interviewId.code.yaml"
+
+  /ws/interviews/{interviewId}:
+    $ref: "./paths/ws/ws.interviews.interviewId.yaml"
 
   /api/contests:
     $ref: "./paths/contests/contests.yaml"
@@ -303,10 +323,19 @@ paths:
   /api/system/runners/{runnerId}:
     $ref: "./paths/system/system.runners.runnerId.yaml"
 
+  /api/webhooks/livekit:
+    $ref: "./paths/webhooks/webhooks.livekit.yaml"
+
 components:
   securitySchemes:
     BearerAuth:
       $ref: "./security/BearerAuth.yaml"
+
+    RecorderToken:
+      $ref: "./security/RecorderToken.yaml"
+
+    LiveKitWebhook:
+      $ref: "./security/LiveKitWebhook.yaml"
 
   parameters:
     PageNumber:
@@ -465,6 +494,18 @@ components:
     InterviewDecision:
       $ref: "./schemas/domain/InterviewDecision.yaml"
 
+    InterviewRecordingStatus:
+      $ref: "./schemas/domain/InterviewRecordingStatus.yaml"
+
+    InterviewParticipant:
+      $ref: "./schemas/domain/InterviewParticipant.yaml"
+
+    InterviewParticipantRole:
+      $ref: "./schemas/domain/InterviewParticipantRole.yaml"
+
+    InterviewCode:
+      $ref: "./schemas/domain/InterviewCode.yaml"
+
     LiveSession:
       $ref: "./schemas/domain/LiveSession.yaml"
 
@@ -561,6 +602,9 @@ components:
     InterviewFeedbackRequest:
       $ref: "./schemas/request/InterviewFeedbackRequest.yaml"
 
+    InterviewExtensionRequest:
+      $ref: "./schemas/request/InterviewExtensionRequest.yaml"
+
     ContestRequest:
       $ref: "./schemas/request/ContestRequest.yaml"
 
@@ -653,6 +697,9 @@ components:
 
     RunnerServer:
       $ref: "./schemas/system/RunnerServer.yaml"
+
+    LiveKitWebhookEvent:
+      $ref: "./schemas/webhook/LiveKitWebhookEvent.yaml"
 
     Problem:
       $ref: "./schemas/error/Problem.yaml"

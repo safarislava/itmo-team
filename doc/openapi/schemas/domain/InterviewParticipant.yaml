@@ -1,0 +1,20 @@
+type: object
+description: A person who may join the room of an interview.
+required: [ person, role, firstJoinedAt, lastLeftAt ]
+properties:
+  person:
+    $ref: "../../openapi.yaml#/components/schemas/PersonSummary"
+  role:
+    $ref: "../../openapi.yaml#/components/schemas/InterviewParticipantRole"
+  firstJoinedAt:
+    description: When the person first joined the media room, `null` if they have not joined yet.
+    oneOf:
+      - type: string
+        format: date-time
+      - type: "null"
+  lastLeftAt:
+    description: When the person last left the media room, `null` if they have not left it yet.
+    oneOf:
+      - type: string
+        format: date-time
+      - type: "null"
