@@ -1,0 +1,22 @@
+$kind: http-request
+name: 6. Привязка задачи к контесту (PUT /api/contests/:id/tasks/:taskId)
+description: Добавление задачи в соревнование с ограничением числа попыток.
+url: "{{baseUrl}}/api/contests/{{contestId}}/tasks/{{taskId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{teamLeadAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "maxAttempts": 10
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 204 No Content', function () {
+          pm.expect(pm.response.code).to.eql(204);
+      });
+    language: text/javascript
+order: 6000

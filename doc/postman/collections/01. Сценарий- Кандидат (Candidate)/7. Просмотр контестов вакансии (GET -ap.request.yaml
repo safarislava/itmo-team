@@ -1,0 +1,19 @@
+$kind: http-request
+name: 7. Просмотр контестов вакансии (GET /api/vacancies/:id/contests)
+description: Получение контеста, прикрепленного к вакансии.
+url: "{{baseUrl}}/api/vacancies/{{vacancyId}}/contests"
+method: GET
+headers:
+  Cookie: accessToken={{candidateAccessToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 200 OK', function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+      const list = pm.response.json();
+      if (list && list.length > 0) {
+          pm.environment.set('contestId', list[0].id);
+      }
+    language: text/javascript
+order: 7000

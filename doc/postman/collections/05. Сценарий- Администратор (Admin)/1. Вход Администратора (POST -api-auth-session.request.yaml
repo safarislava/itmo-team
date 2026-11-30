@@ -1,0 +1,41 @@
+$kind: http-request
+name: 1. Вход Администратора (POST /api/auth/sessions)
+description: Авторизация пользователя с ролью ADMIN.
+url: "{{baseUrl}}/api/auth/sessions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "{{adminEmail}}",
+      "password": "{{adminPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 201 Created', function () {
+          pm.expect(pm.response.code).to.eql(201);
+      });
+      if (pm.response.code === 201) {
+          const data = pm.response.json();
+          if (data.id) pm.environment.set('adminId', data.id);
+          let token = pm.cookies.get('accessToken');
+          if (!token) {
+              const cookies = pm.response.headers.all().filter(h => h.key.toLowerCase() === 'set-cookie');
+              for (const c of cookies) {
+                  const match = c.value.match(/accessToken=([^;]+)/);
+                  if (match) {
+                      token = match[1];
+                      break;
+                  }
+              }
+          }
+          if (token) {
+              pm.environment.set('adminAccessToken', token);
+              pm.environment.set('accessToken', token);
+          }
+      }
+    language: text/javascript
+order: 1000

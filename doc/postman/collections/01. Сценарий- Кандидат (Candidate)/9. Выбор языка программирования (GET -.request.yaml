@@ -1,0 +1,23 @@
+$kind: http-request
+name: 9. Выбор языка программирования (GET /api/languages)
+description: Выбор компилятора/интерпретатора (Kotlin, Java, Python).
+url: "{{baseUrl}}/api/languages"
+method: GET
+headers:
+  Cookie: accessToken={{candidateAccessToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 200 OK', function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+      const list = pm.response.json();
+      if (list && list.length > 0) {
+          const currentId = pm.environment.get('languageId');
+          const found = list.find(l => l.id === currentId)
+              || list.find(l => l.name === 'Python')
+              || list[0];
+          pm.environment.set('languageId', found.id);
+      }
+    language: text/javascript
+order: 9000

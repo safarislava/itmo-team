@@ -1,0 +1,44 @@
+$kind: http-request
+name: 9. Оценка и фидбек по итогам интервью (PUT /api/interviews/:id/feedback)
+description: Тимлид фиксирует итоговую оценку (1–10) и решение (OFFER / REJECT / NEXT_ROUND).
+url: "{{baseUrl}}/api/interviews/{{interviewId}}/feedback"
+method: PUT
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{teamLeadAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "review": "Отличные знания многопоточности и корутин в Kotlin, чистое решение задачи live-coding, уверенная коммуникация.",
+      "score": 9,
+      "decision": "HIRE"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const interviewId = pm.environment.get('interviewId');
+      if (!interviewId) {
+          pm.execution.skipRequest();
+      } else {
+          pm.sendRequest({
+              url: pm.environment.get('baseUrl') + '/api/interviews/' + interviewId + '/status',
+              method: 'PUT',
+              header: {
+                  'Content-Type': 'application/json',
+                  'Cookie': 'accessToken=' + pm.environment.get('teamLeadAccessToken')
+              },
+              body: {
+                  mode: 'raw',
+                  raw: JSON.stringify({ status: 'COMPLETED' })
+              }
+          }, function (err, res) {});
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 200 OK', function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+    language: text/javascript
+order: 9000

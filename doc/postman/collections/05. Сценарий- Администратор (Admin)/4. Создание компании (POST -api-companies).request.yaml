@@ -1,0 +1,31 @@
+$kind: http-request
+name: 4. Создание компании (POST /api/companies)
+description: Создание новой компании в системе администратором.
+url: "{{baseUrl}}/api/companies"
+method: POST
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{adminAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "{{companyName}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const rand = Math.floor(Math.random() * 10000);
+      pm.environment.set('companyName', `Tech Corp ${rand}`);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 201 Created', function () {
+          pm.expect(pm.response.code).to.eql(201);
+      });
+      if (pm.response.code === 201) {
+          const data = pm.response.json();
+          pm.environment.set('companyId', data.id);
+      }
+    language: text/javascript
+order: 3500

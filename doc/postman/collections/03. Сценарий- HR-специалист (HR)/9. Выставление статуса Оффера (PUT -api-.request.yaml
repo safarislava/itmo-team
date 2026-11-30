@@ -1,0 +1,22 @@
+$kind: http-request
+name: 9. Выставление статуса Оффера (PUT /api/applications/:id/status)
+description: "Успешное завершение отбора кандидата: предложение о работе."
+url: "{{baseUrl}}/api/applications/{{applicationId}}/status"
+method: PUT
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{hrAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "status": "OFFER"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 204 No Content', function () {
+          pm.expect(pm.response.code).to.eql(204);
+      });
+    language: text/javascript
+order: 9000

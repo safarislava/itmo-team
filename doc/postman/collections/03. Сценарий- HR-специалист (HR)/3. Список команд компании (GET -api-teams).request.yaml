@@ -1,0 +1,23 @@
+$kind: http-request
+name: 3. Список команд компании (GET /api/teams)
+description: Просмотр команд внутри организации.
+url: "{{baseUrl}}/api/teams?companyId={{companyId}}&page=0&size=10"
+method: GET
+headers:
+  Cookie: accessToken={{hrAccessToken}}
+queryParams:
+  companyId: "{{companyId}}"
+  page: "0"
+  size: "10"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 200 OK', function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+      const res = pm.response.json();
+      if (res.items && res.items.length > 0) {
+          pm.environment.set('teamId', res.items[0].id);
+      }
+    language: text/javascript
+order: 3000

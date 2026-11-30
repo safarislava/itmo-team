@@ -1,0 +1,43 @@
+$kind: http-request
+name: 5. Создание HR для компании (POST /api/persons)
+description: Создание учетной записи HR-специалиста и прикрепление к созданной компании.
+url: "{{baseUrl}}/api/persons"
+method: POST
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{adminAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "Елена HRова",
+      "email": "{{hrEmail}}",
+      "role": "HR",
+      "companyId": "{{companyId}}",
+      "teamId": null
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 201 Created', function () {
+          pm.expect(pm.response.code).to.eql(201);
+      });
+      if (pm.response.code === 201) {
+          const data = pm.response.json();
+          pm.environment.set('createdHrId', data.id);
+          const email = pm.environment.get('hrEmail');
+          const mailpitUrl = pm.environment.get('mailpitUrl') || 'http://localhost:8025';
+          pm.sendRequest(mailpitUrl + '/api/v1/search?query=to:' + encodeURIComponent(email), function (err, res) {
+              if (!err && res.code === 200) {
+                  const json = res.json();
+                  if (json.messages && json.messages.length > 0) {
+                      const match = json.messages[0].Snippet.match(/temporary password is:\s*([^\s]+)/);
+                      if (match) {
+                          pm.environment.set('hrPassword', match[1]);
+                      }
+                  }
+              }
+          });
+      }
+    language: text/javascript
+order: 4000

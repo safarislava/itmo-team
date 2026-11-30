@@ -1,0 +1,18 @@
+$kind: http-request
+name: 5.1. Скачивание и проверка содержимого резюме из S3 (GET /api/resumes/:id/content)
+description: Проверка скачивания загруженного файла резюме из S3-хранилища.
+url: "{{baseUrl}}/api/resumes/{{resumeId}}/content"
+method: GET
+headers:
+  Cookie: accessToken={{candidateAccessToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 200 OK', function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+      pm.test('Контент содержит валидный PDF заголовок', function () {
+          pm.expect(pm.response.text()).to.include('%PDF-1.4');
+      });
+    language: text/javascript
+order: 5500

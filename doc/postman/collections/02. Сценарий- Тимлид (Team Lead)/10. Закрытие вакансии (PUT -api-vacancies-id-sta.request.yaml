@@ -1,0 +1,28 @@
+$kind: http-request
+name: 10. Закрытие вакансии (PUT /api/vacancies/:id/status)
+description: Закрытие вакансии после успешного закрытия найма.
+url: "{{baseUrl}}/api/vacancies/{{vacancyId}}/status"
+method: PUT
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{teamLeadAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "status": "CLOSED"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get('interviewId')) {
+          pm.execution.skipRequest();
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 200 OK', function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+    language: text/javascript
+order: 10000

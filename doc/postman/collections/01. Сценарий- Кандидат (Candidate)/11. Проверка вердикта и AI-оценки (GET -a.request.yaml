@@ -1,0 +1,15 @@
+$kind: http-request
+name: 11. Проверка вердикта и AI-оценки (GET /api/submissions/:id)
+description: Получение статуса проверки (QUEUED -> RUNNING -> FINISHED) и оценки AI на плагиат.
+url: "{{baseUrl}}/api/submissions/{{submissionId}}"
+method: GET
+headers:
+  Cookie: accessToken={{candidateAccessToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 200 OK', function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+    language: text/javascript
+order: 11000

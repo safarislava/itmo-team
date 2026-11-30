@@ -1,0 +1,31 @@
+$kind: http-request
+name: 8. Список задач контеста (GET /api/contests/:id/tasks)
+description: Просмотр условий и лимитов задач активного контеста.
+url: "{{baseUrl}}/api/contests/{{contestId}}/tasks"
+method: GET
+headers:
+  Cookie: accessToken={{candidateAccessToken}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      const startTimeStr = pm.environment.get('contestStartTime');
+      if (startTimeStr) {
+          const diff = new Date(startTimeStr).getTime() - Date.now();
+          if (diff > 0) {
+              const waitMs = Math.min(diff + 500, 10000);
+              const start = Date.now();
+              while (Date.now() - start < waitMs) {}
+          }
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Статус ответа 200 OK', function () {
+          pm.expect(pm.response.code).to.eql(200);
+      });
+      const list = pm.response.json();
+      if (list && list.length > 0) {
+          pm.environment.set('taskId', list[0].id);
+      }
+    language: text/javascript
+order: 8000
