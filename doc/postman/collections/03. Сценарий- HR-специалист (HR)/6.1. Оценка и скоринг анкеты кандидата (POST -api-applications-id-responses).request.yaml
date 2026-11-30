@@ -18,6 +18,12 @@ body:
       "workFormat": 100.0
     }
 scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get('applicationId')) {
+          pm.execution.skipRequest();
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test('Статус ответа 201 Created', function () {

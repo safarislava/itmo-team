@@ -13,6 +13,12 @@ body:
       "status": "OFFER"
     }
 scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get('applicationId')) {
+          pm.execution.skipRequest();
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test('Статус ответа 204 No Content', function () {

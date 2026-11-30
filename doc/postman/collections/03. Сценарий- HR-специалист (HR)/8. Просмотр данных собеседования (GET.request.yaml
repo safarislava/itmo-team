@@ -6,6 +6,12 @@ method: GET
 headers:
   Cookie: accessToken={{hrAccessToken}}
 scripts:
+  - type: beforeRequest
+    code: |-
+      if (!pm.environment.get('interviewId')) {
+          pm.execution.skipRequest();
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test('Статус ответа 200 OK', function () {

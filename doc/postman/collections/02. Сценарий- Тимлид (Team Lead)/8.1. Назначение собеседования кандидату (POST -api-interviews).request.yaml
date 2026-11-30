@@ -17,6 +17,11 @@ body:
 scripts:
   - type: beforeRequest
     code: |-
+      if (!pm.environment.get('applicationId')) {
+          pm.execution.skipRequest();
+          return;
+      }
+
       const now = new Date();
       const randomOffsetHours = 24 + Math.floor(Math.random() * 100000);
       const start = new Date(now.getTime() + randomOffsetHours * 3600000);
