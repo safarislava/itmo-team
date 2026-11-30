@@ -14,6 +14,9 @@ scripts:
     const list = pm.response.json();
     if (list && list.length > 0) {
         pm.environment.set('contestId', list[0].id);
+        if (list[0].scheduledTime) {
+            pm.environment.set('contestStartTime', list[0].scheduledTime);
+        }
     }
   language: text/javascript
 order: 30000

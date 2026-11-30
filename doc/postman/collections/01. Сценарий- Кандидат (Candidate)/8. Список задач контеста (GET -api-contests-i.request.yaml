@@ -12,7 +12,7 @@ scripts:
       if (startTimeStr) {
           const diff = new Date(startTimeStr).getTime() - Date.now();
           if (diff > 0) {
-              const waitMs = Math.min(diff + 500, 10000);
+              const waitMs = diff + 1500;
               const start = Date.now();
               while (Date.now() - start < waitMs) {}
           }
