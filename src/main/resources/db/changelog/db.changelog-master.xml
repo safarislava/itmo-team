@@ -23,5 +23,6 @@
     <include file="db/changelog/changesets/16-submission-lease.sql"/>
     <include file="db/changelog/changesets/17-cleanup-expired-reservations-cron.sql"/>
     <include file="db/changelog/changesets/18-coder-report-unique.sql"/>
+    <include file="db/changelog/changesets/19-seed-admin.sql"/>
 
 </databaseChangeLog>
