@@ -29,4 +29,9 @@ interface ApplicationRepository {
     fun save(application: Application): Application
 
     fun delete(application: Application)
+
+    fun findContestResults(
+        vacancyId: VacancyId,
+        candidateId: PersonId,
+    ): List<ApplicationContestResult>
 }

@@ -238,11 +238,13 @@ class ApplicationService(
         val form =
             formRepository.findById(application.formId)
                 ?: throw FormNotFoundException()
+        val contestResults = applicationRepository.findContestResults(application.vacancyId, application.candidateId)
 
         return ApplicationDetails(
             application = application,
             resume = resume,
             form = form,
+            contestResults = contestResults,
         )
     }
 }

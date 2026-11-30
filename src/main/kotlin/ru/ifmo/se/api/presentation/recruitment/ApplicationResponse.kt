@@ -12,4 +12,15 @@ data class ApplicationResponse(
     val resume: ResumeResponse,
     val form: FormResponse,
     val status: ApplicationStatus,
+    val contestResults: List<ApplicationContestResultResponse> = emptyList(),
+)
+
+data class ApplicationContestResultResponse(
+    val contestId: UUID,
+    val contestName: String,
+    val totalTasks: Int,
+    val tasksSolved: Int,
+    val submissionsCount: Int,
+    val aiScoreAverage: Double?,
+    val score: Double,
 )

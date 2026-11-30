@@ -28,3 +28,8 @@ properties:
     format: int32
     minimum: 0
     description: Number of HR assessments. An application is screened by two HRs.
+  contestResults:
+    type: array
+    description: Contest scores and statistics for all contests associated with the vacancy.
+    items:
+      $ref: "./ApplicationContestResult.yaml"
