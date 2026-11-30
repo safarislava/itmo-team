@@ -14,5 +14,11 @@ scripts:
     pm.test('Статус ответа 200 OK', function () {
         pm.expect(pm.response.code).to.eql(200);
     });
+    pm.test('Лидерборд содержит соискателей с итоговым баллом', function () {
+        var data = pm.response.json();
+        pm.expect(data.items).to.be.an('array');
+        pm.expect(data.items.length).to.be.above(0);
+        pm.expect(data.items[0].score).to.be.above(0);
+    });
   language: text/javascript
 order: 40000

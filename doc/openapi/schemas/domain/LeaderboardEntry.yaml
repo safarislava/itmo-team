@@ -21,4 +21,4 @@ properties:
   score:
     type: number
     format: double
-    description: Weighted sum of the averaged HR metrics.
+    description: Weighted sum of the averaged HR metrics, contest results, and AI code score.
