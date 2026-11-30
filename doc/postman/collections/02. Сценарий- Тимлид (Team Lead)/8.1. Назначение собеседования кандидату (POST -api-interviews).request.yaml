@@ -1,5 +1,5 @@
 $kind: http-request
-name: 7. Назначение собеседования кандидату (POST /api/interviews)
+name: 8.1. Назначение собеседования кандидату (POST /api/interviews)
 description: Планирование лайв-кодинг интервью тимлидом для кандидата. Кандидату через SMTP отправляется email с приглашением.
 url: "{{baseUrl}}/api/interviews"
 method: POST
@@ -67,4 +67,4 @@ scripts:
           pm.environment.set('interviewId', data.id);
       }
     language: text/javascript
-order: 7000
+order: 8500

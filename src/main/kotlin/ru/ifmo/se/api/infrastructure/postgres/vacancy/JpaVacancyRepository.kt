@@ -3,6 +3,7 @@ package ru.ifmo.se.api.infrastructure.postgres.vacancy
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import org.springframework.data.jpa.domain.Specification
+import org.springframework.data.jpa.repository.EntityGraph
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor
 import org.springframework.data.jpa.repository.Modifying
@@ -100,17 +101,9 @@ interface JpaVacancyRepository :
         to: Instant,
     ): Long
 
-    @Query(
-        """
-        SELECT new ru.ifmo.se.api.infrastructure.postgres.vacancy.VacancySummaryProjection(
-            v.id, v.title, v.city, v.salary, v.status, v.createdAt,
-            v.team.company.id, v.team.company.name
-        )
-        FROM VacancyEntity v
-        """,
-    )
-    fun findAllSummaries(
+    @EntityGraph(attributePaths = ["team", "team.company"])
+    override fun findAll(
         spec: Specification<VacancyEntity>,
         pageable: Pageable,
-    ): Page<VacancySummaryProjection>
+    ): Page<VacancyEntity>
 }
