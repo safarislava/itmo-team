@@ -7,6 +7,7 @@ import ru.ifmo.se.api.application.common.WriteDataAccess
 import ru.ifmo.se.api.domain.common.PageQuery
 import ru.ifmo.se.api.domain.common.PageResult
 import ru.ifmo.se.api.domain.common.map
+import ru.ifmo.se.api.domain.contest.ContestRepository
 import ru.ifmo.se.api.domain.organization.TeamNotFoundException
 import ru.ifmo.se.api.domain.organization.TeamRepository
 import ru.ifmo.se.api.domain.person.Form
@@ -31,6 +32,7 @@ import ru.ifmo.se.api.domain.vacancy.VacancyStatus
 class ApplicationService(
     private val applicationRepository: ApplicationRepository,
     private val vacancyRepository: VacancyRepository,
+    private val contestRepository: ContestRepository,
     private val teamRepository: TeamRepository,
     private val resumeRepository: ResumeRepository,
     private val formRepository: FormRepository,
@@ -96,6 +98,10 @@ class ApplicationService(
             )
 
         val saved = applicationRepository.save(application)
+        val contests = contestRepository.findByVacancyId(command.vacancyId)
+        contests.forEach { contest ->
+            contestRepository.addParticipant(contest.id, currentPerson.id)
+        }
         return assembleDetails(saved)
     }
 
