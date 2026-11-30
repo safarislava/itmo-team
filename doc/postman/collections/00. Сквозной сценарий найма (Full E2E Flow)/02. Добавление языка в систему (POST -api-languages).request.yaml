@@ -14,7 +14,7 @@ body:
       "version": "{{languageVersion}}",
       "sourceFilename": "solution.py",
       "compileCommand": null,
-      "runCommand": "python3 solution.py"
+      "runCommand": "/usr/bin/python3 solution.py"
     }
 scripts:
 - type: beforeRequest
