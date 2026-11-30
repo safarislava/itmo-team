@@ -28,6 +28,7 @@ class S3FileStorage(
                 .builder()
                 .bucket(bucket)
                 .key(s3key)
+                .contentLength(bytes.size.toLong())
                 .build()
 
         s3Client.putObject(request, RequestBody.fromBytes(bytes))
