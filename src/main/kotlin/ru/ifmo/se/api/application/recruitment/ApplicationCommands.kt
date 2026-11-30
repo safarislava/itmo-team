@@ -17,3 +17,8 @@ data class CreateApplicationCommand(
 data class UpdateApplicationStatusCommand(
     val status: ApplicationStatus,
 )
+
+data class HireCandidateCommand(
+    val applicationId: ru.ifmo.se.api.domain.recruitment.ApplicationId,
+    val closeVacancy: Boolean = false,
+)

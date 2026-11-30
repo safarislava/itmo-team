@@ -108,4 +108,21 @@ class ApplicationPolicy {
 
         throw AccessDeniedException("Access is denied.")
     }
+
+    fun checkCanHire(
+        caller: Person,
+        vacancy: Vacancy,
+        team: Team,
+    ) {
+        if (caller.role == PersonRole.ADMIN) {
+            return
+        }
+
+        val companyId = caller.companyId
+        if (caller.role == PersonRole.HR && companyId != null && team.companyId == companyId) {
+            return
+        }
+
+        throw AccessDeniedException("Access is denied. Only HR of the company or an admin may enrol a candidate.")
+    }
 }
