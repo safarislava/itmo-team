@@ -33,6 +33,7 @@ spring:
           starttls:
             enable: false
 
+
 app:
   ai-detector:
     gemini:
@@ -53,6 +54,6 @@ storage:
     bucket: itmo-team-files
     endpoint: http://localhost:3900
     region: garage
-    access-key: GK00000000000000000000000000000001
-    secret-key: 0000000000000000000000000000000000000000000000000000000000000001
+    access-key: "GK00000000000000000000000000000001"
+    secret-key: "0000000000000000000000000000000000000000000000000000000000000001"
     path-style-access-enabled: true
