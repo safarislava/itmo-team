@@ -2,18 +2,24 @@ package ru.ifmo.se.api.infrastructure.postgres.interview
 
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor
-import org.springframework.data.jpa.repository.query.Procedure
+import org.springframework.data.jpa.repository.Modifying
+import org.springframework.data.jpa.repository.Query
+import org.springframework.data.repository.query.Param
 import java.time.Instant
 import java.util.UUID
 
 interface JpaInterviewRepository :
     JpaRepository<InterviewEntity, UUID>,
     JpaSpecificationExecutor<InterviewEntity> {
-    @Procedure(procedureName = "schedule_interview")
+    @Modifying
+    @Query(
+        value = "CALL schedule_interview(:applicationId, :scheduledStart, :scheduledEnd)",
+        nativeQuery = true,
+    )
     fun scheduleInterview(
-        applicationId: UUID,
-        scheduledStart: Instant,
-        scheduledEnd: Instant,
+        @Param("applicationId") applicationId: UUID,
+        @Param("scheduledStart") scheduledStart: Instant,
+        @Param("scheduledEnd") scheduledEnd: Instant,
     )
 
     fun findByCandidateIdAndVacancyIdAndScheduledStartOrderByScheduledStartDesc(

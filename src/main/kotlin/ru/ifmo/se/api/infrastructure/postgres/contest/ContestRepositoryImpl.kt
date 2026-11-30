@@ -34,8 +34,8 @@ class ContestRepositoryImpl(
 
     override fun findCompanyIdsByContestId(contestId: ContestId): Set<CompanyId> =
         vacancyRepo
-            .findAllByContestsId(contestId.value)
-            .map { CompanyId(it.team.company.id) }
+            .findCompanyIdsByContestId(contestId.value)
+            .map { CompanyId(it) }
             .toSet()
 
     override fun findAll(
@@ -77,7 +77,16 @@ class ContestRepositoryImpl(
         return repo.findAll(specification, pageable).toPageResult(mapper::toDomain)
     }
 
-    override fun save(contest: Contest): Contest = mapper.toDomain(repo.save(mapper.toEntity(contest)))
+    @Transactional
+    override fun save(contest: Contest): Contest {
+        val entity = mapper.toEntity(contest)
+        repo.findById(contest.id.value).ifPresent { existing ->
+            entity.tasks = existing.tasks
+            entity.vacancies = existing.vacancies
+            entity.participants = existing.participants
+        }
+        return mapper.toDomain(repo.save(entity))
+    }
 
     override fun delete(id: ContestId) = repo.deleteById(id.value)
 

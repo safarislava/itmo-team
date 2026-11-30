@@ -111,7 +111,13 @@ class VacancyRepositoryImpl(
         }
 
     @Transactional
-    override fun save(vacancy: Vacancy): Vacancy = mapper.toDomain(repo.save(mapper.toEntity(vacancy)))
+    override fun save(vacancy: Vacancy): Vacancy {
+        val entity = mapper.toEntity(vacancy)
+        repo.findById(vacancy.id.value).ifPresent { existing ->
+            entity.contests = existing.contests
+        }
+        return mapper.toDomain(repo.save(entity))
+    }
 
     @Transactional
     override fun delete(id: VacancyId) = repo.deleteById(id.value)
