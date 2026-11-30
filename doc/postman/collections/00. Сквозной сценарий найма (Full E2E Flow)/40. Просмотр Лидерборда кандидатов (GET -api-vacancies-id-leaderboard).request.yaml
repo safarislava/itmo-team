@@ -1,0 +1,18 @@
+$kind: http-request
+name: 40. Просмотр Лидерборда кандидатов (GET /api/vacancies/:id/leaderboard)
+description: Рейтинг соискателей по суммарным баллам за контесты.
+url: '{{baseUrl}}/api/vacancies/{{vacancyId}}/leaderboard?page=0&size=20'
+method: GET
+headers:
+  Cookie: accessToken={{teamLeadAccessToken}}
+queryParams:
+  page: '0'
+  size: '20'
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+  language: text/javascript
+order: 40000

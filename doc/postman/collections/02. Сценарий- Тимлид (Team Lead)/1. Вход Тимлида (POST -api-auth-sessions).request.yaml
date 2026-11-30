@@ -15,6 +15,8 @@ body:
 scripts:
   - type: beforeRequest
     code: |-
+      pm.environment.set('interviewId', '');
+      pm.environment.set('applicationId', '');
       const mailpitUrl = pm.environment.get('mailpitUrl') || 'http://localhost:8025';
       const tlEmail = pm.environment.get('teamLeadEmail');
       pm.sendRequest(mailpitUrl + '/api/v1/search?query=to:' + encodeURIComponent(tlEmail), function (mErr, mRes) {

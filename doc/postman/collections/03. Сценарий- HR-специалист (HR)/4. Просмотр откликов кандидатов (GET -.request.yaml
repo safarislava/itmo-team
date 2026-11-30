@@ -23,6 +23,8 @@ scripts:
           const match = envAppId ? items.find(a => a.id === envAppId) : null;
           const app = match || items.find(a => a.status === 'NEW') || items.find(a => a.status === 'REVIEW') || items[0];
           pm.environment.set('applicationId', app.id);
+      } else {
+          pm.environment.set('applicationId', '');
       }
     language: text/javascript
 order: 4000

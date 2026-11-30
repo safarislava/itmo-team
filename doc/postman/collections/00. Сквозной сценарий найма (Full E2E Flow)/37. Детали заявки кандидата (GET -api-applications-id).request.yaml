@@ -1,0 +1,16 @@
+$kind: http-request
+name: 37. Детали заявки кандидата (GET /api/applications/:id)
+description: 'Подробная информация об отклике: контакты, статус, прикрепленное резюме
+  и анкета.'
+url: '{{baseUrl}}/api/applications/{{applicationId}}'
+method: GET
+headers:
+  Cookie: accessToken={{hrAccessToken}}
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+  language: text/javascript
+order: 37000

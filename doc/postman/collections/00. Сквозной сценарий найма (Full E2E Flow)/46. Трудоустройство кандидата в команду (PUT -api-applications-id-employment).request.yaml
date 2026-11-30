@@ -1,0 +1,29 @@
+$kind: http-request
+name: 46. Трудоустройство кандидата в команду (PUT /api/applications/:id/employment)
+description: Перевод кандидата с оффером в статус DEVELOPER компании и добавление
+  в команду вакансии.
+url: '{{baseUrl}}/api/applications/{{applicationId}}/employment'
+method: PUT
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{hrAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "closeVacancy": false
+    }
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 201 Created', function () {
+        pm.expect(pm.response.code).to.eql(201);
+    });
+    if (pm.response.code === 201) {
+        const data = pm.response.json();
+        pm.expect(data.role).to.eql('DEVELOPER');
+        pm.environment.set('developerId', data.id);
+        pm.environment.set('analyticsPersonId', data.id);
+    }
+  language: text/javascript
+order: 46000
