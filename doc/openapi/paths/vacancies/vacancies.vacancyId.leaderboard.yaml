@@ -52,6 +52,34 @@ get:
         type: number
         format: double
         default: 1
+    - name: contestWeight
+      in: query
+      description: Weight for contest score in the ranking formula (alias for contestScoreWeight).
+      schema:
+        type: number
+        format: double
+        default: 1
+    - name: contestScoreWeight
+      in: query
+      description: Weight for contest score in the ranking formula.
+      schema:
+        type: number
+        format: double
+        default: 1
+    - name: aiWeight
+      in: query
+      description: Weight for AI detection penalty in contest score (alias for aiScoreWeight).
+      schema:
+        type: number
+        format: double
+        default: 1
+    - name: aiScoreWeight
+      in: query
+      description: Weight for AI detection penalty in contest score.
+      schema:
+        type: number
+        format: double
+        default: 1
     - name: minScore
       in: query
       description: Only applications with at least this recommended score.

@@ -1,5 +1,6 @@
 package ru.ifmo.se.api.presentation.person
 
+import jakarta.servlet.http.HttpServletRequest
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
@@ -35,25 +36,10 @@ class ResumeController(
     @RequiresRole(PersonRole.CANDIDATE, PersonRole.ADMIN)
     fun uploadResume(
         @AuthenticationPrincipal currentPerson: Person,
-        @RequestParam("file") file: MultipartFile,
+        request: HttpServletRequest,
+        @RequestParam("file", required = false) file: MultipartFile?,
     ): ResponseEntity<ResumeResponse> {
-        val contentType = file.contentType
-        if (contentType !in ALLOWED_CONTENT_TYPES) {
-            throw ResumeBadRequestException(
-                "Unsupported resume format: $contentType. Supported: PDF, PNG, JPG, DOCX.",
-            )
-        }
-
-        if (file.size > MAX_FILE_SIZE) {
-            throw ResumeBadRequestException("File size exceeds 5MB limit.")
-        }
-
-        val command =
-            UploadResumeCommand(
-                filename = file.originalFilename ?: "resume",
-                bytes = file.bytes,
-            )
-        val created = resumeService.uploadResume(currentPerson, command)
+        val created = resumeService.uploadResume(currentPerson, extractFile(request, file))
         return ResponseEntity.status(HttpStatus.CREATED).body(resumeResponseMapper.toResponse(created))
     }
 
@@ -62,26 +48,41 @@ class ResumeController(
     fun updateResume(
         @AuthenticationPrincipal currentPerson: Person,
         @PathVariable resumeId: UUID,
-        @RequestParam("file") file: MultipartFile,
+        request: HttpServletRequest,
+        @RequestParam("file", required = false) file: MultipartFile?,
     ): ResponseEntity<ResumeResponse> {
-        val contentType = file.contentType
+        val updated = resumeService.updateResume(currentPerson, ResumeId(resumeId), extractFile(request, file))
+        return ResponseEntity.ok(resumeResponseMapper.toResponse(updated))
+    }
+
+    private fun extractFile(
+        request: HttpServletRequest,
+        file: MultipartFile?,
+    ): UploadResumeCommand {
+        val part = runCatching { request.getPart("file") }.getOrNull()
+        val bytes =
+            file?.bytes
+                ?: part?.inputStream?.use { it.readAllBytes() }
+                ?: request.getParameter("file")?.toByteArray()
+                ?: throw ResumeBadRequestException("File part is missing.")
+
+        if (bytes.size > MAX_FILE_SIZE) {
+            throw ResumeBadRequestException("File size exceeds 5MB limit.")
+        }
+
+        val filename = file?.originalFilename ?: part?.submittedFileName ?: "resume.pdf"
+        val contentType =
+            file?.contentType
+                ?: part?.contentType
+                ?: MediaTypeFactory.getMediaType(filename).map { it.toString() }.orElse("application/pdf")
+
         if (contentType !in ALLOWED_CONTENT_TYPES) {
             throw ResumeBadRequestException(
                 "Unsupported resume format: $contentType. Supported: PDF, PNG, JPG, DOCX.",
             )
         }
 
-        if (file.size > MAX_FILE_SIZE) {
-            throw ResumeBadRequestException("File size exceeds 5MB limit.")
-        }
-
-        val command =
-            UploadResumeCommand(
-                filename = file.originalFilename ?: "resume",
-                bytes = file.bytes,
-            )
-        val updated = resumeService.updateResume(currentPerson, ResumeId(resumeId), command)
-        return ResponseEntity.ok(resumeResponseMapper.toResponse(updated))
+        return UploadResumeCommand(filename = filename, bytes = bytes)
     }
 
     @GetMapping("/{resumeId}")

@@ -1,0 +1,29 @@
+$kind: http-request
+name: 37. Детали заявки кандидата (GET /api/applications/:id)
+description: 'Подробная информация об отклике: контакты, статус, прикрепленное резюме
+  и анкета.'
+url: '{{baseUrl}}/api/applications/{{applicationId}}'
+method: GET
+headers:
+  Cookie: accessToken={{hrAccessToken}}
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('В деталях заявки присутствуют результаты контестов со средним AI score', function () {
+        var data = pm.response.json();
+        pm.expect(data.contestResults).to.be.an('array');
+        if (data.contestResults.length > 0) {
+            var cr = data.contestResults[0];
+            pm.expect(cr).to.have.property('contestId');
+            pm.expect(cr).to.have.property('contestName');
+            pm.expect(cr).to.have.property('tasksSolved');
+            pm.expect(cr).to.have.property('totalTasks');
+            pm.expect(cr).to.have.property('submissionsCount');
+            pm.expect(cr).to.have.property('score');
+        }
+    });
+  language: text/javascript
+order: 37000

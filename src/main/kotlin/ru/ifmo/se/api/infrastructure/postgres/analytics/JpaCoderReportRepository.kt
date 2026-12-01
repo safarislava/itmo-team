@@ -1,23 +1,24 @@
 package ru.ifmo.se.api.infrastructure.postgres.analytics
 
 import org.springframework.data.jpa.repository.JpaRepository
-import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import java.time.LocalDate
 import java.util.UUID
 
 interface JpaCoderReportRepository : JpaRepository<CoderReportEntity, UUID> {
-    @Modifying
     @Query(
         value = """
-        INSERT INTO coder_report (report_id, coder_id, count_opened_pr, count_closed_pr, count_reviewed_pr, count_commits, report_date)
-        VALUES (:id, :coderId, :countOpenedPr, :countClosedPr, :countReviewedPr, :countCommits, :reportDate)
-        ON CONFLICT (coder_id, report_date) DO UPDATE SET
-            count_opened_pr = EXCLUDED.count_opened_pr,
-            count_closed_pr = EXCLUDED.count_closed_pr,
-            count_reviewed_pr = EXCLUDED.count_reviewed_pr,
-            count_commits = EXCLUDED.count_commits
-        RETURNING *
+        WITH inserted AS (
+            INSERT INTO coder_report (report_id, coder_id, count_opened_pr, count_closed_pr, count_reviewed_pr, count_commits, report_date)
+            VALUES (:id, :coderId, :countOpenedPr, :countClosedPr, :countReviewedPr, :countCommits, :reportDate)
+            ON CONFLICT (coder_id, report_date) DO UPDATE SET
+                count_opened_pr = EXCLUDED.count_opened_pr,
+                count_closed_pr = EXCLUDED.count_closed_pr,
+                count_reviewed_pr = EXCLUDED.count_reviewed_pr,
+                count_commits = EXCLUDED.count_commits
+            RETURNING *
+        )
+        SELECT * FROM inserted
         """,
         nativeQuery = true,
     )

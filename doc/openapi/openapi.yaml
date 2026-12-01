@@ -438,6 +438,9 @@ components:
     Application:
       $ref: "./schemas/domain/Application.yaml"
 
+    ApplicationContestResult:
+      $ref: "./schemas/domain/ApplicationContestResult.yaml"
+
     ApplicationStatus:
       $ref: "./schemas/domain/ApplicationStatus.yaml"
 

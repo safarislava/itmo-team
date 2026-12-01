@@ -1,0 +1,18 @@
+$kind: http-request
+name: 49. Статистика найма по периоду (GET /api/analytics/hiring)
+description: Сводная аналитика воронки найма за указанный интервал дат (from, to).
+url: '{{baseUrl}}/api/analytics/hiring?from=2026-01-01&to=2026-12-31'
+method: GET
+headers:
+  Cookie: accessToken={{managerAccessToken}}
+queryParams:
+  from: 2026-01-01
+  to: 2026-12-31
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+  language: text/javascript
+order: 49000

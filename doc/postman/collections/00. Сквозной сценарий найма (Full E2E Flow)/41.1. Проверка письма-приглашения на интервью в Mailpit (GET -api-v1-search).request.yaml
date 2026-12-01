@@ -1,0 +1,26 @@
+$kind: http-request
+name: 41.1. Проверка письма-приглашения на интервью в Mailpit (GET /api/v1/search)
+description: Проверка доставки email-приглашения кандидату с ID назначенного собеседования
+  через локальный SMTP-сервер Mailpit.
+url: '{{mailpitUrl}}/api/v1/search?query=to:{{candidateEmail}}'
+method: GET
+queryParams:
+  query: 'to:{{candidateEmail}}'
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('Кандидату доставлено письмо-приглашение на интервью с interviewId', function () {
+        const data = pm.response.json();
+        const interviewId = pm.environment.get('interviewId');
+        pm.expect(data.messages).to.be.an('array').that.is.not.empty;
+        const invite = data.messages.find(m =>
+            (m.Subject || '').includes('Interview Invitation') &&
+            (m.Snippet || '').includes(interviewId)
+        );
+        pm.expect(invite, 'Письмо с темой Interview Invitation и interviewId должно быть в Mailpit').to.exist;
+    });
+  language: text/javascript
+order: 41300

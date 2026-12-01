@@ -12,6 +12,7 @@ import ru.ifmo.se.api.domain.vacancy.Vacancy
 import ru.ifmo.se.api.domain.vacancy.VacancyFilter
 import ru.ifmo.se.api.domain.vacancy.VacancyId
 import ru.ifmo.se.api.domain.vacancy.VacancyRepository
+import ru.ifmo.se.api.domain.vacancy.VacancyStatus
 import ru.ifmo.se.api.domain.vacancy.VacancySummary
 import ru.ifmo.se.api.infrastructure.postgres.common.toPageRequest
 import ru.ifmo.se.api.infrastructure.postgres.common.toPageResult
@@ -35,17 +36,17 @@ class VacancyRepositoryImpl(
     ): PageResult<VacancySummary> {
         val spec = buildSpecification(filter)
         val pageable = toPageable(pageQuery)
-        val page = repo.findAllSummaries(spec, pageable)
-        return page.toPageResult { projection ->
+        val page = repo.findAll(spec, pageable)
+        return page.toPageResult { entity ->
             VacancySummary(
-                id = VacancyId(projection.id),
-                title = projection.title,
-                city = projection.city,
-                salary = projection.salary,
-                status = projection.status,
-                createdAt = projection.createdAt,
-                companyId = CompanyId(projection.companyId),
-                companyName = projection.companyName,
+                id = VacancyId(entity.id),
+                title = entity.title,
+                city = entity.city,
+                salary = entity.salary,
+                status = entity.status,
+                createdAt = entity.createdAt,
+                companyId = CompanyId(entity.team.company.id),
+                companyName = entity.team.company.name,
             )
         }
     }
@@ -78,7 +79,7 @@ class VacancyRepositoryImpl(
             }
 
             filter.status?.let { status ->
-                predicates.add(cb.equal(root.get<Any>("status"), status))
+                predicates.add(cb.equal(root.get<VacancyStatus>("status"), status))
             }
 
             filter.teamId?.let { teamId ->
@@ -111,7 +112,13 @@ class VacancyRepositoryImpl(
         }
 
     @Transactional
-    override fun save(vacancy: Vacancy): Vacancy = mapper.toDomain(repo.save(mapper.toEntity(vacancy)))
+    override fun save(vacancy: Vacancy): Vacancy {
+        val entity = mapper.toEntity(vacancy)
+        repo.findById(vacancy.id.value).ifPresent { existing ->
+            entity.contests = existing.contests
+        }
+        return mapper.toDomain(repo.save(entity))
+    }
 
     @Transactional
     override fun delete(id: VacancyId) = repo.deleteById(id.value)

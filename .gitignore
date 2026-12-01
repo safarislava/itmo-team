@@ -291,3 +291,4 @@ tmbootpicker.efi
 
 # Enviroment config
 deployment/.env
+/doc/.postman/

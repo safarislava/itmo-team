@@ -1,0 +1,71 @@
+$kind: http-request
+name: 41. Назначение собеседования кандидату (POST /api/interviews)
+description: Планирование лайв-кодинг интервью тимлидом для кандидата. Кандидату через
+  SMTP отправляется email с приглашением.
+url: '{{baseUrl}}/api/interviews'
+method: POST
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{teamLeadAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "applicationId": "{{applicationId}}",
+      "scheduledStart": "{{interviewStart}}",
+      "scheduledEnd": "{{interviewEnd}}"
+    }
+scripts:
+- type: beforeRequest
+  code: |-
+    const now = new Date();
+    const randomOffsetHours = 24 + Math.floor(Math.random() * 100000);
+    const start = new Date(now.getTime() + randomOffsetHours * 3600000);
+    const end = new Date(start.getTime() + 3600000);
+    pm.environment.set('interviewStart', start.toISOString());
+    pm.environment.set('interviewEnd', end.toISOString());
+
+    const tlToken = pm.environment.get('teamLeadAccessToken');
+    if (!tlToken) {
+        pm.sendRequest({
+            url: pm.environment.get('baseUrl') + '/api/auth/sessions',
+            method: 'POST',
+            header: { 'Content-Type': 'application/json' },
+            body: {
+                mode: 'raw',
+                raw: JSON.stringify({
+                    email: pm.environment.get('teamLeadEmail'),
+                    password: pm.environment.get('teamLeadPassword')
+                })
+            }
+        }, function (err, res) {
+            if (!err && res.code === 201) {
+                let token = res.cookies.get('accessToken');
+                if (!token) {
+                    const cookies = res.headers.all().filter(h => h.key.toLowerCase() === 'set-cookie');
+                    for (const c of cookies) {
+                        const match = c.value.match(/accessToken=([^;]+)/);
+                        if (match) {
+                            token = match[1];
+                            break;
+                        }
+                    }
+                }
+                if (token) {
+                    pm.environment.set('teamLeadAccessToken', token);
+                }
+            }
+        });
+    }
+  language: text/javascript
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 201 Created', function () {
+        pm.expect(pm.response.code).to.eql(201);
+    });
+    if (pm.response.code === 201) {
+        const data = pm.response.json();
+        pm.environment.set('interviewId', data.id);
+    }
+  language: text/javascript
+order: 41000

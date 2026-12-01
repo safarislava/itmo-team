@@ -1,0 +1,23 @@
+$kind: http-request
+name: 32. Выбор языка программирования (GET /api/languages)
+description: Выбор компилятора/интерпретатора (Kotlin, Java, Python).
+url: '{{baseUrl}}/api/languages'
+method: GET
+headers:
+  Cookie: accessToken={{candidateAccessToken}}
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    const list = pm.response.json();
+    pm.test('Список содержит дефолтный Python 3.8.1', function () {
+        pm.expect(list).to.be.an('array').that.is.not.empty;
+        const found = list.find(l => l.name === 'Python' && l.version === '3.8.1')
+            || list.find(l => l.name === 'Python');
+        pm.expect(found, 'Язык Python должен присутствовать в справочнике').to.exist;
+        pm.environment.set('languageId', found.id);
+    });
+  language: text/javascript
+order: 32000

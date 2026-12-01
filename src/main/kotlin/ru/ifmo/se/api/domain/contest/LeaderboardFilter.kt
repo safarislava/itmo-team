@@ -12,6 +12,8 @@ data class LeaderboardFilter(
     val jobExpWeight: Double = 1.0,
     val hardSkillsWeight: Double = 1.0,
     val workFormatWeight: Double = 1.0,
+    val contestWeight: Double = 1.0,
+    val aiWeight: Double = 1.0,
     val minScore: Double? = null,
     val status: ApplicationStatus? = null,
     val skillIds: Set<SkillId>? = null,

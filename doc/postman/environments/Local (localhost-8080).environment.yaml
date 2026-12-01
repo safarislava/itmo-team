@@ -1,0 +1,90 @@
+name: 'Local (localhost:8080)'
+values:
+  - key: baseUrl
+    value: 'http://localhost:8080'
+  - key: mailpitUrl
+    value: 'http://localhost:8025'
+  - key: candidateEmail
+    value: candidate.demo@itmo.ru
+  - key: candidatePassword
+    value: SecurePass123!
+  - key: teamLeadEmail
+    value: teamlead@example.com
+  - key: teamLeadPassword
+    value: SecurePass123!
+  - key: hrEmail
+    value: hr@example.com
+  - key: hrPassword
+    value: SecurePass123!
+  - key: managerEmail
+    value: manager@example.com
+  - key: managerPassword
+    value: SecurePass123!
+  - key: adminEmail
+    value: admin@example.com
+  - key: adminPassword
+    value: admin123
+  - key: accessToken
+    value: ''
+  - key: teamLeadAccessToken
+    value: ''
+  - key: hrAccessToken
+    value: ''
+  - key: managerAccessToken
+    value: ''
+  - key: adminAccessToken
+    value: ''
+  - key: candidateAccessToken
+    value: ''
+  - key: candidateId
+    value: ''
+  - key: companyId
+    value: ''
+  - key: teamId
+    value: ''
+  - key: vacancyId
+    value: ''
+  - key: formId
+    value: ''
+  - key: resumeId
+    value: ''
+  - key: applicationId
+    value: ''
+  - key: taskId
+    value: ''
+  - key: contestId
+    value: ''
+  - key: languageId
+    value: ''
+  - key: skillId
+    value: ''
+  - key: submissionId
+    value: ''
+  - key: interviewId
+    value: ''
+  - key: developerId
+    value: ''
+  - key: teamLeadId
+    value: ''
+  - key: hrId
+    value: ''
+  - key: managerId
+    value: ''
+  - key: responseId
+    value: ''
+  - key: adminId
+    value: ''
+  - key: companyName
+    value: ''
+  - key: createdHrId
+    value: ''
+  - key: contestStartTime
+    value: ''
+  - key: interviewStart
+    value: ''
+  - key: interviewEnd
+    value: ''
+  - key: testId
+    value: ''
+  - key: analyticsPersonId
+    value: ''

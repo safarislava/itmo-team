@@ -1,0 +1,25 @@
+$kind: http-request
+name: 39.2. Просмотр итогового скоринга заявки HR (GET /api/applications/:id/score)
+description: Проверка рассчитанных триггером агрегированных метрик скоринга по анкете
+  кандидата.
+url: '{{baseUrl}}/api/applications/{{applicationId}}/score'
+method: GET
+headers:
+  Cookie: accessToken={{hrAccessToken}}
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('Скоринг содержит рассчитанные метрики по анкете', function () {
+        const data = pm.response.json();
+        pm.expect(data.motivation).to.eql(85);
+        pm.expect(data.softSkills).to.eql(90);
+        pm.expect(data.petProjects).to.eql(80);
+        pm.expect(data.jobExp).to.eql(75);
+        pm.expect(data.hardSkills).to.eql(88);
+        pm.expect(data.workFormat).to.eql(100);
+    });
+  language: text/javascript
+order: 39600

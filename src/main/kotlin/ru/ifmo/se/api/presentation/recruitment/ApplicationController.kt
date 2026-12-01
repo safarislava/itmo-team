@@ -19,6 +19,7 @@ import ru.ifmo.se.api.application.person.CreateFormCommand
 import ru.ifmo.se.api.application.recruitment.ApplicationScoreService
 import ru.ifmo.se.api.application.recruitment.ApplicationService
 import ru.ifmo.se.api.application.recruitment.CreateApplicationCommand
+import ru.ifmo.se.api.application.recruitment.HireCandidateCommand
 import ru.ifmo.se.api.application.recruitment.UpdateApplicationStatusCommand
 import ru.ifmo.se.api.domain.common.PageQuery
 import ru.ifmo.se.api.domain.common.SortDirection
@@ -37,6 +38,8 @@ import ru.ifmo.se.api.infrastructure.security.annotation.RequiresRole
 import ru.ifmo.se.api.presentation.common.PageResponse
 import ru.ifmo.se.api.presentation.common.toPageResponse
 import ru.ifmo.se.api.presentation.common.toSortDirectionOrNull
+import ru.ifmo.se.api.presentation.person.PersonResponse
+import ru.ifmo.se.api.presentation.person.PersonResponseMapper
 import java.util.UUID
 
 @Validated
@@ -47,6 +50,7 @@ class ApplicationController(
     private val applicationResponseMapper: ApplicationResponseMapper,
     private val applicationScoreService: ApplicationScoreService,
     private val scoreMetricsResponseMapper: ScoreMetricsResponseMapper,
+    private val personResponseMapper: PersonResponseMapper,
 ) {
     @PostMapping
     @RequiresRole(PersonRole.CANDIDATE)
@@ -169,5 +173,21 @@ class ApplicationController(
     ): ResponseEntity<ScoreMetricsResponse> {
         val score = applicationScoreService.getScore(currentPerson, ApplicationId(applicationId))
         return ResponseEntity.ok(scoreMetricsResponseMapper.toResponse(score))
+    }
+
+    @PutMapping("/{applicationId}/employment")
+    @RequiresRole(PersonRole.HR, PersonRole.ADMIN)
+    fun hireCandidate(
+        @AuthenticationPrincipal currentPerson: Person,
+        @PathVariable applicationId: UUID,
+        @RequestBody(required = false) request: EmploymentRequest?,
+    ): ResponseEntity<PersonResponse> {
+        val command =
+            HireCandidateCommand(
+                applicationId = ApplicationId(applicationId),
+                closeVacancy = request?.closeVacancy ?: false,
+            )
+        val person = applicationService.hireCandidate(currentPerson, command)
+        return ResponseEntity.status(HttpStatus.CREATED).body(personResponseMapper.toResponse(person))
     }
 }

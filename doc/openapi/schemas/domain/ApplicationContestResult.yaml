@@ -1,0 +1,30 @@
+type: object
+required: [ contestId, contestName, totalTasks, tasksSolved, submissionsCount, score ]
+properties:
+  contestId:
+    type: integer
+    format: int64
+    minimum: 1
+  contestName:
+    type: string
+  totalTasks:
+    type: integer
+    format: int32
+    minimum: 0
+  tasksSolved:
+    type: integer
+    format: int32
+    minimum: 0
+  submissionsCount:
+    type: integer
+    format: int32
+    minimum: 0
+  aiScoreAverage:
+    type: number
+    format: double
+    nullable: true
+    description: Average AI probability score for submissions in this contest.
+  score:
+    type: number
+    format: double
+    description: Points earned in this contest taking AI penalty into account.

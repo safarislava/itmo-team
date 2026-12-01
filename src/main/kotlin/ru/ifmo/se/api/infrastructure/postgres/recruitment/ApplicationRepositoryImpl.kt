@@ -5,11 +5,13 @@ import org.springframework.data.jpa.domain.Specification
 import org.springframework.stereotype.Repository
 import ru.ifmo.se.api.domain.common.PageQuery
 import ru.ifmo.se.api.domain.common.PageResult
+import ru.ifmo.se.api.domain.contest.ContestId
 import ru.ifmo.se.api.domain.person.FormId
 import ru.ifmo.se.api.domain.person.PersonId
 import ru.ifmo.se.api.domain.person.ResumeId
 import ru.ifmo.se.api.domain.recruitment.Application
 import ru.ifmo.se.api.domain.recruitment.ApplicationBadRequestException
+import ru.ifmo.se.api.domain.recruitment.ApplicationContestResult
 import ru.ifmo.se.api.domain.recruitment.ApplicationFilter
 import ru.ifmo.se.api.domain.recruitment.ApplicationId
 import ru.ifmo.se.api.domain.recruitment.ApplicationRepository
@@ -138,4 +140,20 @@ class ApplicationRepositoryImpl(
     override fun delete(application: Application) {
         repo.deleteById(application.id.value)
     }
+
+    override fun findContestResults(
+        vacancyId: VacancyId,
+        candidateId: PersonId,
+    ): List<ApplicationContestResult> =
+        repo.findContestResults(vacancyId.value, candidateId.value).map {
+            ApplicationContestResult(
+                contestId = ContestId(it.contestId),
+                contestName = it.contestName,
+                totalTasks = it.totalTasks,
+                tasksSolved = it.tasksSolved,
+                submissionsCount = it.submissionsCount,
+                aiScoreAverage = it.aiScoreAverage,
+                score = it.score,
+            )
+        }
 }
