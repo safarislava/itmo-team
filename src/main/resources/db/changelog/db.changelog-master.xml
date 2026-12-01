@@ -25,5 +25,6 @@
     <include file="db/changelog/changesets/18-coder-report-unique.sql"/>
     <include file="db/changelog/changesets/19-seed-admin.sql"/>
     <include file="db/changelog/changesets/20-leaderboard-contest-summary.sql"/>
+    <include file="db/changelog/changesets/21-seed-default-languages.sql"/>
 
 </databaseChangeLog>

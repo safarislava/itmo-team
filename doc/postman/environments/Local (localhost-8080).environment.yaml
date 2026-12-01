@@ -74,8 +74,6 @@ values:
     value: ''
   - key: adminId
     value: ''
-  - key: languageVersion
-    value: ''
   - key: companyName
     value: ''
   - key: createdHrId

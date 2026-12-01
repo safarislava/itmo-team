@@ -12,12 +12,12 @@ scripts:
         pm.expect(pm.response.code).to.eql(200);
     });
     const list = pm.response.json();
-    if (list && list.length > 0) {
-        const currentId = pm.environment.get('languageId');
-        const found = list.find(l => l.id === currentId)
-            || list.find(l => l.name === 'Python')
-            || list[0];
+    pm.test('Список содержит дефолтный Python 3.8.1', function () {
+        pm.expect(list).to.be.an('array').that.is.not.empty;
+        const found = list.find(l => l.name === 'Python' && l.version === '3.8.1')
+            || list.find(l => l.name === 'Python');
+        pm.expect(found, 'Язык Python должен присутствовать в справочнике').to.exist;
         pm.environment.set('languageId', found.id);
-    }
+    });
   language: text/javascript
 order: 32000
