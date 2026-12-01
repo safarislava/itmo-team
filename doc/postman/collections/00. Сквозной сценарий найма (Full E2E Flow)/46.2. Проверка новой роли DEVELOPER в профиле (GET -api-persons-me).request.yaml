@@ -1,0 +1,23 @@
+$kind: http-request
+name: 46.2. Проверка новой роли DEVELOPER в профиле (GET /api/persons/me)
+description: Проверка, что у нанятого кандидата обновился профиль — присвоена роль
+  DEVELOPER и привязка к компании и команде.
+url: '{{baseUrl}}/api/persons/me'
+method: GET
+headers:
+  Cookie: accessToken={{candidateAccessToken}}
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('Профиль обновлен: роль DEVELOPER, привязка к компании и команде', function () {
+        const data = pm.response.json();
+        pm.expect(data.id).to.eql(pm.environment.get('developerId'));
+        pm.expect(data.role).to.eql('DEVELOPER');
+        pm.expect(data.company.id).to.eql(pm.environment.get('companyId'));
+        pm.expect(data.team.id).to.eql(pm.environment.get('teamId'));
+    });
+  language: text/javascript
+order: 46600

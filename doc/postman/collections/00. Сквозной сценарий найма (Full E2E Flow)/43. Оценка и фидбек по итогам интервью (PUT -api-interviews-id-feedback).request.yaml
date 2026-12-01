@@ -15,24 +15,6 @@ body:
       "decision": "HIRE"
     }
 scripts:
-- type: beforeRequest
-  code: |-
-    const interviewId = pm.environment.get('interviewId');
-    if (interviewId) {
-        pm.sendRequest({
-            url: pm.environment.get('baseUrl') + '/api/interviews/' + interviewId + '/status',
-            method: 'PUT',
-            header: {
-                'Content-Type': 'application/json',
-                'Cookie': 'accessToken=' + pm.environment.get('teamLeadAccessToken')
-            },
-            body: {
-                mode: 'raw',
-                raw: JSON.stringify({ status: 'COMPLETED' })
-            }
-        }, function (err, res) {});
-    }
-  language: text/javascript
 - type: afterResponse
   code: |-
     pm.test('Статус ответа 200 OK', function () {

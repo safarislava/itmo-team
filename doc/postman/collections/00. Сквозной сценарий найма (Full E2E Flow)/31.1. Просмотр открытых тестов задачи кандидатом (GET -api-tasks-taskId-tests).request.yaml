@@ -1,0 +1,25 @@
+$kind: http-request
+name: 31.1. Просмотр открытых тестов задачи кандидатом (GET /api/tasks/:taskId/tests)
+description: Кандидат во время активного контеста получает только открытые (видимые)
+  тесты задачи без скрытых кейсов.
+url: '{{baseUrl}}/api/tasks/{{taskId}}/tests'
+method: GET
+headers:
+  Cookie: accessToken={{candidateAccessToken}}
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('Кандидат видит только открытые тесты (hidden: false)', function () {
+        const list = pm.response.json();
+        pm.expect(list).to.be.an('array').that.is.not.empty;
+        list.forEach(function (test) {
+            pm.expect(test.hidden).to.eql(false);
+            pm.expect(test.input).to.be.a('string').and.not.empty;
+            pm.expect(test.output).to.be.a('string').and.not.empty;
+        });
+    });
+  language: text/javascript
+order: 31500

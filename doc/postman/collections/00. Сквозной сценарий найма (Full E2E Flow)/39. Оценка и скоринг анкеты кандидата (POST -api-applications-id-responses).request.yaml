@@ -11,12 +11,12 @@ body:
   type: text
   content: |-
     {
-      "motivation": 85.0,
-      "softSkills": 90.0,
-      "petProjects": 80.0,
-      "jobExp": 75.0,
-      "hardSkills": 88.0,
-      "workFormat": 100.0
+      "motivation": 85,
+      "softSkills": 90,
+      "petProjects": 80,
+      "jobExp": 75,
+      "hardSkills": 88,
+      "workFormat": 100
     }
 scripts:
 - type: afterResponse
