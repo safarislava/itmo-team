@@ -3,9 +3,10 @@ description: |
   Credentials for connecting to the live-coding room of an interview.
 
   The client opens two connections:
-  - to the media server (LiveKit) with `mediaServerUrl` and `mediaToken` for the video and the audio;
+  - to the media server with `mediaServerUrl` and `mediaToken` for the video and the audio;
   - to the WebSocket of the shared editor at `editorWebsocketUrl`, authenticated by the `accessToken` cookie.
-    The protocol is described in `doc/asyncapi/live-coding.yaml`.
+  
+  The protocol is fully described in AsyncAPI documentation.
 required: [ interviewId, role, mediaServerUrl, mediaToken, editorWebsocketUrl, endsAt, extension ]
 properties:
   interviewId:
