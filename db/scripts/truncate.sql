@@ -8,6 +8,8 @@ TRUNCATE TABLE
     test,
     task,
     contest,
+    interview_code_update,
+    interview_participant,
     interview_feedback,
     interview,
     application_score,
