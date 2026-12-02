@@ -33,10 +33,14 @@ spring:
           starttls:
             enable: false
 
+
 app:
   ai-detector:
     gemini:
       api-key: ${GEMINI_API_KEY:}
+    cloudflare:
+      api-token: ${CLOUDFLARE_API_TOKEN:}
+      account-id: ${CLOUDFLARE_ACCOUNT_ID:}
   github:
     token: ${GITHUB_TOKEN:}
   live-coding:
@@ -50,6 +54,6 @@ storage:
     bucket: itmo-team-files
     endpoint: http://localhost:3900
     region: garage
-    access-key: GK00000000000000000000000000000001
-    secret-key: 0000000000000000000000000000000000000000000000000000000000000001
+    access-key: "GK00000000000000000000000000000001"
+    secret-key: "0000000000000000000000000000000000000000000000000000000000000001"
     path-style-access-enabled: true

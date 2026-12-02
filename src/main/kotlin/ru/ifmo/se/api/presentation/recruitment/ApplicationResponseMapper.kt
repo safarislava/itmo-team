@@ -18,5 +18,17 @@ class ApplicationResponseMapper(
             resume = resumeResponseMapper.toResponse(details.resume),
             form = formResponseMapper.toResponse(details.form),
             status = details.application.status,
+            contestResults =
+                details.contestResults.map {
+                    ApplicationContestResultResponse(
+                        contestId = it.contestId.value,
+                        contestName = it.contestName,
+                        totalTasks = it.totalTasks,
+                        tasksSolved = it.tasksSolved,
+                        submissionsCount = it.submissionsCount,
+                        aiScoreAverage = it.aiScoreAverage,
+                        score = it.score,
+                    )
+                },
         )
 }

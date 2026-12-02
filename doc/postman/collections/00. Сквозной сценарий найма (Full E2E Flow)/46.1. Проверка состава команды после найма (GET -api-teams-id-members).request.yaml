@@ -1,0 +1,26 @@
+$kind: http-request
+name: 46.1. Проверка состава команды после найма (GET /api/teams/:id/members)
+description: Проверка, что трудоустроенный кандидат отображается в составе команды
+  с ролью DEVELOPER.
+url: '{{baseUrl}}/api/teams/{{teamId}}/members?role=DEVELOPER'
+method: GET
+headers:
+  Cookie: accessToken={{hrAccessToken}}
+queryParams:
+  role: DEVELOPER
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('Нанятый кандидат присутствует в команде в роли DEVELOPER', function () {
+        const list = pm.response.json();
+        const developerId = pm.environment.get('developerId');
+        pm.expect(list).to.be.an('array').that.is.not.empty;
+        const found = list.find(m => m.id === developerId);
+        pm.expect(found, 'Нанятый разработчик должен числиться в команде').to.exist;
+        pm.expect(found.role).to.eql('DEVELOPER');
+    });
+  language: text/javascript
+order: 46300

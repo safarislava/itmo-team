@@ -1,6 +1,5 @@
 package ru.ifmo.se.api.infrastructure.ai
 
-import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.http.MediaType
@@ -15,20 +14,23 @@ import java.time.Duration
 @Component
 @ConditionalOnProperty(name = ["app.ai-detector.enabled"], havingValue = "true")
 class GeminiAiCodeDetector(
-    @Value("\${app.ai-detector.gemini.api-key}") private val apiKey: String,
+    @Value("\${app.ai-detector.gemini.api-key:}") private val apiKey: String,
     @Value("\${app.ai-detector.gemini.model}") private val model: String,
+    @Value("\${app.ai-detector.cloudflare.api-token:}") cloudflareApiToken: String,
+    @Value("\${app.ai-detector.cloudflare.account-id:}") cloudflareAccountId: String,
     private val objectMapper: ObjectMapper,
 ) : AiCodeDetector {
     private val restClient =
         RestClient
             .builder()
-            .baseUrl("https://generativelanguage.googleapis.com/v1beta/models")
+            .baseUrl("https://gateway.ai.cloudflare.com/v1/${cloudflareAccountId.trim()}/default/google-ai-studio/v1beta/models")
             .requestFactory(
                 SimpleClientHttpRequestFactory().apply {
                     setConnectTimeout(Duration.ofSeconds(5))
                     setReadTimeout(Duration.ofSeconds(15))
                 },
-            ).build()
+            ).defaultHeader("cf-aig-authorization", "Bearer ${cloudflareApiToken.trim()}")
+            .build()
 
     override fun detect(
         sourceCode: String,

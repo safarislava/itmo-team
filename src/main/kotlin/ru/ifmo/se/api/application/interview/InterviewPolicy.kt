@@ -41,13 +41,19 @@ class InterviewPolicy {
     fun checkCanSchedule(
         caller: Person,
         vacancy: Vacancy,
+        team: Team,
     ) {
         if (caller.role == PersonRole.ADMIN) {
             return
         }
 
         val teamId = caller.teamId
-        if (caller.role == PersonRole.TEAM_LEAD && teamId != null && vacancy.teamId == teamId) {
+        if (caller.role == PersonRole.TEAM_LEAD &&
+            caller.id == team.teamleadId &&
+            teamId != null &&
+            vacancy.teamId == teamId &&
+            team.id == teamId
+        ) {
             return
         }
 

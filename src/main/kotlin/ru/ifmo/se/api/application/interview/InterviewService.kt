@@ -58,7 +58,11 @@ class InterviewService(
             vacancyRepository.findById(application.vacancyId)
                 ?: throw VacancyNotFoundException()
 
-        interviewPolicy.checkCanSchedule(currentPerson, vacancy)
+        val team =
+            teamRepository.findById(vacancy.teamId)
+                ?: throw TeamNotFoundException()
+
+        interviewPolicy.checkCanSchedule(currentPerson, vacancy, team)
 
         if (!command.scheduledStart.isAfter(Instant.now())) {
             throw InterviewBadRequestException("scheduledStart must be in the future.")

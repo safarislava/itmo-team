@@ -1,0 +1,28 @@
+$kind: http-request
+name: 42.1. Завершение собеседования тимлидом (PUT /api/interviews/:id/status)
+description: Явный перевод собеседования в статус COMPLETED перед выставлением итогового
+  фидбека.
+url: '{{baseUrl}}/api/interviews/{{interviewId}}/status'
+method: PUT
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{teamLeadAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "status": "COMPLETED"
+    }
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('Статус собеседования переведен в COMPLETED', function () {
+        const data = pm.response.json();
+        pm.expect(data.id).to.eql(pm.environment.get('interviewId'));
+        pm.expect(data.status).to.eql('COMPLETED');
+    });
+  language: text/javascript
+order: 42500

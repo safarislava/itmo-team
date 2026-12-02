@@ -1,0 +1,26 @@
+$kind: http-request
+name: 39.1. Просмотр списка HR-оценок по заявке (GET /api/applications/:id/responses)
+description: Проверка сохранённого списка оценок HR-специалистов по заявке кандидата.
+url: '{{baseUrl}}/api/applications/{{applicationId}}/responses'
+method: GET
+headers:
+  Cookie: accessToken={{hrAccessToken}}
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('Список содержит выставленную HR-оценку', function () {
+        const list = pm.response.json();
+        const responseId = pm.environment.get('responseId');
+        const applicationId = pm.environment.get('applicationId');
+        pm.expect(list).to.be.an('array').that.is.not.empty;
+        const found = list.find(r => r.id === responseId);
+        pm.expect(found, 'Созданная HR-оценка должна присутствовать в списке').to.exist;
+        pm.expect(found.applicationId).to.eql(applicationId);
+        pm.expect(found.motivation).to.eql(85);
+        pm.expect(found.hardSkills).to.eql(88);
+    });
+  language: text/javascript
+order: 39300

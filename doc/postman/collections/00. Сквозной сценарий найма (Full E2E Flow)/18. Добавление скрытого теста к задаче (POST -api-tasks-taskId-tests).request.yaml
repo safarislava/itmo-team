@@ -1,0 +1,24 @@
+$kind: http-request
+name: 18. Добавление скрытого теста к задаче (POST /api/tasks/:taskId/tests)
+description: Загрузка скрытого теста для полноценной проверки решения.
+url: '{{baseUrl}}/api/tasks/{{taskId}}/tests'
+method: POST
+headers:
+  Content-Type: application/json
+  Cookie: accessToken={{teamLeadAccessToken}}
+body:
+  type: text
+  content: |-
+    {
+      "input": "10 20\n",
+      "output": "30\n",
+      "hidden": true
+    }
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 201 Created', function () {
+        pm.expect(pm.response.code).to.eql(201);
+    });
+  language: text/javascript
+order: 18000

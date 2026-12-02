@@ -1,0 +1,28 @@
+$kind: http-request
+name: 36. Просмотр откликов кандидатов (GET /api/applications)
+description: Просмотр входящих откликов соискателей на вакансию.
+url: '{{baseUrl}}/api/applications?page=0&size=10&sort=id&order=desc'
+method: GET
+headers:
+  Cookie: accessToken={{hrAccessToken}}
+queryParams:
+  page: '0'
+  size: '10'
+  sort: id
+  order: desc
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    const res = pm.response.json();
+    const items = res.content || res.items || [];
+    const envAppId = pm.environment.get('applicationId');
+    if (items.length > 0) {
+        const match = envAppId ? items.find(a => a.id === envAppId) : null;
+        const app = match || items.find(a => a.status === 'NEW') || items.find(a => a.status === 'REVIEW') || items[0];
+        pm.environment.set('applicationId', app.id);
+    }
+  language: text/javascript
+order: 36000

@@ -1,0 +1,21 @@
+$kind: http-request
+name: 18.1. Просмотр всех тестов задачи тимлидом (GET /api/tasks/:taskId/tests)
+description: Тимлид проверяет, что для задачи сохранены и открытый, и скрытый тесты.
+url: '{{baseUrl}}/api/tasks/{{taskId}}/tests'
+method: GET
+headers:
+  Cookie: accessToken={{teamLeadAccessToken}}
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('Тимлид видит и открытые, и скрытые тесты задачи', function () {
+        const list = pm.response.json();
+        pm.expect(list).to.be.an('array');
+        pm.expect(list.some(t => t.hidden === false)).to.be.true;
+        pm.expect(list.some(t => t.hidden === true)).to.be.true;
+    });
+  language: text/javascript
+order: 18500

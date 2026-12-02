@@ -1,0 +1,29 @@
+$kind: http-request
+name: 41.2. Список запланированных интервью (GET /api/interviews)
+description: Проверка отображения назначенного собеседования в списке интервью с фильтрацией
+  по заявке и статусу SCHEDULED.
+url: '{{baseUrl}}/api/interviews?applicationId={{applicationId}}&status=SCHEDULED&page=0&size=20'
+method: GET
+headers:
+  Cookie: accessToken={{teamLeadAccessToken}}
+queryParams:
+  applicationId: '{{applicationId}}'
+  status: SCHEDULED
+  page: '0'
+  size: '20'
+scripts:
+- type: afterResponse
+  code: |-
+    pm.test('Статус ответа 200 OK', function () {
+        pm.expect(pm.response.code).to.eql(200);
+    });
+    pm.test('В списке присутствует запланированное собеседование', function () {
+        const data = pm.response.json();
+        const interviewId = pm.environment.get('interviewId');
+        pm.expect(data.content).to.be.an('array').that.is.not.empty;
+        const found = data.content.find(i => i.id === interviewId);
+        pm.expect(found, 'Назначенное собеседование должно присутствовать в списке').to.exist;
+        pm.expect(found.status).to.eql('SCHEDULED');
+    });
+  language: text/javascript
+order: 41600
