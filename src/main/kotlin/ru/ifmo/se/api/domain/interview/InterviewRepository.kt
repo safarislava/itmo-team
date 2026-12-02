@@ -15,8 +15,6 @@ interface InterviewRepository {
         pageQuery: PageQuery,
     ): PageResult<Interview>
 
-    fun save(interview: Interview): Interview
-
     fun scheduleInterview(
         applicationId: ApplicationId,
         scheduledStart: Instant,

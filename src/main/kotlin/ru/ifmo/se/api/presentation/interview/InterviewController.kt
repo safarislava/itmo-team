@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import ru.ifmo.se.api.application.interview.InterviewService
 import ru.ifmo.se.api.application.interview.ScheduleInterviewCommand
-import ru.ifmo.se.api.application.interview.UpdateInterviewStatusCommand
 import ru.ifmo.se.api.domain.common.PageQuery
 import ru.ifmo.se.api.domain.interview.InterviewFilter
 import ru.ifmo.se.api.domain.interview.InterviewId
@@ -111,41 +110,5 @@ class InterviewController(
     ): ResponseEntity<InterviewResponse> {
         val details = interviewService.getInterview(currentPerson, InterviewId(interviewId))
         return ResponseEntity.ok(interviewResponseMapper.toResponse(details))
-    }
-
-    @PostMapping("/{interviewId}/connections")
-    @RequiresRole(PersonRole.CANDIDATE, PersonRole.TEAM_LEAD, PersonRole.ADMIN)
-    fun joinInterview(
-        @AuthenticationPrincipal currentPerson: Person,
-        @PathVariable interviewId: UUID,
-    ): ResponseEntity<LiveSessionResponse> {
-        val session = interviewService.joinInterview(currentPerson, InterviewId(interviewId))
-        return ResponseEntity.status(HttpStatus.CREATED).body(interviewResponseMapper.toLiveSessionResponse(session))
-    }
-
-    @PutMapping("/{interviewId}/status")
-    @RequiresRole(PersonRole.TEAM_LEAD, PersonRole.ADMIN)
-    fun updateInterviewStatus(
-        @AuthenticationPrincipal currentPerson: Person,
-        @PathVariable interviewId: UUID,
-        @Valid @RequestBody request: InterviewStatusRequest,
-    ): ResponseEntity<InterviewResponse> {
-        val command = UpdateInterviewStatusCommand(status = request.status)
-        val details = interviewService.updateInterviewStatus(currentPerson, InterviewId(interviewId), command)
-        return ResponseEntity.ok(interviewResponseMapper.toResponse(details))
-    }
-
-    @GetMapping("/{interviewId}/recording")
-    @RequiresRole(PersonRole.HR, PersonRole.TEAM_LEAD, PersonRole.ADMIN)
-    fun getInterviewRecording(
-        @AuthenticationPrincipal currentPerson: Person,
-        @PathVariable interviewId: UUID,
-    ): ResponseEntity<Void> {
-        val url = interviewService.getInterviewRecordingUrl(currentPerson, InterviewId(interviewId))
-        val headers =
-            HttpHeaders().apply {
-                location = URI.create(url)
-            }
-        return ResponseEntity.status(HttpStatus.FOUND).headers(headers).build()
     }
 }
