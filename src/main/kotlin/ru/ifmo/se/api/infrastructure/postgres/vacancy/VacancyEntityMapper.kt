@@ -21,7 +21,7 @@ class VacancyEntityMapper(
             city = entity.city,
             status = entity.status,
             salary = entity.salary,
-            skillIds = entity.skillIds.map { SkillId(it) },
+            skillIds = entity.skillIds.orEmpty().map { SkillId(it) },
             createdAt = entity.createdAt,
             closedAt = entity.closedAt,
         )

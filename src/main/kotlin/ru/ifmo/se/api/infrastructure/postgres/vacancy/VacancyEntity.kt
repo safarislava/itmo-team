@@ -33,7 +33,7 @@ class VacancyEntity(
     @Enumerated(EnumType.STRING)
     var status: VacancyStatus,
     var salary: Int?,
-    var skillIds: List<UUID>,
+    var skillIds: List<UUID>?,
     var createdAt: Instant,
     var closedAt: Instant?,
     @ManyToMany(fetch = FetchType.LAZY)
