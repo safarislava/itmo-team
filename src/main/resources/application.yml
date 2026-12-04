@@ -52,4 +52,10 @@ app:
       enabled: true
       delay-ms: 3600000
       lookback-days: 7
+  storage:
+    gc:
+      enabled: true
+      cron: "0 0 3 * * *"
+      grace-period: PT1H
+      batch-size: 500
 

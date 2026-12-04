@@ -1,6 +1,7 @@
 package ru.ifmo.se.api.infrastructure.storage
 
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials
@@ -12,6 +13,7 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner
 import java.net.URI
 
 @Configuration
+@EnableConfigurationProperties(StorageGarbageCollectionProperties::class)
 class S3ClientConfiguration(
     @Value("\${storage.s3.endpoint}")
     private val endpoint: String,
