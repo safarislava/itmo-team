@@ -36,4 +36,7 @@ class TestRepositoryImpl(
     override fun deleteAllByTaskId(taskId: TaskId) {
         repo.deleteByTaskId(taskId.value)
     }
+
+    override fun findExistingS3Keys(keys: Collection<String>): Set<String> =
+        if (keys.isEmpty()) emptySet() else repo.findExistingInputS3Keys(keys) + repo.findExistingOutputS3Keys(keys)
 }

@@ -2,8 +2,10 @@ package ru.ifmo.se.api.application.task
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.transaction.support.TransactionTemplate
 import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
 import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.application.common.inTransaction
 import ru.ifmo.se.api.domain.contest.ContestRepository
 import ru.ifmo.se.api.domain.person.Person
 import ru.ifmo.se.api.domain.person.PersonRole
@@ -24,13 +26,14 @@ class TestService(
     private val testPolicy: TestPolicy,
     private val testStorage: TestStorage,
     private val testArchiveExtractor: TestArchiveExtractor,
+    private val transactionTemplate: TransactionTemplate,
 ) {
     @ReadOnlyDataAccess
     fun listTests(
         caller: Person,
         taskId: TaskId,
     ): List<TestDetails> {
-        val task = taskRepository.findById(taskId) ?: throw TaskNotFoundException()
+        taskRepository.findById(taskId) ?: throw TaskNotFoundException()
         val isParticipant =
             contestRepository.isCandidateParticipantOfRunningContestWithTask(
                 candidateId = caller.id,
@@ -58,7 +61,6 @@ class TestService(
     }
 
     @WriteDataAccess
-    @Transactional
     fun createTest(
         caller: Person,
         taskId: TaskId,
@@ -69,7 +71,6 @@ class TestService(
 
         val testId = TestId.generate()
         val keys = testStorage.save(testId, command.input, command.output)
-
         val test =
             Test(
                 id = testId,
@@ -78,7 +79,11 @@ class TestService(
                 outputS3key = keys.outputKey,
                 isHidden = command.hidden,
             )
-        testRepository.save(test)
+
+        transactionTemplate.inTransaction {
+            taskRepository.findById(taskId) ?: throw TaskNotFoundException()
+            testRepository.save(test)
+        }
 
         return TestDetails(
             id = testId,
@@ -90,7 +95,6 @@ class TestService(
     }
 
     @WriteDataAccess
-    @Transactional
     fun updateTest(
         caller: Person,
         taskId: TaskId,
@@ -99,21 +103,20 @@ class TestService(
     ): TestDetails {
         val task = taskRepository.findById(taskId) ?: throw TaskNotFoundException()
         testPolicy.checkCanManage(caller, task)
-
-        val test = testRepository.findById(testId) ?: throw TestNotFoundException()
-        if (test.taskId != taskId) {
-            throw TestNotFoundException()
-        }
+        findTaskTestOrThrow(taskId, testId)
 
         val keys = testStorage.save(testId, command.input, command.output)
 
-        val updated =
-            test.copy(
-                inputS3key = keys.inputKey,
-                outputS3key = keys.outputKey,
-                isHidden = command.hidden,
+        transactionTemplate.inTransaction {
+            val test = findTaskTestOrThrow(taskId, testId)
+            testRepository.save(
+                test.copy(
+                    inputS3key = keys.inputKey,
+                    outputS3key = keys.outputKey,
+                    isHidden = command.hidden,
+                ),
             )
-        testRepository.save(updated)
+        }
 
         return TestDetails(
             id = testId,
@@ -133,18 +136,12 @@ class TestService(
     ) {
         val task = taskRepository.findById(taskId) ?: throw TaskNotFoundException()
         testPolicy.checkCanManage(caller, task)
+        findTaskTestOrThrow(taskId, testId)
 
-        val test = testRepository.findById(testId) ?: throw TestNotFoundException()
-        if (test.taskId != taskId) {
-            throw TestNotFoundException()
-        }
-
-        testStorage.delete(test.inputS3key, test.outputS3key)
         testRepository.delete(testId)
     }
 
     @WriteDataAccess
-    @Transactional
     fun replaceTests(
         caller: Person,
         taskId: TaskId,
@@ -154,13 +151,6 @@ class TestService(
         testPolicy.checkCanManage(caller, task)
 
         val archiveTests = testArchiveExtractor.extract(command.bytes)
-
-        val oldTests = testRepository.findByTaskId(taskId)
-        oldTests.forEach { oldTest ->
-            testStorage.delete(oldTest.inputS3key, oldTest.outputS3key)
-        }
-        testRepository.deleteAllByTaskId(taskId)
-
         val savedTests =
             archiveTests.map { (input, output) ->
                 val testId = TestId.generate()
@@ -184,7 +174,22 @@ class TestService(
                 domainTest to details
             }
 
-        testRepository.saveAll(savedTests.map { it.first })
+        transactionTemplate.inTransaction {
+            taskRepository.findById(taskId) ?: throw TaskNotFoundException()
+            testRepository.deleteAllByTaskId(taskId)
+            testRepository.saveAll(savedTests.map { it.first })
+        }
         return savedTests.map { it.second }
+    }
+
+    private fun findTaskTestOrThrow(
+        taskId: TaskId,
+        testId: TestId,
+    ): Test {
+        val test = testRepository.findById(testId) ?: throw TestNotFoundException()
+        if (test.taskId != taskId) {
+            throw TestNotFoundException()
+        }
+        return test
     }
 }

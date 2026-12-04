@@ -54,4 +54,9 @@ interface JpaSubmissionRepository :
         @Param("now") now: Instant,
         pageable: Pageable,
     ): List<UUID>
+
+    @Query("SELECT s.snapshotS3key FROM SubmissionEntity s WHERE s.snapshotS3key IN :keys")
+    fun findExistingSnapshotS3Keys(
+        @Param("keys") keys: Collection<String>,
+    ): Set<String>
 }

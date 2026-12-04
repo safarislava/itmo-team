@@ -9,10 +9,14 @@ class S3SubmissionStorage(
     private val s3FileStorage: S3FileStorage,
 ) : SubmissionStorage {
     override fun storeSnapshot(bytes: ByteArray): String {
-        val s3key = "submissions/${uuidV7()}.txt"
+        val s3key = "$PREFIX${uuidV7()}.txt"
         s3FileStorage.storeWithKey(s3key, bytes)
         return s3key
     }
 
     override fun loadSnapshot(s3key: String): ByteArray = s3FileStorage.load(s3key)
+
+    internal companion object {
+        const val PREFIX = "submissions/"
+    }
 }

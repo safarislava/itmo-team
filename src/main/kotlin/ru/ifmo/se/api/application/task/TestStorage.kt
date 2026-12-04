@@ -17,9 +17,4 @@ interface TestStorage {
     fun loadInput(inputKey: String): String
 
     fun loadOutput(outputKey: String): String
-
-    fun delete(
-        inputKey: String,
-        outputKey: String,
-    )
 }

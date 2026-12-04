@@ -1,9 +1,10 @@
 package ru.ifmo.se.api.application.person
 
 import org.springframework.stereotype.Service
-import org.springframework.transaction.annotation.Transactional
+import org.springframework.transaction.support.TransactionTemplate
 import ru.ifmo.se.api.application.common.ReadOnlyDataAccess
 import ru.ifmo.se.api.application.common.WriteDataAccess
+import ru.ifmo.se.api.application.common.inTransaction
 import ru.ifmo.se.api.domain.person.Person
 import ru.ifmo.se.api.domain.person.Resume
 import ru.ifmo.se.api.domain.person.ResumeId
@@ -19,53 +20,56 @@ class ResumeService(
     private val resumeStorage: ResumeStorage,
     private val resumePolicy: ResumePolicy,
     private val applicationRepository: ApplicationRepository,
+    private val transactionTemplate: TransactionTemplate,
 ) {
     @WriteDataAccess
-    @Transactional
     fun uploadResume(
         currentPerson: Person,
         command: UploadResumeCommand,
     ): Resume {
         val s3key = resumeStorage.store(command.filename, command.bytes)
-        val resume =
+        return resumeRepository.save(
             Resume(
                 id = ResumeId.generate(),
                 candidateId = currentPerson.id,
                 s3key = s3key,
                 filename = command.filename,
-            )
-        return resumeRepository.save(resume)
+            ),
+        )
     }
 
     @WriteDataAccess
-    @Transactional
     fun updateResume(
         currentPerson: Person,
         resumeId: ResumeId,
         command: UploadResumeCommand,
     ): Resume {
+        validateResumeUpdatable(currentPerson, resumeId)
+        val newS3Key = resumeStorage.store(command.filename, command.bytes)
+
+        return transactionTemplate.inTransaction {
+            val resume = validateResumeUpdatable(currentPerson, resumeId)
+            resumeRepository.save(
+                resume.copy(
+                    s3key = newS3Key,
+                    filename = command.filename,
+                ),
+            )
+        }
+    }
+
+    private fun validateResumeUpdatable(
+        currentPerson: Person,
+        resumeId: ResumeId,
+    ): Resume {
         val resume = resumeRepository.findById(resumeId) ?: throw ResumeNotFoundException()
         resumePolicy.checkCanUpdate(currentPerson, resume)
 
         val applications = applicationRepository.findAllByResumeId(resumeId)
-        val isLocked = applications.any { app -> app.status != ApplicationStatus.NEW }
-        if (isLocked) {
+        if (applications.any { app -> app.status != ApplicationStatus.NEW }) {
             throw ResumeLockedException()
         }
-
-        val newS3Key = resumeStorage.store(command.filename, command.bytes)
-        try {
-            resumeStorage.delete(resume.s3key)
-        } catch (_: Exception) {
-            // best-effort cleanup of previous file
-        }
-
-        val updated =
-            resume.copy(
-                s3key = newS3Key,
-                filename = command.filename,
-            )
-        return resumeRepository.save(updated)
+        return resume
     }
 
     @ReadOnlyDataAccess
