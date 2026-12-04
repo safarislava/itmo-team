@@ -3,6 +3,7 @@ package ru.ifmo.se.api.infrastructure.storage
 import org.springframework.stereotype.Service
 import ru.ifmo.se.api.application.task.TestStorage
 import ru.ifmo.se.api.application.task.TestStorageKeys
+import ru.ifmo.se.api.domain.common.uuidV7
 import ru.ifmo.se.api.domain.task.TestId
 
 @Service
@@ -14,8 +15,9 @@ class S3TestStorage(
         input: String,
         output: String,
     ): TestStorageKeys {
-        val inputKey = "tests/${testId.value}.in"
-        val outputKey = "tests/${testId.value}.out"
+        val version = uuidV7()
+        val inputKey = "$PREFIX${testId.value}_$version.in"
+        val outputKey = "$PREFIX${testId.value}_$version.out"
         s3FileStorage.storeWithKey(inputKey, input.toByteArray(Charsets.UTF_8))
         s3FileStorage.storeWithKey(outputKey, output.toByteArray(Charsets.UTF_8))
         return TestStorageKeys(inputKey, outputKey)
@@ -25,11 +27,7 @@ class S3TestStorage(
 
     override fun loadOutput(outputKey: String): String = s3FileStorage.load(outputKey).toString(Charsets.UTF_8)
 
-    override fun delete(
-        inputKey: String,
-        outputKey: String,
-    ) {
-        s3FileStorage.delete(inputKey)
-        s3FileStorage.delete(outputKey)
+    internal companion object {
+        const val PREFIX = "tests/"
     }
 }

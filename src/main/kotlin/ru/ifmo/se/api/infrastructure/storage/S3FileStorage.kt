@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import software.amazon.awssdk.core.sync.RequestBody
 import software.amazon.awssdk.services.s3.S3Client
-import software.amazon.awssdk.services.s3.model.DeleteObjectRequest
 import software.amazon.awssdk.services.s3.model.GetObjectRequest
 import software.amazon.awssdk.services.s3.model.NoSuchKeyException
 import software.amazon.awssdk.services.s3.model.PutObjectRequest
@@ -47,17 +46,6 @@ class S3FileStorage(
         } catch (ex: NoSuchKeyException) {
             throw IllegalArgumentException("File with key $s3key not found in storage.", ex)
         }
-    }
-
-    fun delete(s3key: String) {
-        val request =
-            DeleteObjectRequest
-                .builder()
-                .bucket(bucket)
-                .key(s3key)
-                .build()
-
-        s3Client.deleteObject(request)
     }
 
     fun getPresignedUrl(
