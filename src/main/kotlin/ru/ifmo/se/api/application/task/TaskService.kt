@@ -15,17 +15,14 @@ import ru.ifmo.se.api.domain.task.TaskFilter
 import ru.ifmo.se.api.domain.task.TaskId
 import ru.ifmo.se.api.domain.task.TaskNotFoundException
 import ru.ifmo.se.api.domain.task.TaskRepository
-import ru.ifmo.se.api.domain.task.TestRepository
 import java.time.Instant
 
 @Service
 class TaskService(
     private val taskRepository: TaskRepository,
-    private val testRepository: TestRepository,
     private val contestRepository: ContestRepository,
     private val personRepository: PersonRepository,
     private val taskPolicy: TaskPolicy,
-    private val testStorage: TestStorage,
 ) {
     @ReadOnlyDataAccess
     fun getTasks(
@@ -108,12 +105,6 @@ class TaskService(
     ) {
         val task = taskRepository.findById(taskId) ?: throw TaskNotFoundException()
         taskPolicy.checkCanDelete(caller, task)
-
-        val tests = testRepository.findByTaskId(taskId)
-        tests.forEach { test ->
-            testStorage.delete(test.inputS3key, test.outputS3key)
-        }
-
         taskRepository.delete(taskId)
     }
 }
