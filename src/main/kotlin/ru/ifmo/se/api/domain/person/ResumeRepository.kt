@@ -6,4 +6,6 @@ interface ResumeRepository {
     fun save(resume: Resume): Resume
 
     fun delete(resume: Resume)
+
+    fun findExistingS3Keys(keys: Collection<String>): Set<String>
 }

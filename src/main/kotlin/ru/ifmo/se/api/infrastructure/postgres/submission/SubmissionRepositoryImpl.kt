@@ -95,4 +95,7 @@ class SubmissionRepositoryImpl(
                 now = Instant.now(),
                 pageable = PageRequest.of(0, limit),
             ).map(::SubmissionId)
+
+    override fun findExistingS3Keys(keys: Collection<String>): Set<String> =
+        if (keys.isEmpty()) emptySet() else repo.findExistingSnapshotS3Keys(keys)
 }

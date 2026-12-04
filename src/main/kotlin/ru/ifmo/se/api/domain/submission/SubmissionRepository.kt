@@ -28,4 +28,6 @@ interface SubmissionRepository {
     ): Int
 
     fun findQueued(limit: Int): List<SubmissionId>
+
+    fun findExistingS3Keys(keys: Collection<String>): Set<String>
 }

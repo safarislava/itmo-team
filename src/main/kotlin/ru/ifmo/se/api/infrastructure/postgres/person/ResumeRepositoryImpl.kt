@@ -14,7 +14,8 @@ class ResumeRepositoryImpl(
 
     override fun save(resume: Resume): Resume = mapper.toDomain(repo.save(mapper.toEntity(resume)))
 
-    override fun delete(resume: Resume) {
-        repo.deleteById(resume.id.value)
-    }
+    override fun delete(resume: Resume) = repo.deleteById(resume.id.value)
+
+    override fun findExistingS3Keys(keys: Collection<String>): Set<String> =
+        if (keys.isEmpty()) emptySet() else repo.findExistingS3Keys(keys)
 }
