@@ -21,46 +21,46 @@ class S3FileStorageCleaner(
         olderThan: Instant,
         findExistingKeys: (Collection<String>) -> Set<String>,
     ) {
-        val keysToDelete = mark(prefix, olderThan, findExistingKeys)
-        sweep(keysToDelete)
+        mark(prefix, olderThan, findExistingKeys).forEach(::sweep)
     }
 
     private fun mark(
         prefix: String,
         olderThan: Instant,
         findExistingKeys: (Collection<String>) -> Set<String>,
-    ): List<String> {
-        val unreferencedKeys = mutableListOf<String>()
-        var continuationToken: String? = null
+    ): Sequence<List<String>> =
+        sequence {
+            var continuationToken: String? = null
 
-        do {
-            val request =
-                ListObjectsV2Request
-                    .builder()
-                    .bucket(bucket)
-                    .prefix(prefix)
-                    .maxKeys(properties.batchSize)
-                    .apply { continuationToken?.let { continuationToken(it) } }
-                    .build()
+            do {
+                val request =
+                    ListObjectsV2Request
+                        .builder()
+                        .bucket(bucket)
+                        .prefix(prefix)
+                        .maxKeys(properties.batchSize)
+                        .apply { continuationToken?.let { continuationToken(it) } }
+                        .build()
 
-            val response = s3Client.listObjectsV2(request)
-            val candidates =
-                response.contents().mapNotNull { obj ->
-                    val key = obj.key() ?: return@mapNotNull null
-                    val lastModified = obj.lastModified() ?: return@mapNotNull null
-                    key.takeIf { lastModified.isBefore(olderThan) }
+                val response = s3Client.listObjectsV2(request)
+                val candidates =
+                    response.contents().mapNotNull { obj ->
+                        val key = obj.key() ?: return@mapNotNull null
+                        val lastModified = obj.lastModified() ?: return@mapNotNull null
+                        key.takeIf { lastModified.isBefore(olderThan) }
+                    }
+
+                if (candidates.isNotEmpty()) {
+                    val existingKeys = findExistingKeys(candidates)
+                    val unreferencedKeys = candidates.filterNot { it in existingKeys }
+                    if (unreferencedKeys.isNotEmpty()) {
+                        yield(unreferencedKeys)
+                    }
                 }
 
-            if (candidates.isNotEmpty()) {
-                val existingKeys = findExistingKeys(candidates)
-                unreferencedKeys += candidates.filterNot { it in existingKeys }
-            }
-
-            continuationToken = response.nextContinuationToken().takeIf { response.isTruncated == true }
-        } while (continuationToken != null)
-
-        return unreferencedKeys
-    }
+                continuationToken = response.nextContinuationToken().takeIf { response.isTruncated == true }
+            } while (continuationToken != null)
+        }
 
     private fun sweep(keys: Collection<String>) {
         if (keys.isEmpty()) return
