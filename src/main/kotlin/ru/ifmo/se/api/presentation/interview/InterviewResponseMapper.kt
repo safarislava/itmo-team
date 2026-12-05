@@ -2,7 +2,6 @@ package ru.ifmo.se.api.presentation.interview
 
 import org.springframework.stereotype.Component
 import ru.ifmo.se.api.application.interview.InterviewDetails
-import ru.ifmo.se.api.application.interview.LiveCodingSessionCredentials
 import ru.ifmo.se.api.presentation.person.PersonResponseMapper
 import ru.ifmo.se.api.presentation.vacancy.VacancySummaryResponse
 
@@ -26,23 +25,11 @@ class InterviewResponseMapper(
             scheduledStart = details.interview.scheduledStart,
             scheduledEnd = details.interview.scheduledEnd,
             status = details.interview.status,
-            hasRecording = details.interview.videoS3key != null,
+            extendedMinutes = details.interview.extendedMinutes,
+            languageId = details.interview.languageId?.value,
+            startedAt = details.interview.startedAt,
+            endedAt = details.interview.endedAt,
+            recordingStatus = details.interview.recordingStatus,
             feedback = details.feedback?.let(interviewFeedbackResponseMapper::toResponse),
-        )
-
-    fun toLiveSessionResponse(credentials: LiveCodingSessionCredentials): LiveSessionResponse =
-        LiveSessionResponse(
-            interviewId = credentials.interviewId.value,
-            websocketUrl = credentials.websocketUrl,
-            token = credentials.token,
-            expiresAt = credentials.expiresAt,
-            iceServers =
-                credentials.iceServers.map {
-                    IceServerResponse(
-                        urls = it.urls,
-                        username = it.username,
-                        credential = it.credential,
-                    )
-                },
         )
 }

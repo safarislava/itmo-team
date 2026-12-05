@@ -1,0 +1,26 @@
+post:
+  tags: [ Webhooks ]
+  operationId: receiveLiveKitWebhook
+  summary: Receive an event of the media server
+  description: |
+    Called by LiveKit when participants join or leave a room and when a recording starts or ends.
+    The request is accepted only with a valid signature. Unknown events are ignored.
+  security:
+    - LiveKitWebhook: [ ]
+  requestBody:
+    required: true
+    content:
+      application/webhook+json:
+        schema:
+          $ref: "../../openapi.yaml#/components/schemas/LiveKitWebhookEvent"
+  responses:
+    '200':
+      description: The event was accepted.
+    '400':
+      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+    '401':
+      description: The signature is missing or invalid.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"

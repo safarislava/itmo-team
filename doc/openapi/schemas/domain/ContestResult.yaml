@@ -16,9 +16,8 @@ properties:
       required: [ taskId, taskName, attempts, bestVerdict, bestExecutionTime ]
       properties:
         taskId:
-          type: integer
-          format: int64
-          minimum: 1
+          type: string
+          format: uuid
         taskName:
           type: string
         attempts:

@@ -1,0 +1,33 @@
+parameters:
+  - $ref: "../../openapi.yaml#/components/parameters/InterviewId"
+get:
+  tags: [ Interviews ]
+  operationId: listInterviewParticipants
+  summary: List participants of an interview
+  description: |
+    People who may join the room. The candidate and the team lead are added when the interview is scheduled,
+    other employees are invited by the team lead.
+
+    Participants may view the list of the own interviews, HR - of the interviews of the company.
+  security:
+    - BearerAuth: [ CANDIDATE ]
+    - BearerAuth: [ HR ]
+    - BearerAuth: [ TEAM_LEAD ]
+    - BearerAuth: [ DEVELOPER ]
+    - BearerAuth: [ MANAGER ]
+    - BearerAuth: [ ADMIN ]
+  responses:
+    '200':
+      description: Participants sorted by the role and the name.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "../../openapi.yaml#/components/schemas/InterviewParticipant"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"

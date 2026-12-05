@@ -7,10 +7,10 @@ properties:
     maxLength: 100
     description: Must be unique within the company.
   teamleadId:
-    type: integer
-    format: int64
+    type: string
+    format: uuid
     description: Identifier of a person with the role `TEAM_LEAD` who does not lead another team.
   companyId:
-    type: [ integer, "null" ]
-    format: int64
+    type: [ string, "null" ]
+    format: uuid
     description: Required for administrators, otherwise the company of the current user is used.

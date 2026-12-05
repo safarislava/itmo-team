@@ -1,0 +1,30 @@
+parameters:
+  - $ref: "../../openapi.yaml#/components/parameters/InterviewId"
+get:
+  tags: [ Interviews ]
+  operationId: getInterviewCode
+  summary: Get the final code of an interview
+  description: |
+    Text of the shared editor saved when the room was closed: on finishing, cancelling or when the time was over.
+    It is removed together with the recording 1 month after the interview.
+  security:
+    - BearerAuth: [ HR ]
+    - BearerAuth: [ TEAM_LEAD ]
+    - BearerAuth: [ ADMIN ]
+  responses:
+    '200':
+      description: The final code.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/InterviewCode"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      description: The interview does not exist, its room has not been closed yet or its code has expired.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"

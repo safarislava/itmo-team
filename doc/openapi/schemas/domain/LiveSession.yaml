@@ -1,36 +1,56 @@
 type: object
-description: Credentials for connecting to the live-coding room of an interview.
-required: [ interviewId, websocketUrl, token, expiresAt, iceServers ]
+description: |
+  Credentials for connecting to the live-coding room of an interview.
+
+  The client opens two connections:
+  - to the media server with `mediaServerUrl` and `mediaToken` for the video and the audio;
+  - to the WebSocket of the shared editor at `editorWebsocketUrl`, authenticated by the `accessToken` cookie.
+  
+  The protocol is fully described in AsyncAPI documentation.
+required: [ interviewId, role, mediaServerUrl, mediaToken, editorWebsocketUrl, endsAt, extension ]
 properties:
   interviewId:
-    type: integer
-    format: int64
-    minimum: 1
-  websocketUrl:
+    type: string
+    format: uuid
+  role:
+    $ref: "../../openapi.yaml#/components/schemas/InterviewParticipantRole"
+  mediaServerUrl:
     type: string
     format: uri
-    description: Endpoint of the WebSocket used for code synchronization and WebRTC signalling.
-    examples: [ wss://example.org/ws/interviews/42 ]
-  token:
+    description: URL of the media server to pass to the LiveKit client.
+    examples: [ wss://media.itmorethan.team ]
+  mediaToken:
     type: string
-    description: One-time token to pass when opening the WebSocket.
-  expiresAt:
+    description: |
+      LiveKit access token for the room of the interview. It must be used within 10 minutes,
+      afterwards the media server refreshes it for the connected client by itself.
+      TURN servers are provided by the media server, so they are not listed here.
+  editorWebsocketUrl:
+    type: string
+    format: uri
+    description: Endpoint of the WebSocket of the shared editor.
+    examples: [ wss://itmorethan.team/ws/interviews/01965a1c-7a3e-7cc2-9f43-2f0b6d1e8a10 ]
+  endsAt:
     type: string
     format: date-time
-    description: The token is valid until the scheduled end of the interview.
-  iceServers:
-    type: array
-    description: STUN/TURN servers for establishing the WebRTC connection.
-    items:
-      type: object
-      required: [ urls ]
-      properties:
-        urls:
-          type: array
-          items:
-            type: string
-          examples: [ [ "stun:stun.example.org:3478" ] ]
-        username:
-          type: string
-        credential:
-          type: string
+    description: |
+      Current end of the interview including extensions. The room is closed at this moment.
+      Later extensions are announced in the WebSocket.
+  extension:
+    description: |
+      Limits of extending the interview, given only to the `INTERVIEWER`, `null` for other roles.
+    oneOf:
+      - type: object
+        required: [ minMinutes, remainingMinutes ]
+        properties:
+          minMinutes:
+            type: integer
+            minimum: 1
+            description: The smallest extension at a time.
+            examples: [ 5 ]
+          remainingMinutes:
+            type: integer
+            minimum: 0
+            description: How many minutes may still be added in total.
+            examples: [ 60 ]
+      - type: "null"

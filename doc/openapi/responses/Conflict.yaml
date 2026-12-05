@@ -11,5 +11,5 @@ content:
           type: about:blank
           title: Conflict
           status: 409
-          detail: Candidate has already applied to vacancy 42
+          detail: Candidate has already applied to vacancy 01965a0e-5d3c-7f21-b8a4-9c6e2d1f4a73
           instance: /api/applications

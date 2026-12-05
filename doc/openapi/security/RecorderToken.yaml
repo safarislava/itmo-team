@@ -1,0 +1,6 @@
+type: apiKey
+in: query
+name: recorderToken
+description: |
+  JWT signed and passed by the backend to the recording page of the media server.
+  It gives read-only access to the editor of one interview until 30 minutes after its end.

@@ -5,11 +5,14 @@ put:
   operationId: updateInterviewStatus
   summary: Finish or cancel an interview
   description: |
-    Only a `SCHEDULED` interview may change its status.
-    - `COMPLETED` closes the room, stops the recording and saves it for 1 month. The feedback
-      is then left at `/api/interviews/{interviewId}/feedback`.
-    - `CANCELLED` frees the time slot and notifies the candidate. A new interview may be
-      scheduled for the application.
+    Only a `SCHEDULED` interview may change its status. It may be done before, during or after the session.
+    - `COMPLETED` closes the room, saves the code of the editor and stops the recording.
+      The video becomes available later, see `recordingStatus`. The feedback is then left 
+      with `/api/interviews/{interviewId}/feedback`.
+    - `CANCELLED` closes the room, stops the recording, frees the time slot and emails the candidate.
+      A new interview may be scheduled for the application.
+
+    When the time of the interview is over, the room is closed and the code is saved automatically.
 
     Only the team lead who conducts the interview may change its status.
   security:

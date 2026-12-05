@@ -15,9 +15,8 @@ properties:
     minLength: 1
     maxLength: 100
   compileCommand:
-    type: string
+    type: [ string, "null" ]
     maxLength: 500
-    nullable: true
   runCommand:
     type: string
     minLength: 1

@@ -98,8 +98,8 @@ get:
       schema:
         type: array
         items:
-          type: integer
-          format: int64
+          type: string
+          format: uuid
   responses:
     '200':
       description: A page of applications sorted by the score in descending order.

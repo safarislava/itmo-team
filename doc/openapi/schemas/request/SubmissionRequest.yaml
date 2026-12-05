@@ -2,16 +2,16 @@ type: object
 required: [ contestId, taskId, languageId, sourceCode ]
 properties:
   contestId:
-    type: integer
-    format: int64
+    type: string
+    format: uuid
     description: Identifier of a running contest the current candidate participates in.
   taskId:
-    type: integer
-    format: int64
+    type: string
+    format: uuid
     description: Identifier of a task of the contest.
   languageId:
-    type: integer
-    format: int32
+    type: string
+    format: uuid
     description: Identifier of a supported programming language.
   sourceCode:
     type: string

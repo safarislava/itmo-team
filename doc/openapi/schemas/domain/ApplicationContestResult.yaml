@@ -20,9 +20,8 @@ properties:
     format: int32
     minimum: 0
   aiScoreAverage:
-    type: number
+    type: [ number, "null" ]
     format: double
-    nullable: true
     description: Average AI probability score for submissions in this contest.
   score:
     type: number

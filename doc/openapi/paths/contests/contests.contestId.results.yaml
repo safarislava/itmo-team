@@ -15,8 +15,8 @@ get:
       in: query
       description: Only the results of this participant.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: Results sorted by the number of solved tasks in descending order.

@@ -41,8 +41,6 @@ class InterviewService(
     private val personRepository: PersonRepository,
     private val interviewPolicy: InterviewPolicy,
     private val emailService: EmailService,
-    private val liveCodingSessionProvider: LiveCodingSessionProvider,
-    private val interviewRecordingStorage: InterviewRecordingStorage,
 ) {
     @WriteDataAccess
     @Transactional
@@ -148,90 +146,6 @@ class InterviewService(
 
         interviewPolicy.checkCanView(currentPerson, interview, vacancy, team)
         return assembleDetails(currentPerson, interview)
-    }
-
-    @ReadOnlyDataAccess
-    fun joinInterview(
-        currentPerson: Person,
-        interviewId: InterviewId,
-    ): LiveCodingSessionCredentials {
-        val interview =
-            interviewRepository.findById(interviewId)
-                ?: throw InterviewNotFoundException()
-
-        interviewPolicy.checkCanJoin(currentPerson, interview)
-
-        if (interview.status != InterviewStatus.SCHEDULED) {
-            throw InterviewBadRequestException("The interview is not scheduled. Scheduled start: ${interview.scheduledStart}")
-        }
-
-        val now = Instant.now()
-        if (now.isBefore(interview.scheduledStart) || now.isAfter(interview.scheduledEnd)) {
-            throw InterviewBadRequestException(
-                "The current time is outside the scheduled window. Scheduled start: ${interview.scheduledStart}",
-            )
-        }
-
-        return liveCodingSessionProvider.createSession(interviewId, interview.scheduledEnd)
-    }
-
-    @WriteDataAccess
-    @Transactional
-    fun updateInterviewStatus(
-        currentPerson: Person,
-        interviewId: InterviewId,
-        command: UpdateInterviewStatusCommand,
-    ): InterviewDetails {
-        val interview =
-            interviewRepository.findById(interviewId)
-                ?: throw InterviewNotFoundException()
-
-        interviewPolicy.checkCanUpdateStatus(currentPerson, interview)
-
-        if (interview.status != InterviewStatus.SCHEDULED) {
-            throw InterviewBadRequestException("The interview is not scheduled.")
-        }
-
-        if (command.status !in setOf(InterviewStatus.COMPLETED, InterviewStatus.CANCELLED)) {
-            throw InterviewBadRequestException("Status must be COMPLETED or CANCELLED.")
-        }
-
-        val updatedInterview =
-            interview.copy(
-                status = command.status,
-                videoS3key =
-                    if (command.status == InterviewStatus.COMPLETED && interview.videoS3key == null) {
-                        "interviews/${interview.id.value}/recording.mp4"
-                    } else {
-                        interview.videoS3key
-                    },
-            )
-
-        val saved = interviewRepository.save(updatedInterview)
-        return assembleDetails(currentPerson, saved)
-    }
-
-    @ReadOnlyDataAccess
-    fun getInterviewRecordingUrl(
-        currentPerson: Person,
-        interviewId: InterviewId,
-    ): String {
-        val interview =
-            interviewRepository.findById(interviewId)
-                ?: throw InterviewNotFoundException()
-
-        val vacancy =
-            vacancyRepository.findById(interview.vacancyId)
-                ?: throw VacancyNotFoundException()
-
-        val team =
-            teamRepository.findById(vacancy.teamId)
-                ?: throw TeamNotFoundException()
-
-        interviewPolicy.checkCanViewRecording(currentPerson, interview, vacancy, team)
-
-        val s3key = interview.videoS3key ?: throw InterviewRecordingNotFoundException()
-        return interviewRecordingStorage.getPresignedUrl(s3key)
     }
 
     private fun assembleDetails(

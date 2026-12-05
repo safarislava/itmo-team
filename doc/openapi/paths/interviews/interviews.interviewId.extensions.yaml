@@ -1,0 +1,60 @@
+parameters:
+  - $ref: "../../openapi.yaml#/components/parameters/InterviewId"
+post:
+  tags: [ Interviews ]
+  operationId: extendInterview
+  summary: Extend a running interview
+  description: |
+    Moves the end of the interview while the session is going on. The smallest step and the total limit are set in the 
+    configuration of the application. The new slot must not overlap other scheduled interviews of the team lead and the 
+    candidate.
+
+    Only the team lead who conducts the interview may extend it.
+  security:
+    - BearerAuth: [ TEAM_LEAD ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../openapi.yaml#/components/schemas/InterviewExtensionRequest"
+  responses:
+    '201':
+      description: The interview with the new scheduled end.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Interview"
+    '400':
+      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      description: |
+        The interview is not scheduled or not going on, the extension is shorter than the minimum,
+        exceeds the total limit or overlaps another interview of the team lead or the candidate.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+          examples:
+            overlappingSlot:
+              summary: The team lead or the candidate has another interview right after this one.
+              dataValue:
+                type: about:blank
+                title: Conflict
+                status: 409
+                detail: The extensions overlaps with another interview in 2026-11-10T11:00:00Z - 2026-11-10T12:00:00Z
+                instance: /api/interviews/01965a1c-7a3e-7cc2-9f43-2f0b6d1e8a10/extensions
+            limitExceeded:
+              summary: The total limit of extensions is exceeded
+              dataValue:
+                type: about:blank
+                title: Conflict
+                status: 409
+                detail: The further extension of this interview can't be performed
+                instance: /api/interviews/01965a1c-7a3e-7cc2-9f43-2f0b6d1e8a10/extensions

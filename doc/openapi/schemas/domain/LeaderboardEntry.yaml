@@ -3,19 +3,16 @@ description: Application ranked by the recommended score.
 required: [ applicationId, candidate, resumeId, formId, status, score ]
 properties:
   applicationId:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   candidate:
     $ref: "../../openapi.yaml#/components/schemas/PersonSummary"
   resumeId:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   formId:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   status:
     $ref: "../../openapi.yaml#/components/schemas/ApplicationStatus"
   score:

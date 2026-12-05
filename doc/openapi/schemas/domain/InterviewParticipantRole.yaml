@@ -1,0 +1,10 @@
+type: string
+description: |
+  Role of a person in the room of an interview. It is not the same as the role of the user.
+  - `CANDIDATE` — the candidate of the interview.
+  - `INTERVIEWER` — the team lead who scheduled and conducts the interview. Only they may extend,
+    finish or cancel the interview, change the language of the editor and manage the participants.
+  - `MEMBER` — another employee of the company invited by the team lead.
+
+  All of them may use the camera, the microphone and the editor.
+enum: [ CANDIDATE, INTERVIEWER, MEMBER ]

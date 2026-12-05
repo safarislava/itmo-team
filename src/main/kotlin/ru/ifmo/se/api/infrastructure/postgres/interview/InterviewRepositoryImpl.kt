@@ -98,34 +98,6 @@ class InterviewRepositoryImpl(
         return repo.findAll(specification, pageable).toPageResult(mapper::toDomain)
     }
 
-    override fun save(interview: Interview): Interview {
-        val existing = repo.findById(interview.id.value).orElse(null)
-        val entity =
-            if (existing != null) {
-                existing.status = interview.status
-                existing.videoS3key = interview.videoS3key
-                existing.scheduledStart = interview.scheduledStart
-                existing.scheduledEnd = interview.scheduledEnd
-                existing
-            } else {
-                val candidate = personRepo.findById(interview.candidateId.value).orElseThrow()
-                val teamlead = personRepo.findById(interview.teamleadId.value).orElseThrow()
-                val vacancy = vacancyRepo.findById(interview.vacancyId.value).orElseThrow()
-
-                InterviewEntity(
-                    id = interview.id.value,
-                    candidate = candidate,
-                    teamlead = teamlead,
-                    vacancy = vacancy,
-                    videoS3key = interview.videoS3key,
-                    scheduledStart = interview.scheduledStart,
-                    scheduledEnd = interview.scheduledEnd,
-                    status = interview.status,
-                )
-            }
-        return mapper.toDomain(repo.save(entity))
-    }
-
     @Transactional
     override fun scheduleInterview(
         applicationId: ApplicationId,

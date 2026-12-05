@@ -3,9 +3,8 @@ description: Short representation of a person embedded into other objects.
 required: [ id, name, role ]
 properties:
   id:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   name:
     type: string
   role:

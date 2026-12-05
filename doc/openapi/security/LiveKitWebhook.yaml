@@ -1,0 +1,6 @@
+type: apiKey
+in: header
+name: Authorization
+description: |
+  JWT without the `Bearer` prefix, signed by the LiveKit API secret. Its `sha256` claim is the base64-encoded
+  SHA-256 hash of the request body.

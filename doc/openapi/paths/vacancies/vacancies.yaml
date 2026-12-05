@@ -39,8 +39,8 @@ get:
       schema:
         type: array
         items:
-          type: integer
-          format: int64
+          type: string
+          format: uuid
     - name: city
       in: query
       description: Exact match on the city.
@@ -61,13 +61,13 @@ get:
     - name: companyId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: teamId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of vacancies.
