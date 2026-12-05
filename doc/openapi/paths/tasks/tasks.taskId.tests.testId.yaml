@@ -8,8 +8,8 @@ put:
   description: |
     A team lead may edit the tests of only the tasks they authored, an administrator any task.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -38,8 +38,8 @@ delete:
   description: |
     A team lead may delete the tests of only the tasks they authored, an administrator any task.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The test was deleted.

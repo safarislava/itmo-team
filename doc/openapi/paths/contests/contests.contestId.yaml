@@ -7,10 +7,10 @@ get:
   description: |
     A candidate must be a participant of the contest.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The contest.
@@ -27,11 +27,13 @@ get:
 put:
   tags: [ Contests ]
   operationId: updateContest
-  summary: Reschedule a contest
+  summary: Update a contest
   description: |
-    A contest may be rescheduled only before it starts.
+    Updates the name, start time, and duration of a contest.
+    A contest may be modified only before it starts.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -54,7 +56,7 @@ put:
     '404':
       $ref: "../../openapi.yaml#/components/responses/NotFound"
     '409':
-      description: The contest has already started.
+      description: The contest has already started or a database constraint was violated.
       content:
         application/problem+json:
           schema:
@@ -66,7 +68,8 @@ delete:
   description: |
     Deletes the contest with all its submissions. Tasks remain in the library.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The contest was deleted.

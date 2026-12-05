@@ -27,7 +27,7 @@ servers:
     description: Local Server
 
 security:
-  - BearerAuth: [ ]
+  - CookieAuth: [ ]
 
 tags:
   - name: Accounts
@@ -71,7 +71,7 @@ tags:
     kind: nav
   - name: Applications
     summary: Applications
-    description: Candidates' applications to vacancies and their resumes.
+    description: Candidates' applications to vacancies, forms, and resumes.
     parent: Hiring
     kind: nav
   - name: Screening
@@ -107,7 +107,7 @@ tags:
 
   - name: Administration
     summary: Administration
-    description: Analytics and platform configuration.
+    description: Analytics and platform dictionaries.
     kind: nav
   - name: Analytics
     summary: Analytics
@@ -117,11 +117,6 @@ tags:
   - name: Dictionaries
     summary: Dictionaries
     description: System dictionaries of skills and programming languages.
-    parent: Administration
-    kind: nav
-  - name: System
-    summary: System
-    description: Monitoring and configuration of the platform.
     parent: Administration
     kind: nav
 
@@ -149,6 +144,9 @@ paths:
 
   /api/persons/{personId}:
     $ref: "./paths/persons/persons.personId.yaml"
+
+  /api/persons/{personId}/dismiss:
+    $ref: "./paths/persons/persons.personId.dismiss.yaml"
 
   /api/companies:
     $ref: "./paths/companies/companies.yaml"
@@ -198,14 +196,26 @@ paths:
   /api/vacancies/{vacancyId}/leaderboard:
     $ref: "./paths/vacancies/vacancies.vacancyId.leaderboard.yaml"
 
+  /api/forms:
+    $ref: "./paths/forms/forms.yaml"
+
+  /api/forms/{formId}:
+    $ref: "./paths/forms/forms.formId.yaml"
+
   /api/resumes:
     $ref: "./paths/resumes/resumes.yaml"
+
+  /api/resumes/{resumeId}:
+    $ref: "./paths/resumes/resumes.resumeId.yaml"
 
   /api/resumes/{resumeId}/content:
     $ref: "./paths/resumes/resumes.resumeId.content.yaml"
 
   /api/applications:
     $ref: "./paths/applications/applications.yaml"
+
+  /api/applications/next:
+    $ref: "./paths/applications/applications.next.yaml"
 
   /api/applications/{applicationId}:
     $ref: "./paths/applications/applications.applicationId.yaml"
@@ -224,9 +234,6 @@ paths:
 
   /api/applications/{applicationId}/employment:
     $ref: "./paths/applications/applications.applicationId.employment.yaml"
-
-  /api/screening/assignments:
-    $ref: "./paths/screening/screening.assignments.yaml"
 
   /api/interviews:
     $ref: "./paths/interviews/interviews.yaml"
@@ -258,9 +265,6 @@ paths:
   /api/contests/{contestId}/tasks/{taskId}:
     $ref: "./paths/contests/contests.contestId.tasks.taskId.yaml"
 
-  /api/contests/{contestId}/results:
-    $ref: "./paths/contests/contests.contestId.results.yaml"
-
   /api/tasks:
     $ref: "./paths/tasks/tasks.yaml"
 
@@ -288,25 +292,10 @@ paths:
   /api/analytics/persons/{personId}/statistics:
     $ref: "./paths/analytics/analytics.persons.personId.statistics.yaml"
 
-  /api/system/health:
-    $ref: "./paths/system/system.health.yaml"
-
-  /api/system/logs:
-    $ref: "./paths/system/system.logs.yaml"
-
-  /api/system/settings:
-    $ref: "./paths/system/system.settings.yaml"
-
-  /api/system/runners:
-    $ref: "./paths/system/system.runners.yaml"
-
-  /api/system/runners/{runnerId}:
-    $ref: "./paths/system/system.runners.runnerId.yaml"
-
 components:
   securitySchemes:
-    BearerAuth:
-      $ref: "./security/BearerAuth.yaml"
+    CookieAuth:
+      $ref: "./security/CookieAuth.yaml"
 
   parameters:
     PageNumber:
@@ -342,6 +331,9 @@ components:
     VacancyId:
       $ref: "./parameters/VacancyId.yaml"
 
+    FormId:
+      $ref: "./parameters/FormId.yaml"
+
     ResumeId:
       $ref: "./parameters/ResumeId.yaml"
 
@@ -366,15 +358,12 @@ components:
     SubmissionId:
       $ref: "./parameters/SubmissionId.yaml"
 
-    RunnerId:
-      $ref: "./parameters/RunnerId.yaml"
-
   headers:
-    SetAccessCookie:
-      $ref: "./headers/SetAccessCookie.yaml"
+    SetAuthCookies:
+      $ref: "./headers/SetAuthCookies.yaml"
 
-    SetRefreshCookie:
-      $ref: "./headers/SetRefreshCookie.yaml"
+    ClearAuthCookies:
+      $ref: "./headers/ClearAuthCookies.yaml"
 
     ContentDisposition:
       $ref: "./headers/ContentDisposition.yaml"
@@ -470,9 +459,6 @@ components:
 
     Contest:
       $ref: "./schemas/domain/Contest.yaml"
-
-    ContestResult:
-      $ref: "./schemas/domain/ContestResult.yaml"
 
     Task:
       $ref: "./schemas/domain/Task.yaml"
@@ -576,9 +562,6 @@ components:
     SubmissionRequest:
       $ref: "./schemas/request/SubmissionRequest.yaml"
 
-    RunnerServerRequest:
-      $ref: "./schemas/request/RunnerServerRequest.yaml"
-
     VacancyStatusResult:
       $ref: "./schemas/response/VacancyStatusResult.yaml"
 
@@ -615,9 +598,6 @@ components:
     SubmissionPage:
       $ref: "./schemas/page/SubmissionPage.yaml"
 
-    LogEntryPage:
-      $ref: "./schemas/page/LogEntryPage.yaml"
-
     HiringStatistics:
       $ref: "./schemas/analytics/HiringStatistics.yaml"
 
@@ -632,27 +612,6 @@ components:
 
     Granularity:
       $ref: "./schemas/analytics/Granularity.yaml"
-
-    SystemHealth:
-      $ref: "./schemas/system/SystemHealth.yaml"
-
-    ComponentHealth:
-      $ref: "./schemas/system/ComponentHealth.yaml"
-
-    HealthStatus:
-      $ref: "./schemas/system/HealthStatus.yaml"
-
-    LogEntry:
-      $ref: "./schemas/system/LogEntry.yaml"
-
-    LogLevel:
-      $ref: "./schemas/system/LogLevel.yaml"
-
-    SystemSettings:
-      $ref: "./schemas/system/SystemSettings.yaml"
-
-    RunnerServer:
-      $ref: "./schemas/system/RunnerServer.yaml"
 
     Problem:
       $ref: "./schemas/error/Problem.yaml"

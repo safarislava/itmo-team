@@ -1,0 +1,7 @@
+name: formId
+in: path
+required: true
+description: Identifier of the candidate form.
+schema:
+  type: string
+  format: uuid

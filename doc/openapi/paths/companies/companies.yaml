@@ -2,8 +2,7 @@ get:
   tags: [ Companies ]
   operationId: listCompanies
   summary: List companies
-  security:
-    - BearerAuth: [ ADMIN ]
+  security: [ ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -29,19 +28,13 @@ get:
             $ref: "../../openapi.yaml#/components/schemas/CompanyPage"
     '400':
       $ref: "../../openapi.yaml#/components/responses/BadRequest"
-    '401':
-      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
-    '403':
-      $ref: "../../openapi.yaml#/components/responses/Forbidden"
 post:
   tags: [ Companies ]
   operationId: createCompany
   summary: Register a company
-  description: |
-    Creates a company and the account of its first employee, who receives the access
-    credentials by email.
+  description: Creates a new company on the platform.
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -62,7 +55,7 @@ post:
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '409':
-      description: A company with this name or a user with the email of the representative already exists.
+      description: A company with this name already exists.
       content:
         application/problem+json:
           schema:

@@ -10,10 +10,10 @@ get:
 
     A candidate must be a participant of the contest.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: Tasks of the contest.

@@ -2,9 +2,5 @@ type: object
 required: [ status ]
 properties:
   status:
-    type: string
-    const: REJECTED
+    $ref: "../../openapi.yaml#/components/schemas/ApplicationStatus"
     description: The new status of the application.
-  reason:
-    type: [ string, "null" ]
-    description: Included into the notification email sent to the candidate.

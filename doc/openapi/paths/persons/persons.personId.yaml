@@ -5,12 +5,12 @@ get:
   operationId: getPerson
   summary: Get a user
   description: |
-    Internal users see the users of the own company and the candidates who applied to its vacancies.
+    Administrators see any user; internal users (HR, team leads, managers) see only users of their own company.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The user.
@@ -29,10 +29,10 @@ put:
   operationId: updatePerson
   summary: Edit an internal user
   description: |
-    Changes the attributes and the role of a user.
+    Changes the role and organizational placement (`companyId`, `teamId`) of a user.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -62,11 +62,10 @@ delete:
   summary: Delete a user
   description: |
     Deletes the account together with its applications, interviews as a candidate, submissions
-    and activity reports. Team leads leading a team and authors of tasks or assessments can not
+    and activity reports. Team leads leading a team and authors of tasks or assessments cannot
     be deleted.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The user was deleted.

@@ -1,11 +1,26 @@
 parameters:
   - $ref: "../../openapi.yaml#/components/parameters/LanguageId"
+get:
+  tags: [ Dictionaries ]
+  operationId: getLanguage
+  summary: Get a programming language
+  responses:
+    '200':
+      description: The programming language.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Language"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
 put:
   tags: [ Dictionaries ]
   operationId: updateLanguage
   summary: Edit a programming language
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -38,7 +53,7 @@ delete:
   operationId: deleteLanguage
   summary: Delete a programming language
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The language was deleted.

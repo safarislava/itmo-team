@@ -11,9 +11,10 @@ put:
     - `CANCELLED` frees the time slot and notifies the candidate. A new interview may be
       scheduled for the application.
 
-    Only the team lead who conducts the interview may change its status.
+    Only the team lead who conducts the interview or an administrator may change its status.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -28,16 +29,14 @@ put:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Interview"
     '400':
-      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+      description: The interview is not scheduled or the target status is invalid.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':
       $ref: "../../openapi.yaml#/components/responses/NotFound"
-    '409':
-      description: The interview is not scheduled.
-      content:
-        application/problem+json:
-          schema:
-            $ref: "../../openapi.yaml#/components/schemas/Problem"

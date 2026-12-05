@@ -1,5 +1,3 @@
-# TODO: how to store weights for each team, maybe one more table in database?
-# Or just send them as parameters in QUERY method? But it will be inconvenient to always change them
 parameters:
   - $ref: "../../openapi.yaml#/components/parameters/VacancyId"
 get:
@@ -7,12 +5,13 @@ get:
   operationId: getVacancyLeaderboard
   summary: Rank candidates of a vacancy
   description: |
-    Applications with at least one HR assessment ranked by the recommended score, which is the
-    weighted sum of the averaged metrics. The weights form the formula
-    configured by the team lead, all of them default to `1`.
+    Applications of the vacancy ranked by the recommended score, which combines the weighted sum
+    of averaged HR metrics (when available), contest results, and AI detection penalty.
+    All weights default to `1`. Applications without HR assessments are still included with `scoreMetrics: null`.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -98,8 +97,8 @@ get:
       schema:
         type: array
         items:
-          type: integer
-          format: int64
+          type: string
+          format: uuid
   responses:
     '200':
       description: A page of applications sorted by the score in descending order.

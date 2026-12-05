@@ -1,6 +1,8 @@
 type: object
 description: |
   Account of an internal user. A temporary password is generated and sent to the email.
+  Placement rules: `ADMIN` forbids `companyId` and `teamId`; `DEVELOPER` requires `teamId` in the company;
+  `HR`, `MANAGER`, and `TEAM_LEAD` forbid `teamId`.
 required: [ name, email, role ]
 properties:
   name:
@@ -16,12 +18,12 @@ properties:
     description: "`CANDIDATE` is not allowed, `ADMIN` may be assigned only by an administrator."
     $ref: "../../openapi.yaml#/components/schemas/Role"
   companyId:
-    type: [ integer, "null" ]
-    format: int64
+    type: [ string, "null" ]
+    format: uuid
     description: |
-      Identifier of an existing company. Ignored for HR, whose own company is used.
-      Required for an administrator creating a non-`ADMIN` user.
+      Identifier of an existing company. For HR, may be omitted (own company is used) or equal to own company
+      (specifying a different company returns `400`). Required for an administrator creating a non-`ADMIN` user.
   teamId:
-    type: [ integer, "null" ]
-    format: int64
-    description: Identifier of an existing team of the same company.
+    type: [ string, "null" ]
+    format: uuid
+    description: Identifier of an existing team of the same company. Required for `DEVELOPER`, forbidden for other roles.

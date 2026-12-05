@@ -1,0 +1,78 @@
+parameters:
+  - $ref: "../../openapi.yaml#/components/parameters/ResumeId"
+get:
+  tags: [ Applications ]
+  operationId: getResume
+  summary: Get resume metadata
+  description: Candidates can access only their own resumes; administrators can access any resume.
+  security:
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ ADMIN ]
+  responses:
+    '200':
+      description: Resume metadata.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Resume"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+put:
+  tags: [ Applications ]
+  operationId: updateResume
+  summary: Replace a resume file
+  description: |
+    Replaces an uploaded resume file (`PDF`, `PNG`, `JPEG`, `JPG`, or `DOCX`, up to 5 MB).
+    Candidates can update only their own resumes.
+    A resume cannot be replaced once any linked application has moved past the `NEW` status.
+  security:
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ ADMIN ]
+  requestBody:
+    required: true
+    content:
+      multipart/form-data:
+        schema:
+          type: object
+          required: [ file ]
+          properties:
+            file:
+              type: string
+              contentMediaType: application/octet-stream
+              description: Resume file (`PDF`, `PNG`, `JPEG`, `JPG`, or `DOCX`), up to 5 MB.
+        encoding:
+          file:
+            contentType: >-
+              application/pdf, image/png, image/jpeg, image/jpg,
+              application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  responses:
+    '200':
+      description: Metadata of the updated resume.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Resume"
+    '400':
+      description: The file is missing, exceeds 5 MB, or has an unsupported format.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      description: The resume is locked because a linked application is no longer in `NEW` status.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+    '413':
+      $ref: "../../openapi.yaml#/components/responses/PayloadTooLarge"

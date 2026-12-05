@@ -5,10 +5,10 @@ get:
   operationId: getInterviewFeedback
   summary: Get the feedback of an interview
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The feedback.
@@ -32,12 +32,14 @@ put:
   summary: Leave the feedback and the decision
   description: |
     Saves the review and the score of a completed interview together with the
-    decision on the candidate. The application moves according to the decision,
-    HR is notified. A repeated call replaces the feedback while the application is not hired.
+    decision on the candidate. The application moves according to the decision
+    (`HIRE` -> `OFFER`, `NO_HIRE` -> `REJECTED`, `NEXT_STAGE` -> `INTERVIEW`).
+    A repeated call replaces the feedback while the application does not have an `OFFER`.
 
-    Only the team lead who conducts the interview may leave the feedback.
+    Only the team lead who conducts the interview or an administrator may leave the feedback.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -52,16 +54,14 @@ put:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/InterviewFeedback"
     '400':
-      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+      description: Validation failed, the interview is not completed, or the application already has status `OFFER`.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':
       $ref: "../../openapi.yaml#/components/responses/NotFound"
-    '409':
-      description: The interview is not completed or the candidate is already hired.
-      content:
-        application/problem+json:
-          schema:
-            $ref: "../../openapi.yaml#/components/schemas/Problem"

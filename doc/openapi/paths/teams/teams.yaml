@@ -5,11 +5,11 @@ get:
   description: |
     Internal users see the teams of the own company.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ DEVELOPER ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ DEVELOPER ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -21,12 +21,17 @@ get:
         default: id
         enum: [ id, name ]
     - $ref: "../../openapi.yaml#/components/parameters/SortOrder"
+    - name: name
+      in: query
+      description: Case-insensitive substring of the team name.
+      schema:
+        type: string
     - name: companyId
       in: query
       description: Exact match on the company. Ignored for internal users.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of teams.
@@ -47,8 +52,8 @@ post:
   description: |
     The team lead becomes a member of the team.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -68,8 +73,10 @@ post:
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
     '409':
-      description: The company already has a team with this name or the team lead already leads a team.
+      description: The company already has a team with this name, or the specified user cannot lead this team.
       content:
         application/problem+json:
           schema:

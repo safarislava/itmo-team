@@ -1,0 +1,11 @@
+description: |
+  Expires both `accessToken` (`Path=/`, `Max-Age=0`) and `refreshToken` (`Path=/api/auth`, `Max-Age=0`) cookies.
+schema:
+  type: string
+examples:
+  accessToken:
+    summary: Clear access token cookie
+    serializedValue: accessToken=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict
+  refreshToken:
+    summary: Clear refresh token cookie
+    serializedValue: refreshToken=; Path=/api/auth; Max-Age=0; HttpOnly; Secure; SameSite=Strict

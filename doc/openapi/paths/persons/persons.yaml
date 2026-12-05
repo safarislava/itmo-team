@@ -3,10 +3,13 @@ get:
   operationId: listPersons
   summary: List users
   description: |
-    HR sees the users of the own company, an administrator sees all users.
+    An administrator sees all users; HR and managers see users of their own company;
+    team leads see users of their own team.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -29,15 +32,16 @@ get:
         $ref: "../../openapi.yaml#/components/schemas/Role"
     - name: companyId
       in: query
-      description: Exact match on the company. Ignored for HR.
+      description: Exact match on the company. Overridden with own company for HR, managers, and team leads.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: teamId
       in: query
+      description: Exact match on the team. Overridden with own team for team leads.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of users.
@@ -58,8 +62,8 @@ post:
   description: |
     Creates an account of an internal user and emails a temporary password.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:

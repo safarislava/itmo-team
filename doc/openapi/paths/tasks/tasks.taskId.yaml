@@ -7,9 +7,9 @@ get:
   description: |
     A candidate must be a participant of a running contest with the task.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The task.
@@ -30,8 +30,8 @@ put:
   description: |
     A team lead may edit only the tasks they authored, an administrator any task.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -53,6 +53,8 @@ put:
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':
       $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      $ref: "../../openapi.yaml#/components/responses/Conflict"
 delete:
   tags: [ Tasks ]
   operationId: deleteTask
@@ -62,8 +64,8 @@ delete:
 
     A team lead may delete only the tasks they authored, an administrator any task.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The task was deleted.

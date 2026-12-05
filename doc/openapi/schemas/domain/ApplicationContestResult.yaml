@@ -1,10 +1,9 @@
 type: object
-required: [ contestId, contestName, totalTasks, tasksSolved, submissionsCount, score ]
+required: [ contestId, contestName, totalTasks, tasksSolved, submissionsCount, aiScoreAverage, score ]
 properties:
   contestId:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   contestName:
     type: string
   totalTasks:
@@ -20,9 +19,8 @@ properties:
     format: int32
     minimum: 0
   aiScoreAverage:
-    type: number
+    type: [ number, "null" ]
     format: double
-    nullable: true
     description: Average AI probability score for submissions in this contest.
   score:
     type: number

@@ -4,14 +4,7 @@ get:
   tags: [ Companies ]
   operationId: getCompany
   summary: Get a company
-  description: |
-    Internal users may get only the own company.
-  security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ DEVELOPER ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+  security: [ ]
   responses:
     '200':
       description: The company.
@@ -19,10 +12,6 @@ get:
         application/json:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Company"
-    '401':
-      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
-    '403':
-      $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':
       $ref: "../../openapi.yaml#/components/responses/NotFound"
 put:
@@ -30,7 +19,7 @@ put:
   operationId: updateCompany
   summary: Rename a company
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -63,10 +52,10 @@ delete:
   operationId: deleteCompany
   summary: Delete a company
   description: |
-    Deletes the company with its teams and vacancies. Employees stay on the platform
-    without a company.
+    Deletes the company with its teams and vacancies. Employees stay on the platform with role reset to `CANDIDATE`,
+    cleared `company` and `team`, and revoked refresh tokens.
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The company was deleted.

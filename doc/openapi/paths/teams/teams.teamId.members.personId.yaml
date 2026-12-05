@@ -8,8 +8,8 @@ put:
   description: |
     If the employee was a member of another team, they are moved to this one.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The employee, now a member of the team.
@@ -36,8 +36,8 @@ delete:
   description: |
     The employee stays in the company without a team. The team lead can not be removed.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The employee was removed from the team.

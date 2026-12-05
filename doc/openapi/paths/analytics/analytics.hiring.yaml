@@ -5,27 +5,27 @@ get:
   description: |
     Aggregated hiring metrics of the manager's company or one of its teams.
   security:
-    - BearerAuth: [ MANAGER ]
+    - CookieAuth: [ MANAGER ]
   parameters:
     - name: from
       in: query
       required: true
-      description: Inclusive start of the time interval.
+      description: Inclusive start date of the time interval (must be strictly before `to`).
       schema:
         type: string
-        format: date-time
+        format: date
     - name: to
       in: query
       required: true
-      description: Exclusive end of the time interval.
+      description: Inclusive end date of the time interval.
       schema:
         type: string
-        format: date-time
+        format: date
     - name: teamId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: Hiring metrics.
@@ -39,3 +39,5 @@ get:
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"

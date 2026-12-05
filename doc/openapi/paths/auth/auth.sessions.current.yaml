@@ -2,18 +2,26 @@ delete:
   tags: [ Auth ]
   operationId: deleteSession
   summary: Sign out
-  description: Ends the current session by revoking its refresh token and clearing the cookie.
+  description: |
+    Ends the current session by revoking the refresh token from the `refreshToken` cookie
+    and expiring both `accessToken` and `refreshToken` cookies.
+  security: [ ]
+  parameters:
+    - name: refreshToken
+      in: cookie
+      required: true
+      description: Refresh token of the current session.
+      schema:
+        type: string
   responses:
     '204':
       description: The user was signed out.
       headers:
         Set-Cookie:
-          description: Expires the `refreshToken` cookie.
-          schema:
-            type: string
-          examples:
-            expired:
-              summary: The cookie is expired immediately
-              serializedValue: refreshToken=; Path=/api/auth; Max-Age=0; HttpOnly; Secure; SameSite=Strict
+          $ref: "../../openapi.yaml#/components/headers/ClearAuthCookies"
     '401':
-      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+      description: The refresh token is missing, expired, or revoked.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"

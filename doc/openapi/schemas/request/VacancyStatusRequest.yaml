@@ -2,6 +2,5 @@ type: object
 required: [ status ]
 properties:
   status:
-    type: string
-    enum: [ OPEN, CLOSED ]
-    description: The new status of the vacancy.
+    $ref: "../../openapi.yaml#/components/schemas/VacancyStatus"
+    description: The new status of the vacancy. Only `OPEN` and `CLOSED` transitions are valid; other values return `409 Conflict`.

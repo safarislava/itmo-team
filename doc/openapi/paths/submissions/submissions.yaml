@@ -6,29 +6,29 @@ get:
     History of submissions with their statuses. A candidate sees only
     the own submissions.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
     - name: contestId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: taskId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: senderId
       in: query
       description: Ignored for candidates.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: status
       in: query
       schema:
@@ -57,7 +57,7 @@ post:
 
     A candidate must be a participant of the contest with the task.
   security:
-    - BearerAuth: [ CANDIDATE ]
+    - CookieAuth: [ CANDIDATE ]
   requestBody:
     required: true
     content:

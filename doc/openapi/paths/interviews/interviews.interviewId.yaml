@@ -9,11 +9,11 @@ get:
 
     A candidate may view only the own interviews.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The interview.

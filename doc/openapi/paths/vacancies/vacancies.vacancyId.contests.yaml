@@ -6,6 +6,8 @@ get:
   summary: List selection contests of a vacancy
   description: |
     A candidate sees the contests only after applying to the vacancy.
+    Internal users see contests of their own company's vacancies; administrators see any vacancy's contests.
+    Unauthenticated requests are rejected with `403` (or `404` if the vacancy does not exist).
   responses:
     '200':
       description: Contests of the vacancy, sorted by the start time.
@@ -15,8 +17,6 @@ get:
             type: array
             items:
               $ref: "../../openapi.yaml#/components/schemas/Contest"
-    '401':
-      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':

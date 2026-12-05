@@ -1,0 +1,30 @@
+parameters:
+  - $ref: "../../openapi.yaml#/components/parameters/PersonId"
+post:
+  tags: [ Persons ]
+  operationId: dismissPerson
+  summary: Dismiss an employee
+  description: |
+    Dismisses an employed user by resetting their role to `CANDIDATE`, clearing `company` and `team`,
+    and revoking all active refresh tokens.
+    HR can dismiss employees only within their own company. Administrators cannot be dismissed.
+  security:
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
+  responses:
+    '204':
+      description: The employee has been dismissed.
+    '400':
+      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      description: The employee is still assigned as a team lead of a team.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"

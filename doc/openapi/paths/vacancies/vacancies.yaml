@@ -1,14 +1,14 @@
-# TODO: SRS says there should be filters by job experience and grades?
 get:
   tags: [ Vacancies ]
   operationId: listVacancies
   summary: List vacancies
   description: |
     Catalogue of vacancies. Anonymous users, candidates and developers
-    see only `OPEN` vacancies, other internal users also see the remaining vacancies of the own company.
+    see only `OPEN` vacancies, while HR, team leads, managers and administrators
+    also see non-`OPEN` vacancies (scoped to their own company for non-administrators).
   security:
     - { }
-    - BearerAuth: [ ]
+    - CookieAuth: [ ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -39,8 +39,8 @@ get:
       schema:
         type: array
         items:
-          type: integer
-          format: int64
+          type: string
+          format: uuid
     - name: city
       in: query
       description: Exact match on the city.
@@ -55,19 +55,19 @@ get:
         minimum: 0
     - name: status
       in: query
-      description: Defaults to `OPEN`. Other values are allowed only for internal users of the company.
+      description: Defaults to `OPEN`. Other values are allowed only for HR, team leads, managers (own company), and administrators.
       schema:
         $ref: "../../openapi.yaml#/components/schemas/VacancyStatus"
     - name: companyId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: teamId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of vacancies.
@@ -86,7 +86,7 @@ post:
     After attaching contests it is published by setting the status `OPEN`
     at `/api/vacancies/{vacancyId}/status`.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
   requestBody:
     required: true
     content:

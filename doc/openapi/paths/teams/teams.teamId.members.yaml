@@ -7,10 +7,10 @@ get:
   description: |
     Users of the team.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - name: role
       in: query
@@ -25,6 +25,8 @@ get:
             type: array
             items:
               $ref: "../../openapi.yaml#/components/schemas/Person"
+    '400':
+      $ref: "../../openapi.yaml#/components/responses/BadRequest"
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':

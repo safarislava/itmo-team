@@ -5,17 +5,20 @@ get:
   operationId: getApplication
   summary: Get an application
   description: |
-    Details of an application with the form and the averaged HR metrics.
+    Details of an application including its resume, form, status, and contest results.
+    HR assessments are available at `/api/applications/{applicationId}/responses` and averaged metrics at
+    `/api/applications/{applicationId}/score`.
     The interviews of the application are listed at `/api/interviews?applicationId=`,
     the submissions at `/api/submissions?senderId=`.
 
-    A candidate may view only the own applications.
+    A candidate may view only their own applications; a team lead only applications of their own team;
+    HR and managers only applications of their own company.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The application.

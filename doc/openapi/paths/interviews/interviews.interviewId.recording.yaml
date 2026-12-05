@@ -8,9 +8,9 @@ get:
     Redirects to a short-lived link to the video in the object storage.
     Recordings are removed 1 month after the interview.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '302':
       description: Redirect to the recording.

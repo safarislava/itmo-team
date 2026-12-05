@@ -5,11 +5,12 @@ put:
   operationId: hireCandidate
   summary: Enrol a candidate into the team
   description: |
-    Turns the candidate of an application with an offer into a `DEVELOPER` of the company and
-    adds them to the team of the vacancy. The new employee and the team lead are notified
-    by email, the collection of productivity metrics starts.
+    Turns the candidate of an application with `OFFER` status into a `DEVELOPER` of the company and
+    adds them to the team of the vacancy. Optionally closes the vacancy if `closeVacancy` is `true`.
+    HR may hire candidates only for their own company; administrators may hire for any company.
   security:
-    - BearerAuth: [ HR ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: false
     content:

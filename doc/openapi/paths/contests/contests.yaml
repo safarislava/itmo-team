@@ -4,12 +4,12 @@ get:
   summary: List contests
   description: |
     A candidate sees only the contests they participate in, internal users see the contests
-    created in the own company.
+    attached to vacancies of their own company, and administrators see all contests.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -18,8 +18,8 @@ get:
     - name: vacancyId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of contests sorted by the start time.
@@ -40,7 +40,8 @@ post:
   description: |
     Tasks are added with `/api/contests/{contestId}/tasks/{taskId}`.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -60,3 +61,5 @@ post:
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '409':
+      $ref: "../../openapi.yaml#/components/responses/Conflict"

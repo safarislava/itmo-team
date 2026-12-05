@@ -19,8 +19,7 @@ properties:
   skillIds:
     type: array
     description: Identifiers of existing skills from the dictionary.
-    uniqueItems: true
     default: [ ]
     items:
-      type: integer
-      format: int64
+      type: string
+      format: uuid

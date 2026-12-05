@@ -5,13 +5,10 @@ get:
   operationId: downloadResume
   summary: Download a resume
   description: |
-    A candidate may download only the own resumes, internal users only the resumes attached
-    to applications to vacancies of the own company.
+    A candidate may download only their own resumes; administrators may download any resume.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: Content of the resume file.
@@ -35,6 +32,10 @@ get:
           schema:
             type: string
             contentMediaType: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+        application/octet-stream:
+          schema:
+            type: string
+            contentMediaType: application/octet-stream
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':

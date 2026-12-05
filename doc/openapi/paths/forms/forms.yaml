@@ -1,0 +1,29 @@
+post:
+  tags: [ Applications ]
+  operationId: createForm
+  summary: Create a candidate form
+  description: Creates a candidate form that can be attached to vacancy applications.
+  security:
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ ADMIN ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../openapi.yaml#/components/schemas/FormRequest"
+  responses:
+    "201":
+      description: The created form.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Form"
+    "400":
+      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+    "401":
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    "403":
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    "409":
+      $ref: "../../openapi.yaml#/components/responses/Conflict"

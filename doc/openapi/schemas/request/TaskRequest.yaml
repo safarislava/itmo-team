@@ -17,4 +17,4 @@ properties:
     type: integer
     format: int32
     minimum: 1
-    description: Memory limit, in kilobytes. Must not exceed the limit from the system settings.
+    description: Memory limit, in kilobytes.

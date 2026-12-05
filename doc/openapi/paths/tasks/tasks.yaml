@@ -3,8 +3,8 @@ get:
   operationId: listTasks
   summary: List tasks of the library
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -24,8 +24,8 @@ get:
     - name: authorId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of tasks.
@@ -46,8 +46,8 @@ post:
   description: |
     The current user becomes the author. Tests are added afterwards.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -67,3 +67,5 @@ post:
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '409':
+      $ref: "../../openapi.yaml#/components/responses/Conflict"

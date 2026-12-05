@@ -17,8 +17,8 @@ put:
 
     An HR of the company may only close it.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ HR ]
   requestBody:
     required: true
     content:

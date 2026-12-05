@@ -9,31 +9,32 @@ get:
     Built from the daily reports collected at 00:00.
 
     A developer sees only their own statistics, a team lead sees statistics of their team members,
-    a manager sees statistics of all company employees.
+    a manager sees statistics of all company employees, and an administrator sees statistics of any employee.
   security:
-    - BearerAuth: [ DEVELOPER ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ DEVELOPER ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - name: from
       in: query
       required: true
-      description: Inclusive start of the time interval.
+      description: Inclusive start date of the time interval.
       schema:
         type: string
-        format: date-time
+        format: date
     - name: to
       in: query
       required: true
-      description: Exclusive end of the time interval.
+      description: Inclusive end date of the time interval.
       schema:
         type: string
-        format: date-time
+        format: date
     - name: granularity
       in: query
       schema:
         $ref: "../../openapi.yaml#/components/schemas/Granularity"
+        default: DAY
   responses:
     '200':
       description: Activity statistics of the employee.

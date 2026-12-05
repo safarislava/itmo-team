@@ -6,7 +6,8 @@ put:
   operationId: addTaskToContest
   summary: Add a task to a contest
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -16,6 +17,8 @@ put:
   responses:
     '204':
       description: The task is a part of the contest.
+    '400':
+      $ref: "../../openapi.yaml#/components/responses/BadRequest"
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
@@ -33,7 +36,8 @@ delete:
   operationId: removeTaskFromContest
   summary: Remove a task from a contest
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The task is no longer a part of the contest.

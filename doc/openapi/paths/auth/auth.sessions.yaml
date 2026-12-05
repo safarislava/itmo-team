@@ -16,7 +16,7 @@ post:
       description: The user was signed in.
       headers:
         Set-Cookie:
-          $ref: "../../openapi.yaml#/components/headers/SetRefreshCookie"
+          $ref: "../../openapi.yaml#/components/headers/SetAuthCookies"
       content:
         application/json:
           schema:

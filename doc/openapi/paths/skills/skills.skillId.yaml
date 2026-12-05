@@ -1,11 +1,25 @@
 parameters:
   - $ref: "../../openapi.yaml#/components/parameters/SkillId"
+get:
+  tags: [ Dictionaries ]
+  operationId: getSkill
+  summary: Get a skill
+  security: [ ]
+  responses:
+    '200':
+      description: The skill.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Skill"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
 put:
   tags: [ Dictionaries ]
   operationId: updateSkill
   summary: Edit a skill
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -34,7 +48,7 @@ delete:
   description: |
     The skill is also removed from all vacancies and forms that reference it.
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The skill was deleted.

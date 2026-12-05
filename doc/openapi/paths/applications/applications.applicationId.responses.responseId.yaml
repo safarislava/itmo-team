@@ -8,7 +8,7 @@ put:
   description: |
     Author of the assessment updates score of metrics. The averaged score is recalculated.
   security:
-    - BearerAuth: [ HR ]
+    - CookieAuth: [ HR ]
   requestBody:
     required: true
     content:
@@ -37,8 +37,8 @@ delete:
   description: |
     The score of metrics is deleted. The averaged score is recalculated. The application returns to the screening queue. 
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The assessment was deleted.

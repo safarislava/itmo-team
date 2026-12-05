@@ -5,10 +5,11 @@ get:
   operationId: getVacancy
   summary: Get a vacancy
   description: |
-    Vacancies other than `OPEN` are visible only to internal users of the company.
+    `OPEN` vacancies are visible to everyone. Vacancies in other statuses are visible only
+    to administrators and to `HR`, `TEAM_LEAD`, and `MANAGER` users of the company (others receive `404`).
   security:
     - { }
-    - BearerAuth: [ ]
+    - CookieAuth: [ ]
   responses:
     '200':
       description: The vacancy.
@@ -27,7 +28,7 @@ put:
 
     Only a team lead of the team of the vacancy may edit it.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
   requestBody:
     required: true
     content:
@@ -64,7 +65,7 @@ delete:
 
     Only a team lead of the team of the vacancy may delete it.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
   responses:
     '204':
       description: The vacancy was deleted.

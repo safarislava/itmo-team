@@ -5,11 +5,11 @@ get:
   operationId: getTeam
   summary: Get a team
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ DEVELOPER ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ DEVELOPER ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The team.
@@ -28,10 +28,11 @@ put:
   operationId: updateTeam
   summary: Rename a team or change its team lead
   description: |
-    `companyId` of the request is ignored, a team can not be moved to another company.
+    `companyId` of the request is ignored, a team cannot be moved to another company.
+    If `teamleadId` is omitted or `null`, the current team lead is preserved.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -62,8 +63,8 @@ delete:
   description: |
     Deletes the team together with its vacancies. Members stay in the company without a team.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '204':
       description: The team was deleted.

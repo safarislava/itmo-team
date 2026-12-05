@@ -11,5 +11,5 @@ content:
           type: about:blank
           title: Not Found
           status: 404
-          detail: Vacancy with id 42 was not found
-          instance: /api/vacancies/42
+          detail: Vacancy with id 0195a3f1-7b2c-7d3e-8f4a-5b6c7d8e9f01 was not found
+          instance: /api/vacancies/0195a3f1-7b2c-7d3e-8f4a-5b6c7d8e9f01

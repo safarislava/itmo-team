@@ -4,10 +4,10 @@ required: [ from, to, openVacancies, closedVacancies, applications ]
 properties:
   from:
     type: string
-    format: date-time
+    format: date
   to:
     type: string
-    format: date-time
+    format: date
   openVacancies:
     type: integer
     format: int32
@@ -20,7 +20,7 @@ properties:
     description: Vacancies closed within the period.
   applications:
     type: object
-    description: Applications submitted within the period.
+    description: Applications for the company or team grouped by current status.
     required: [ total, byStatus ]
     properties:
       total:

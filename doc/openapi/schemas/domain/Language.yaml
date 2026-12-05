@@ -1,6 +1,6 @@
 type: object
 description: Programming language supported by Runner Servers.
-required: [ id, name, version, sourceFilename, runCommand ]
+required: [ id, name, version, sourceFilename, compileCommand, runCommand ]
 properties:
   id:
     type: string
@@ -23,8 +23,7 @@ properties:
     maxLength: 100
     examples: [ Solution.java ]
   compileCommand:
-    type: string
-    nullable: true
+    type: [ string, "null" ]
     maxLength: 500
     examples: [ /usr/bin/javac -encoding UTF-8 Solution.java ]
   runCommand:

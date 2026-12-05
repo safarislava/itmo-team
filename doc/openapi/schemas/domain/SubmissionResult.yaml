@@ -2,7 +2,9 @@ type: object
 required: [ verdict, executionTime, memoryUsed ]
 properties:
   verdict:
-    $ref: "../../openapi.yaml#/components/schemas/Verdict"
+    oneOf:
+      - $ref: "../../openapi.yaml#/components/schemas/Verdict"
+      - type: "null"
   executionTime:
     type: [ integer, "null" ]
     format: int32

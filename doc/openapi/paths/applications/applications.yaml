@@ -3,14 +3,14 @@ get:
   operationId: listApplications
   summary: List applications
   description: |
-    A candidate sees the own applications, internal users see the applications
-    to vacancies of the own company.
+    A candidate sees their own applications, a team lead sees applications to vacancies of their own team,
+    HR and managers see applications to vacancies of their own company, and administrators see all applications.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -20,25 +20,25 @@ get:
       schema:
         type: string
         default: id
-        enum: [ id, status, vacancy.title, candidate.name ]
+        enum: [ id, status ]
     - $ref: "../../openapi.yaml#/components/parameters/SortOrder"
     - name: vacancyId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: teamId
       in: query
-      description: Only applications to vacancies of this team.
+      description: Only applications to vacancies of this team. Overridden for team leads.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: candidateId
       in: query
       description: Ignored for candidates.
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: status
       in: query
       schema:
@@ -61,11 +61,10 @@ post:
   operationId: createApplication
   summary: Apply to a vacancy
   description: |
-    Saves the form and the application of the current candidate.
-    The candidate becomes a participant of the contests attached to the vacancy and gets
-    a single access to them.
+    Creates an application for the current candidate using either an existing `formId` or an inline `form`.
+    The candidate becomes a participant of the contests attached to the vacancy.
   security:
-    - BearerAuth: [ CANDIDATE ]
+    - CookieAuth: [ CANDIDATE ]
   requestBody:
     required: true
     content:
@@ -80,19 +79,23 @@ post:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Application"
     '400':
-      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+      description: Validation failed, neither `formId` nor `form` was provided, or the vacancy is not `OPEN`.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':
-      description: The vacancy or the resume does not exist.
+      description: The vacancy, resume, or form does not exist.
       content:
         application/problem+json:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Problem"
     '409':
-      description: The vacancy is not open or the candidate has already applied to it.
+      description: The candidate has already applied to this vacancy.
       content:
         application/problem+json:
           schema:

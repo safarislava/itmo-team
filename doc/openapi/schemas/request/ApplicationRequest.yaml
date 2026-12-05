@@ -1,16 +1,26 @@
 type: object
-required: [ vacancyId, resumeId, form, personalDataConsent ]
+description: |
+  Either `formId` (referencing a form previously created via `POST /api/forms`) or an inline `form`
+  object must be provided. If `formId` is provided, `form` is ignored.
+required: [ vacancyId, resumeId, personalDataConsent ]
 properties:
   vacancyId:
-    type: integer
-    format: int64
+    type: string
+    format: uuid
     description: Identifier of an `OPEN` vacancy the candidate has not applied to yet.
   resumeId:
-    type: integer
-    format: int64
+    type: string
+    format: uuid
     description: Identifier of a resume previously uploaded by the candidate via `/api/resumes`.
+  formId:
+    type: [ string, "null" ]
+    format: uuid
+    description: Identifier of an existing candidate form created via `/api/forms`.
   form:
-    $ref: "../../openapi.yaml#/components/schemas/FormRequest"
+    description: Inline candidate form to create together with the application (used when `formId` is omitted).
+    oneOf:
+      - $ref: "../../openapi.yaml#/components/schemas/FormRequest"
+      - type: "null"
   personalDataConsent:
     type: boolean
     const: true

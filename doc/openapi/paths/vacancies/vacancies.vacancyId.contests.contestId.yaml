@@ -10,7 +10,7 @@ put:
 
     Only a team lead of the team of the vacancy may attach contests.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
   responses:
     '204':
       description: The contest is attached to the vacancy.
@@ -33,7 +33,7 @@ delete:
   description: |
     Only a team lead of the team of the vacancy may detach contests.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
   responses:
     '204':
       description: The contest is no longer attached to the vacancy.

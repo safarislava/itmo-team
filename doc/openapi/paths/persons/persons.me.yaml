@@ -15,7 +15,7 @@ put:
   tags: [ Persons ]
   operationId: updateCurrentPerson
   summary: Edit the profile of the current user
-  description: Allows a developer to link the GitHub account used for metrics.
+  description: Updates the current user's name, email, and optional GitHub username used for activity metrics.
   requestBody:
     required: true
     content:
@@ -34,7 +34,27 @@ put:
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '409':
-      description: The GitHub account is already linked to another user.
+      description: The email or GitHub account is already used by another user.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
+delete:
+  tags: [ Persons ]
+  operationId: deleteCurrentPerson
+  summary: Delete the current user account
+  description: |
+    Deletes the current user's account and revokes all active refresh tokens.
+    Users referenced as a team lead, task author, HR assessor, or interviewer cannot be deleted.
+  responses:
+    '204':
+      description: The account was deleted.
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      description: The user is referenced by a team, a task, an assessment, or an interview as a team lead.
       content:
         application/problem+json:
           schema:

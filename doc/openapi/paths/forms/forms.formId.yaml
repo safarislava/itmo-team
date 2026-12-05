@@ -1,0 +1,60 @@
+parameters:
+  - $ref: "../../openapi.yaml#/components/parameters/FormId"
+get:
+  tags: [ Applications ]
+  operationId: getForm
+  summary: Get a candidate form
+  description: Candidates can access only their own forms; administrators can access any form.
+  security:
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ ADMIN ]
+  responses:
+    '200':
+      description: The candidate form.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Form"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+put:
+  tags: [ Applications ]
+  operationId: updateForm
+  summary: Update a candidate form
+  description: |
+    Updates a candidate form. Candidates can edit only their own forms.
+    A form cannot be modified once any linked application has moved past the `NEW` status.
+  security:
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ ADMIN ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../openapi.yaml#/components/schemas/FormRequest"
+  responses:
+    '200':
+      description: The updated form.
+      content:
+        application/json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Form"
+    '400':
+      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"
+    '409':
+      description: The form is locked because a linked application is no longer in `NEW` status, or a constraint was violated.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"

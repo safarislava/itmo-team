@@ -12,4 +12,4 @@ content:
           title: Forbidden
           status: 403
           detail: Only a team lead of the team may edit its vacancies
-          instance: /api/vacancies/42
+          instance: /api/vacancies/0195a3f1-7b2c-7d3e-8f4a-5b6c7d8e9f01

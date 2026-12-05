@@ -1,24 +1,26 @@
 type: object
 description: Application ranked by the recommended score.
-required: [ applicationId, candidate, resumeId, formId, status, score ]
+required: [ applicationId, candidate, resumeId, formId, status, score, scoreMetrics ]
 properties:
   applicationId:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   candidate:
     $ref: "../../openapi.yaml#/components/schemas/PersonSummary"
   resumeId:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   formId:
-    type: integer
-    format: int64
-    minimum: 1
+    type: string
+    format: uuid
   status:
     $ref: "../../openapi.yaml#/components/schemas/ApplicationStatus"
   score:
     type: number
     format: double
     description: Weighted sum of the averaged HR metrics, contest results, and AI code score.
+  scoreMetrics:
+    description: Averaged HR screening metrics, or `null` if the application has not been assessed yet.
+    oneOf:
+      - $ref: "../../openapi.yaml#/components/schemas/ScoreMetrics"
+      - type: "null"

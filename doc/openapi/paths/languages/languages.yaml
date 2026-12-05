@@ -21,7 +21,7 @@ post:
   description: |
     The language must also be supported by the Runner Servers.
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:

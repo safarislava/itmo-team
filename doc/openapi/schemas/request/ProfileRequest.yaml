@@ -1,11 +1,17 @@
 type: object
 description: Attributes of the own profile a user may change.
-required: [ name ]
+required: [ name, email ]
 properties:
   name:
     type: string
     minLength: 1
     maxLength: 100
+  email:
+    type: string
+    format: email
+    minLength: 1
+    maxLength: 255
+    description: Must be unique among all users.
   githubUsername:
     type: [ string, "null" ]
     maxLength: 100

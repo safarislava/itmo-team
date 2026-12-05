@@ -1,7 +1,7 @@
 post:
   tags: [ Auth ]
-  operationId: createSessionTokens
-  summary: Refresh the tokens of the session
+  operationId: refreshTokens
+  summary: Refresh the access token
   description: |
     Issues a new pair of tokens for the session the refresh token belongs to. The refresh token is taken from the
     `refreshToken` cookie. The used refresh token is revoked.
@@ -18,7 +18,7 @@ post:
       description: A new pair of tokens issued in cookies.
       headers:
         Set-Cookie:
-          $ref: "../../openapi.yaml#/components/headers/SetRefreshCookie"
+          $ref: "../../openapi.yaml#/components/headers/SetAuthCookies"
       content:
         application/json:
           schema:

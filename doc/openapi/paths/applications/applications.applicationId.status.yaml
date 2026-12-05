@@ -3,15 +3,15 @@ parameters:
 put:
   tags: [ Applications ]
   operationId: updateApplicationStatus
-  summary: Reject an application
+  summary: Update an application status
   description: |
-    Only `REJECTED` may be set directly: it interrupts the selection at any stage and notifies
-    the candidate by email. Other statuses are changed by the system and by the interview feedback.
-
-    A team lead may reject only applications to vacancies of the own team.
+    Updates the status of an application.
+    HR may update applications of their own company, team leads only applications to vacancies of their own team,
+    and administrators any application.
   security:
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -19,12 +19,8 @@ put:
         schema:
           $ref: "../../openapi.yaml#/components/schemas/ApplicationStatusRequest"
   responses:
-    '200':
-      description: The rejected application.
-      content:
-        application/json:
-          schema:
-            $ref: "../../openapi.yaml#/components/schemas/Application"
+    '204':
+      description: The application status was updated.
     '400':
       $ref: "../../openapi.yaml#/components/responses/BadRequest"
     '401':
@@ -33,9 +29,3 @@ put:
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':
       $ref: "../../openapi.yaml#/components/responses/NotFound"
-    '409':
-      description: The application is already rejected or has an offer.
-      content:
-        application/problem+json:
-          schema:
-            $ref: "../../openapi.yaml#/components/schemas/Problem"

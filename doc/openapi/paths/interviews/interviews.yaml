@@ -6,11 +6,11 @@ get:
     A candidate sees the own interviews, a team lead sees the own schedule,
     HR and managers see the interviews of the company.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ MANAGER ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ MANAGER ]
+    - CookieAuth: [ ADMIN ]
   parameters:
     - $ref: "../../openapi.yaml#/components/parameters/PageNumber"
     - $ref: "../../openapi.yaml#/components/parameters/PageSize"
@@ -23,13 +23,13 @@ get:
     - name: applicationId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
     - name: vacancyId
       in: query
       schema:
-        type: integer
-        format: int64
+        type: string
+        format: uuid
   responses:
     '200':
       description: A page of interviews sorted by the scheduled start.
@@ -48,12 +48,14 @@ post:
   operationId: scheduleInterview
   summary: Schedule a live-coding interview
   description: |
-    Reserves a time slot of the current team lead, moves the application to `INTERVIEW`
+    Reserves a time slot of the team lead, moves the application to `INTERVIEW`
     and emails the candidate an invitation link.
 
-    A team lead may schedule interviews only for applications to vacancies of the own team.
+    A team lead may schedule interviews only for applications to vacancies of their own team;
+    administrators may schedule interviews for any team.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -68,7 +70,12 @@ post:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Interview"
     '400':
-      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+      description: |
+        The time interval is invalid or in the past, or the application is in status `NEW`, `REJECTED`, or `OFFER`.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
@@ -80,9 +87,7 @@ post:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Problem"
     '409':
-      description: |
-        The slot overlaps another scheduled interview of the team lead
-        or the application has not passed the screening.
+      description: The slot overlaps another scheduled interview of the team lead.
       content:
         application/problem+json:
           schema:

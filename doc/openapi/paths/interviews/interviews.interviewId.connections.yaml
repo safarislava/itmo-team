@@ -9,10 +9,11 @@ post:
     credentials for the WebSocket and WebRTC connections of the room.
     The recording starts once both participants are connected.
 
-    Only the candidate and the team lead of the interview may connect.
+    Only the candidate and the team lead of the interview, or an administrator, may connect.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '201':
       description: Credentials of the live-coding session.
@@ -20,13 +21,7 @@ post:
         application/json:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/LiveSession"
-    '401':
-      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
-    '403':
-      $ref: "../../openapi.yaml#/components/responses/Forbidden"
-    '404':
-      $ref: "../../openapi.yaml#/components/responses/NotFound"
-    '409':
+    '400':
       description: |
         The interview is not scheduled or the current time is outside its window.
         `detail` contains the start time.
@@ -34,3 +29,9 @@ post:
         application/problem+json:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Problem"
+    '401':
+      $ref: "../../openapi.yaml#/components/responses/Unauthorized"
+    '403':
+      $ref: "../../openapi.yaml#/components/responses/Forbidden"
+    '404':
+      $ref: "../../openapi.yaml#/components/responses/NotFound"

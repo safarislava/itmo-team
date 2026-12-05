@@ -25,7 +25,7 @@ post:
   operationId: createSkill
   summary: Add a skill to the dictionary
   security:
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:

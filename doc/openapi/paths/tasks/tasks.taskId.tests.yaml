@@ -9,9 +9,9 @@ get:
 
     A candidate must be a participant of a running contest with the task.
   security:
-    - BearerAuth: [ CANDIDATE ]
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: Tests of the task.
@@ -34,8 +34,8 @@ post:
   description: |
     A team lead may add tests to only the tasks they authored, an administrator any task.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -68,8 +68,8 @@ put:
     A team lead may replace the tests of only the tasks they authored, an administrator any
     task.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -77,6 +77,10 @@ put:
         schema:
           type: string
           contentMediaType: application/zip
+      application/octet-stream:
+        schema:
+          type: string
+          contentMediaType: application/octet-stream
   responses:
     '200':
       description: The new tests of the task, in the order of file names.
@@ -98,5 +102,3 @@ put:
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '404':
       $ref: "../../openapi.yaml#/components/responses/NotFound"
-    '413':
-      $ref: "../../openapi.yaml#/components/responses/PayloadTooLarge"

@@ -1,13 +1,13 @@
-# TODO: resume doesn't have owner id, so it can only be identified if it is sent with application.
 post:
   tags: [ Applications ]
   operationId: uploadResume
   summary: Upload a resume
   description: |
-    Stores a resume file of the current candidate. The returned identifier is then passed
+    Stores a resume file of the current user. The returned identifier is then passed
     to `/api/applications`. Supported formats are PDF, PNG, JPG, JPEG and DOCX up to 5 MB.
   security:
-    - BearerAuth: [ CANDIDATE ]
+    - CookieAuth: [ CANDIDATE ]
+    - CookieAuth: [ ADMIN ]
   requestBody:
     required: true
     content:
@@ -22,7 +22,7 @@ post:
         encoding:
           file:
             contentType: >-
-              application/pdf, image/png, image/jpeg,
+              application/pdf, image/png, image/jpeg, image/jpg,
               application/vnd.openxmlformats-officedocument.wordprocessingml.document
   responses:
     '201':
@@ -32,16 +32,14 @@ post:
           schema:
             $ref: "../../openapi.yaml#/components/schemas/Resume"
     '400':
-      $ref: "../../openapi.yaml#/components/responses/BadRequest"
+      description: The file is missing, exceeds 5 MB, or has an unsupported format.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "../../openapi.yaml#/components/schemas/Problem"
     '401':
       $ref: "../../openapi.yaml#/components/responses/Unauthorized"
     '403':
       $ref: "../../openapi.yaml#/components/responses/Forbidden"
     '413':
       $ref: "../../openapi.yaml#/components/responses/PayloadTooLarge"
-    '415':
-      description: The format of the file is not supported.
-      content:
-        application/problem+json:
-          schema:
-            $ref: "../../openapi.yaml#/components/schemas/Problem"

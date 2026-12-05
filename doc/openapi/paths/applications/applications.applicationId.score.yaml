@@ -8,9 +8,9 @@ get:
     Metrics averaged over all HR assessments for the application.
     Accessible by team lead of the vacancy's team, HR of the vacancy's company, and admin.
   security:
-    - BearerAuth: [ TEAM_LEAD ]
-    - BearerAuth: [ HR ]
-    - BearerAuth: [ ADMIN ]
+    - CookieAuth: [ TEAM_LEAD ]
+    - CookieAuth: [ HR ]
+    - CookieAuth: [ ADMIN ]
   responses:
     '200':
       description: The averaged score metrics.
